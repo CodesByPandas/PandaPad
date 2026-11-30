@@ -17,7 +17,7 @@ PandaPad has two parts that work together:
 
 ## What you need
 
-- A PC with **Windows 10 or 11** (64-bit)
+- A PC with **Windows 10 or 11** (64-bit, Intel/AMD or ARM)
 - An **Android** phone (iPhone: coming soon)
 - Both on the **same Wi-Fi**
 
@@ -25,7 +25,7 @@ PandaPad has two parts that work together:
 
 Both apps are free. Download them from the [latest release](https://github.com/CodesByPandas/pandapad/releases/latest):
 
-- **PC: `PandaPad.exe`.** There's nothing to install: it's a single file that runs on its own. The first time, Windows may show *"Windows protected your PC"*. That's because PandaPad is a small free app without a paid certificate. Click **More info → Run anyway**. From then on PandaPad starts with Windows and waits quietly in the tray (you can turn that off in Settings). When a new version comes out, PandaPad asks whether to update, then downloads it and restarts by itself (or check any time in **Settings → Updates**).
+- **PC: `PandaPad.exe`.** (On a Windows on ARM laptop, like a Snapdragon one, take **`PandaPad-arm64.exe`** instead.) There's nothing to install: it's a single file that runs on its own. The first time, Windows may show *"Windows protected your PC"*. That's because PandaPad is a small free app without a paid certificate. Click **More info → Run anyway**. From then on PandaPad starts with Windows and waits quietly in the tray (you can turn that off in Settings). When a new version comes out, PandaPad asks whether to update, then downloads it and restarts by itself (or check any time in **Settings → Updates**).
 - **Android phone: `PandaPad.apk`.** Open it on your phone. Android asks whether your browser (or file manager) may install apps: allow it, then install.
 - **Google Play and the App Store:** coming soon.
 

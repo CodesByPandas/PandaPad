@@ -8,13 +8,14 @@
     2. Asks for the new version, e.g. 1.0.1 (or takes it as a parameter).
     3. Writes it into both. The phone's build number (after the +) goes up by one, as Android
        needs it to install the update.
-    4. Cleans the previous release builds, then builds PandaPad.exe (the official build,
-       Release-win-x64 profile) and the APK (flutter build apk --release) from scratch.
-    5. Copies both into release\<version>\ as PandaPad.exe and PandaPad.apk, ready to attach
-       to a GitHub release. The names carry no version (it's in the release's tag), so shortcuts
-       and pins keep working after an update.
-    6. Writes PandaPad.exe.md5 and PandaPad.apk.md5 next to them ("<hash>  <name>"), for
-       people who want to check their download.
+    4. Cleans the previous release builds, then builds the official PC app twice (Intel/AMD
+       PCs: Release-win-x64 profile; Windows on ARM: Release-win-arm64 profile) and the APK
+       (flutter build apk --release) from scratch.
+    5. Copies them into release\<version>\ as PandaPad.exe (x64), PandaPad-arm64.exe and
+       PandaPad.apk, ready to attach to a GitHub release. The names carry no version (it's in the
+       release's tag), so shortcuts and pins keep working after an update.
+    6. Writes an .md5 file next to each ("<hash>  <name>"), for people who want to check their
+       download.
 
 .EXAMPLE
     .\release.ps1
@@ -105,21 +106,40 @@ Write-Host ''
 $out = Join-Path $root "release\$Version"
 New-Item -ItemType Directory -Force $out | Out-Null
 
-Write-Host 'Building the Windows app (official build)...' -ForegroundColor Cyan
+# The PC app for each kind of processor: (runtime, file name in the release). The updater picks
+# the file matching the PC (PandaPad.Engine/Updates/Updater.cs), so keep the names in step.
+$windowsBuilds = @(
+    @{ Runtime = 'win-x64'; File = 'PandaPad.exe' },
+    @{ Runtime = 'win-arm64'; File = 'PandaPad-arm64.exe' }
+)
+
 Push-Location (Join-Path $root 'PandaPad_windows')
 try {
     # From scratch: nothing left over from earlier builds may end up in a release. Only the
     # Release output is cleaned; a Debug copy running from Visual Studio isn't touched.
     dotnet clean PandaPad.sln -c Release -nologo -v q
     if ($LASTEXITCODE -ne 0) { Stop-Release 'Cleaning the Windows build failed (see above).' }
-    $publishDir = Join-Path (Get-Location) 'publish\win-x64'
-    if (Test-Path $publishDir) { Remove-Item -Recurse -Force $publishDir }
+    # Each processor has its own Release files (bin\Release\...\win-arm64 and so on), which the
+    # clean above doesn't reach. Remove all Release output, so each build starts from nothing.
+    Get-ChildItem src -Directory | ForEach-Object {
+        foreach ($dir in @('bin\Release', 'obj\Release')) {
+            $path = Join-Path $_.FullName $dir
+            if (Test-Path $path) { Remove-Item -Recurse -Force $path }
+        }
+    }
 
-    dotnet publish src/PandaPad/PandaPad.csproj -p:PublishProfile=Release-win-x64 -nologo
-    if ($LASTEXITCODE -ne 0) { Stop-Release 'The Windows build failed (see above). The new version is already written; run the script again after fixing it.' }
+    foreach ($build in $windowsBuilds) {
+        Write-Host ''
+        Write-Host "Building the Windows app for $($build.Runtime) (official build)..." -ForegroundColor Cyan
+        $publishDir = Join-Path (Get-Location) "publish\$($build.Runtime)"
+        if (Test-Path $publishDir) { Remove-Item -Recurse -Force $publishDir }
+
+        dotnet publish src/PandaPad/PandaPad.csproj "-p:PublishProfile=Release-$($build.Runtime)" -nologo
+        if ($LASTEXITCODE -ne 0) { Stop-Release 'The Windows build failed (see above). The new version is already written; run the script again after fixing it.' }
+        Copy-Item (Join-Path $publishDir 'PandaPad.exe') (Join-Path $out $build.File) -Force
+    }
 }
 finally { Pop-Location }
-Copy-Item (Join-Path $root 'PandaPad_windows\publish\win-x64\PandaPad.exe') (Join-Path $out 'PandaPad.exe') -Force
 
 Write-Host ''
 Write-Host 'Building the phone app (APK)...' -ForegroundColor Cyan
@@ -139,7 +159,7 @@ Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-re
 
 # PandaPad.exe.md5 and PandaPad.apk.md5 next to the files, in the usual "<hash>  <name>" form,
 # so people can check their download (md5sum -c PandaPad.exe.md5, or Get-FileHash -Algorithm MD5).
-foreach ($name in @('PandaPad.exe', 'PandaPad.apk')) {
+foreach ($name in @($windowsBuilds | ForEach-Object { $_.File }) + 'PandaPad.apk') {
     $file = Join-Path $out $name
     $md5 = (Get-FileHash -Path $file -Algorithm MD5).Hash.ToLowerInvariant()
     [IO.File]::WriteAllText("$file.md5", "$md5  $name`n", (New-Object Text.ASCIIEncoding))
@@ -152,4 +172,4 @@ Write-Host "PandaPad $Version is ready:" -ForegroundColor Green
 Get-ChildItem $out | ForEach-Object { Write-Host ("  {0,-22} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
 Write-Host "  in $out"
 Write-Host ''
-Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach all four files."
+Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach all the files above."

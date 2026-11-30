@@ -79,10 +79,11 @@ $RECYCLE.BIN/
 /PandaPad_windows/**/[Tt]est[Rr]esult*/
 /PandaPad_windows/**/BenchmarkDotNet.Artifacts/
 
-# Publishing: the release output, and publish profiles except the shared release profile
+# Publishing: the release output, and publish profiles except the shared release profiles
 /PandaPad_windows/publish/
 /PandaPad_windows/**/*.pubxml
 !/PandaPad_windows/src/PandaPad/Properties/PublishProfiles/Release-win-x64.pubxml
+!/PandaPad_windows/src/PandaPad/Properties/PublishProfiles/Release-win-arm64.pubxml
 /PandaPad_windows/**/*.[Pp]ublish.xml
 /PandaPad_windows/**/*.publishproj
 /PandaPad_windows/**/*.publishsettings

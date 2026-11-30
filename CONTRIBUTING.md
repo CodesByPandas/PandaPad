@@ -52,15 +52,16 @@ A build from source has **all Pro features on**. Only the official release asks 
 
 ### Making a release
 
-One self-contained `PandaPad.exe` that runs on any 64-bit Windows 10/11 PC, with nothing to install. From the `PandaPad_windows` folder:
+One self-contained `PandaPad.exe` that runs on any 64-bit Windows 10/11 PC, with nothing to install. There are two: one for Intel/AMD PCs (x64) and one for Windows on ARM (native ARM64). From the `PandaPad_windows` folder:
 
 ```powershell
 dotnet publish src/PandaPad/PandaPad.csproj -p:PublishProfile=Release-win-x64
+dotnet publish src/PandaPad/PandaPad.csproj -p:PublishProfile=Release-win-arm64
 ```
 
-The file lands in `PandaPad_windows\publish\win-x64\` (not committed). In Visual Studio: right-click **PandaPad** → **Publish** → **Release-win-x64**. The version is `<Version>` in `src/PandaPad/PandaPad.csproj`.
+The files land in `PandaPad_windows\publish\win-x64\` and `publish\win-arm64\` (not committed). In Visual Studio: right-click **PandaPad** → **Publish** → **Release-win-x64** or **Release-win-arm64**. The ARM64 build is made on any PC; running it needs an ARM PC. The version is `<Version>` in `src/PandaPad/PandaPad.csproj`.
 
-This profile builds the **official release**: it sets `OfficialBuild=true`, so Pro asks for a supporter key.
+Both profiles build the **official release**: it sets `OfficialBuild=true`, so Pro asks for a supporter key.
 
 ### Pro and supporter keys
 
@@ -137,16 +138,17 @@ Both apps are released together, with the same version number. From the reposito
 .\release.ps1
 ```
 
-It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad.exe` and `PandaPad.apk` in `release\<version>\` (not committed), each with an MD5 checksum file next to it (`PandaPad.exe.md5`, `PandaPad.apk.md5`, in the usual `<hash>  <name>` form, so `md5sum -c PandaPad.exe.md5` checks a download). Then:
+It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch (the PC app twice: x64 and ARM64), and puts `PandaPad.exe`, `PandaPad-arm64.exe` and `PandaPad.apk` in `release\<version>\` (not committed), each with an MD5 checksum file next to it (`PandaPad.exe.md5` and so on, in the usual `<hash>  <name>` form, so `md5sum -c PandaPad.exe.md5` checks a download). Then:
 
 1. Commit the version change.
-2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach all four files (`PandaPad.exe`, `PandaPad.apk` and their `.md5` files), **Publish release**.
+2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach all six files (`PandaPad.exe`, `PandaPad-arm64.exe`, `PandaPad.apk` and their `.md5` files), **Publish release**.
 
-Always name the files `PandaPad.exe` and `PandaPad.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
+Always name the files `PandaPad.exe`, `PandaPad-arm64.exe` and `PandaPad.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
 
 **The PC app updates itself from these releases.** The official `PandaPad.exe` checks the latest release on GitHub about 30 seconds after it starts, and when asked in Settings → Updates. If the release's tag (`v1.0.2`) is newer and it has a `PandaPad.exe`, PandaPad asks the user, downloads it, checks the size and the SHA-256 GitHub lists for it, swaps it in and restarts. So:
 
 - The tag must be `v` + the version (`v1.0.2`), and the `.exe` must be named exactly `PandaPad.exe` (older releases' `PandaPad-<version>.exe` is accepted too). Otherwise nobody is offered the update.
+- ARM PCs get `PandaPad-arm64.exe`, or `PandaPad.exe` (run emulated) when a release has no ARM file. The updater goes by the PC's processor, so someone who downloaded the x64 file on an ARM laptop moves to the native one with the next update. Intel/AMD PCs never get the ARM file.
 - Drafts and pre-releases are skipped: publish as a pre-release to test without offering it to everyone.
 - Builds from source never update themselves. The code is in `PandaPad.Engine/Updates/Updater.cs` (GitHub, download, swap) and `src/PandaPad/Services/AppUpdates.cs` (when to check, the questions, restart).
 

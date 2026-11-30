@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -29,15 +30,22 @@ public sealed class Updater(HttpClient http, string repository = Updater.Reposit
 
     private readonly Uri _api = apiBase ?? new Uri("https://api.github.com/");
 
-    /// <summary>The program's file name in a release. The version is in the release's tag, not the name.</summary>
+    /// <summary>
+    /// The program's file name in a release, for Intel/AMD PCs (x64). The version is in the
+    /// release's tag, not the name.
+    /// </summary>
     public const string ProgramFile = "PandaPad.exe";
 
+    /// <summary>The program for Windows on ARM (native ARM64), in the same release.</summary>
+    public const string Arm64ProgramFile = "PandaPad-arm64.exe";
+
     /// <summary>
-    /// The latest release, if it's newer than <paramref name="current"/> and has a
-    /// <see cref="ProgramFile"/>; otherwise null. Throws <see cref="HttpRequestException"/>
-    /// when GitHub can't be reached.
+    /// The latest release, if it's newer than <paramref name="current"/> and has a program for
+    /// this PC (see <see cref="FileNames"/>); otherwise null. Throws <see cref="HttpRequestException"/>
+    /// when GitHub can't be reached. <paramref name="processor"/> is the PC's processor
+    /// (<see cref="RuntimeInformation.OSArchitecture"/> unless a test says otherwise).
     /// </summary>
-    public async Task<UpdateInfo?> CheckAsync(Version current, CancellationToken cancel = default)
+    public async Task<UpdateInfo?> CheckAsync(Version current, CancellationToken cancel = default, Architecture? processor = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_api, $"repos/{repository}/releases/latest"));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
@@ -55,8 +63,7 @@ public sealed class Updater(HttpClient http, string repository = Updater.Reposit
         if (!Uri.TryCreate(Text(release, "html_url"), UriKind.Absolute, out var page)) return null;
         if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
 
-        // "PandaPad.exe"; releases up to 1.0.3 named it "PandaPad-<version>.exe", which still counts.
-        var names = new[] { ProgramFile, $"PandaPad-{version.ToString(3)}.exe" };
+        var names = FileNames(processor ?? RuntimeInformation.OSArchitecture, version);
         var program = assets.EnumerateArray()
             .Where(a => names.Contains(Text(a, "name"), StringComparer.OrdinalIgnoreCase))
             .OrderBy(a => Array.FindIndex(names, n => n.Equals(Text(a, "name"), StringComparison.OrdinalIgnoreCase)))
@@ -138,6 +145,19 @@ public sealed class Updater(HttpClient http, string repository = Updater.Reposit
             File.Move(old, program);
             throw;
         }
+    }
+
+    /// <summary>
+    /// The release files that fit a PC with <paramref name="processor"/>, best first. Windows on ARM
+    /// gets the native ARM64 build, or else the x64 one (Windows 11 on ARM runs it emulated). It
+    /// goes by the PC, not the running copy, so an x64 copy on an ARM PC moves to the native
+    /// build with its next update. Releases up to 1.0.3 named the x64 file "PandaPad-&lt;version&gt;.exe",
+    /// which still counts.
+    /// </summary>
+    public static string[] FileNames(Architecture processor, Version version)
+    {
+        string[] x64 = [ProgramFile, $"PandaPad-{version.ToString(3)}.exe"];
+        return processor == Architecture.Arm64 ? [Arm64ProgramFile, .. x64] : x64;
     }
 
     /// <summary>Deletes the program left behind by the last update, once it's no longer running.</summary>
