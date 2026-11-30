@@ -119,10 +119,10 @@ public sealed partial class LayoutStore
     /// The theme goes in its own message (it also changes when Windows switches light/dark).
     /// "columns" and "rows" give the grid size.
     /// </summary>
-    public static string ToMessage(PadLayout layout, bool pro)
+    public static string ToMessage(PadLayout layout)
     {
         var layers = new JsonArray();
-        foreach (var shown in layout.Shown(pro))
+        foreach (var shown in layout.Shown())
         {
             var buttons = new JsonArray();
             foreach (var button in shown.Buttons)
@@ -136,7 +136,7 @@ public sealed partial class LayoutStore
             layers.Add(layer);
         }
         // The grid as the phone is held upright; held sideways, the phone swaps columns and rows.
-        var grid = layout.ShownGrid(pro);
+        var grid = layout.Grid;
         return new JsonObject { ["type"] = "layout", ["columns"] = grid.Columns, ["rows"] = grid.Rows, ["layers"] = layers }.ToJsonString();
     }
 

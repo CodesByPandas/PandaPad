@@ -9,8 +9,6 @@
     ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     ScrollViewer.CanContentScroll="False">
     <Page.Resources>
-        <!-- The gold of the Pro star (the yellow from the key colors). -->
-        <SolidColorBrush x:Key="ProGold" Color="#E3B23C" />
 
         <!-- Tabs: WPF-UI's default tabs are too faint on Mica. These are plain text tabs:
              the selected one is bright with a green bar under it, the others are dimmer
@@ -68,7 +66,7 @@
             </Setter>
         </Style>
 
-        <!-- What a tab will hold: both come later with PandaPad Pro. -->
+        <!-- What a tab will hold: both are coming in a later version. -->
         <DataTemplate x:Key="TabIntro">
             <StackPanel Margin="0,24,0,0" MaxWidth="560" HorizontalAlignment="Left">
                 <TextBlock FontSize="18" FontWeight="Medium" Text="{Binding Title}" />
@@ -87,34 +85,8 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Title with the Pro mark: the whole page is part of PandaPad Pro. -->
         <StackPanel Margin="0,0,0,16">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavMacros], Source={x:Static services:Loc.Instance}}" />
-                <Border
-                    Margin="14,4,0,0"
-                    Padding="8,3,10,3"
-                    VerticalAlignment="Center"
-                    BorderBrush="{StaticResource ProGold}"
-                    BorderThickness="1.5"
-                    CornerRadius="12"
-                    ToolTip="{Binding [ProNote], Source={x:Static services:Loc.Instance}}">
-                    <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon
-                            Margin="0,0,5,0"
-                            FontSize="16"
-                            Filled="True"
-                            Foreground="{StaticResource ProGold}"
-                            Symbol="Star24" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            FontSize="13"
-                            FontWeight="Bold"
-                            Foreground="{StaticResource ProGold}"
-                            Text="{Binding [ProBadge], Source={x:Static services:Loc.Instance}}" />
-                    </StackPanel>
-                </Border>
-            </StackPanel>
+            <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavMacros], Source={x:Static services:Loc.Instance}}" />
             <TextBlock
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                 Text="{Binding [MacrosIntro], Source={x:Static services:Loc.Instance}}"

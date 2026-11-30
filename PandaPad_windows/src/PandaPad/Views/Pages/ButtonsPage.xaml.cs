@@ -229,17 +229,16 @@ public partial class ButtonsPage : Page
         App.Layout.DeleteLayer();
     }
 
-    /// <summary>Pro: a layer for an app, picked from the open apps (or by its program file).</summary>
-    private async void OnAddAppLayer(object sender, RoutedEventArgs e)
+    /// <summary>A layer for an app, picked from the open apps (or by its program file).</summary>
+    private void OnAddAppLayer(object sender, RoutedEventArgs e)
     {
-        if (!await ProGate.AllowAsync(this, "ProFeatureAppLayers")) return;
         var picker = new RunningAppWindow { Owner = Window.GetWindow(this) };
         if (picker.ShowDialog() != true || picker.Result is not { } app) return;
         App.Layout.AddAppLayer(app.ProcessName, app.Name);
     }
 
     /// <summary>
-    /// Pro: puts the selected key on every layer, or takes it off the others. The switch shows
+    /// Puts the selected key on every layer, or takes it off the others. The switch shows
     /// what the key is, not the click, so a refused click doesn't leave it flipped.
     /// </summary>
     private async void OnPinClick(object sender, RoutedEventArgs e)
@@ -249,12 +248,9 @@ public partial class ButtonsPage : Page
         var index = slot.Index;
         if (slot.IsPinned)
         {
-            // Taking a key off is always allowed, also without Pro.
             App.Layout.Unpin(index);
             return;
         }
-        if (!await ProGate.AllowAsync(this, "ProFeaturePin")) return;
-        if (App.Layout.SelectedSlot != slot) return;
         var used = App.Layout.LayersUsingSpot(index);
         if (used.Count > 0)
         {

@@ -5,7 +5,7 @@
 
 # ---------- Everywhere ----------
 
-# Secrets: never commit keys or certificates (supporter key, Android release key…).
+# Secrets: never commit keys or certificates (Android release key…).
 *.pem
 *.pfx
 *.jks

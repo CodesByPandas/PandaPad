@@ -68,14 +68,12 @@
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Text="{Binding [AboutMotto], Source={x:Static services:Loc.Instance}}" />
                     </StackPanel>
-                    <!-- Buy me a beer (shown once there's a donation page) and our GitHub -->
+                    <!-- Buy us a beer, and our GitHub -->
                     <StackPanel Grid.Column="1" Margin="16,0,0,0" Orientation="Horizontal">
                     <ui:Button
                         Margin="0,0,8,0"
                         Click="OnBuyBeer"
-                        Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}"
-                        DataContext="{x:Static local:App.Pro}"
-                        Visibility="{Binding CanDonate, Converter={StaticResource Visible}}" />
+                        Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}" />
                     <ui:Button
                         Appearance="Primary"
                         Click="OnGitHub"

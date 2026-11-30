@@ -75,10 +75,10 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 
 | Field | Meaning |
 |---|---|
-| `columns`, `rows` | The size of the key grid as the phone is held **upright**: columns across the short side (2–5), rows along the long side (2–8). Held sideways, the phone swaps them. The standard is 3×4; other sizes are a Pro choice (Grid size page). Missing means 3×4; values out of the limits are brought within them. Phone apps older than this field always show 3×4. |
+| `columns`, `rows` | The size of the key grid as the phone is held **upright**: columns across the short side (2–5), rows along the long side (2–8). Held sideways, the phone swaps them. The standard is 3×4; other sizes are chosen on the PC's Grid size page. Missing means 3×4; values out of the limits are brought within them. Phone apps older than this field always show 3×4. |
 | `layers` | One or more layers, in order: the normal layers first, then any app layers. The phone's arrows switch between the normal layers. |
 | `name` | Shown on the phone's top bar. Empty means "Layer N" (N counts the normal layers only). For an app layer, the app's name. |
-| `app` | Optional, `true` for an **app layer** (Pro): the phone doesn't show it with the arrows, only when the PC says its app is in front (see "App layer" below). |
+| `app` | Optional, `true` for an **app layer**: the phone doesn't show it with the arrows, only when the PC says its app is in front (see "App layer" below). |
 | `buttons` | Exactly `columns` × `rows` slots, row by row as the phone is held upright (3×4 = 12 for the standard grid). Held sideways, the same list fills the swapped grid row by row (4×3). `null` is an empty slot. |
 | `label` | Text on the key; may be empty. |
 | `icon` | An icon key from the shared list (`KeyCatalog.cs` on the PC, `key_icons.dart` on the phone). Unknown or empty means no icon. |
@@ -87,13 +87,13 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 
 What a key *does* (e.g. which app it opens) is never sent: it stays on the PC.
 
-Keys on every layer (Pro) are set up on the PC once, but the PC sends them already in their spot on each layer, so the phone needs nothing special for them.
+Keys on every layer are set up on the PC once, but the PC sends them already in their spot on each layer, so the phone needs nothing special for them.
 
 The phone keeps the layout only while connected. When the connection ends, it goes back to "No key layout yet".
 
 ### App layer (PC → phone)
 
-With Pro, a layer can belong to an app on the PC. Whenever a different app comes to the front on the PC, and right after every `layout`, the PC says which layer the phone should show:
+A layer can belong to an app on the PC. Whenever a different app comes to the front on the PC, and right after every `layout`, the PC says which layer the phone should show:
 
 ```json
 { "type": "appLayer", "layer": 3 }

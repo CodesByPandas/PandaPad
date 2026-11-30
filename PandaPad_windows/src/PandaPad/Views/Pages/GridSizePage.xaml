@@ -13,8 +13,6 @@
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
         <views:VisibleWhen x:Key="Hidden" Invert="True" />
-        <!-- The gold of the Pro star, as on the "Macros and scripts" page. -->
-        <SolidColorBrush x:Key="ProGold" Color="#E3B23C" />
     </Page.Resources>
 
     <Grid>
@@ -42,24 +40,8 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Title with the Pro mark: the whole page is part of PandaPad Pro. -->
                 <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,24">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavGridSize], Source={x:Static services:Loc.Instance}}" />
-                        <Border
-                            Margin="14,4,0,0"
-                            Padding="8,3,10,3"
-                            VerticalAlignment="Center"
-                            BorderBrush="{StaticResource ProGold}"
-                            BorderThickness="1.5"
-                            CornerRadius="12"
-                            ToolTip="{Binding [ProNote], Source={x:Static services:Loc.Instance}}">
-                            <StackPanel Orientation="Horizontal">
-                                <ui:SymbolIcon Margin="0,0,5,0" FontSize="16" Filled="True" Foreground="{StaticResource ProGold}" Symbol="Star24" />
-                                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="{StaticResource ProGold}" Text="{Binding [ProBadge], Source={x:Static services:Loc.Instance}}" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
+                    <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavGridSize], Source={x:Static services:Loc.Instance}}" />
                     <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [GridSizeIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
                 </StackPanel>
 

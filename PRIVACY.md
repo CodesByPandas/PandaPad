@@ -24,7 +24,6 @@ PandaPad for Windows keeps, in a folder on your PC (`%AppData%\PandaPad`):
 
 - **Its settings:** language, whether it starts with Windows, a random ID for the PC, and the last phone you used.
 - **Each phone's setup:** your layers, buttons, colors and icons, and what each button does. That can include **text you chose to have typed**, file and folder paths, website addresses and the apps a button opens or switches to. Everything you set up is stored as you entered it, in plain files on your PC. So don't put passwords or other secrets in "Type text" buttons.
-- **Your supporter key,** if you entered one (see section 5).
 
 Uninstalling PandaPad or deleting this folder removes all of it.
 
@@ -51,11 +50,9 @@ PandaPad itself only goes online for these:
 - **Update checks (PandaPad for Windows, official download).** About half a minute after it starts, and when you click "Check for updates", it asks GitHub whether a newer version is out. If you choose to update, it downloads the new version from GitHub. Like any website, GitHub receives your IP address and the PandaPad version making the request. Nothing else is sent. [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) covers what GitHub does with it. Copies of PandaPad built from the source code never check for updates.
 - **Links you click,** like "Buy me a beer" (Ko-fi) or our GitHub page. They open in your web browser, and those websites' own privacy policies apply.
 
-## 5. Donations and supporter keys
+## 5. Donations
 
-PandaPad is free. If you choose to buy us a beer on [Ko-fi](https://ko-fi.com/codesbypandas), the payment is handled by Ko-fi and its payment providers under [Ko-fi's privacy policy](https://more.ko-fi.com/privacy). We never see your card or payment details. Ko-fi passes on to us what's needed to say thank you, such as your name, email address, any message you add and the amount. We use it only to send you a supporter key and to answer you, and we keep it only as long as needed for that (and for any records the law requires). We don't sell or share it.
-
-A supporter key contains the name you gave us and the date it was made. PandaPad checks the key on your PC, without going online, and shows your name in Settings. Nobody else receives it from PandaPad.
+PandaPad is free, with every feature for everyone. If you choose to buy us a beer on [Ko-fi](https://ko-fi.com/codesbypandas), the payment is handled by Ko-fi and its payment providers under [Ko-fi's privacy policy](https://more.ko-fi.com/privacy). We never see your card or payment details. Ko-fi passes on to us what's needed to say thank you, such as your name, email address, any message you add and the amount. We use it only to thank you and to answer you, and we keep it only as long as needed for that (and for any records the law requires). We don't sell or share it.
 
 ## 6. What we don't do
 

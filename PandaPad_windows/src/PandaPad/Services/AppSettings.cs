@@ -26,9 +26,6 @@ public sealed class AppSettings
     /// <summary>The phone to reconnect to automatically when it shows up; null after "Disconnect".</summary>
     public string? LastPhoneId { get; set; }
 
-    /// <summary>The supporter key that unlocks Pro in the official build (see <see cref="ProLicense"/>).</summary>
-    public string? SupporterKey { get; set; }
-
     public static AppSettings Load()
     {
         try

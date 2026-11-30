@@ -93,9 +93,7 @@
   <data name="LooksButton" xml:space="preserve"><value>Ετικέτα, εικονίδιο και χρώμα…</value></data>
   <data name="Done" xml:space="preserve"><value>Τέλος</value></data>
   <data name="NavMacros" xml:space="preserve"><value>Μακροεντολές και σενάρια</value></data>
-  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
-  <data name="ProNote" xml:space="preserve"><value>Μέρος του PandaPad Pro.</value></data>
-  <data name="MacrosIntro" xml:space="preserve"><value>Διαδοχικές μακροεντολές και σενάρια, έρχονται με το PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Διαδοχικές μακροεντολές και σενάρια, έρχονται σύντομα.</value></data>
   <data name="ScriptsTab" xml:space="preserve"><value>Σενάρια</value></data>
   <data name="ScriptsTitle" xml:space="preserve"><value>Δικός σας κώδικας σε ένα πλήκτρο</value></data>
   <data name="ScriptsText" xml:space="preserve"><value>Για προχωρημένους: γράψτε ένα μικρό σενάριο σε JavaScript, με μεταβλητές, επαναλήψεις και συνθήκες. Μπορεί να κάνει ό,τι και ένα πλήκτρο ή μια μακροεντολή, και εκτελείται με ασφάλεια μέσα στο PandaPad.</value></data>
@@ -140,14 +138,8 @@
   <data name="AboutMotto" xml:space="preserve"><value>Χαλαρά πάντα. Γερός κώδικας.</value></data>
   <data name="AboutGitHub" xml:space="preserve"><value>Το GitHub μας</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Στηρίξτε το PandaPad</value></data>
-  <data name="SupportText" xml:space="preserve"><value>Το PandaPad είναι δωρεάν και ανοιχτού κώδικα. Αν σας γλιτώνει χρόνο, κεράστε μου μια μπύρα: ως ευχαριστώ θα πάρετε ένα κλειδί υποστηρικτή που ξεκλειδώνει τις δυνατότητες Pro.</value></data>
+  <data name="SupportText" xml:space="preserve"><value>Το PandaPad είναι δωρεάν και ανοιχτού κώδικα, με όλες τις δυνατότητες για όλους. Αν σας γλιτώνει χρόνο, μπορείτε να μας κεράσετε μια μπύρα για να πείτε ευχαριστώ και να το στηρίξετε.</value></data>
   <data name="BuyBeer" xml:space="preserve"><value>Κεράστε μου μια μπύρα 🍺</value></data>
-  <data name="ProSourceBuild" xml:space="preserve"><value>Φτιάξατε το PandaPad από τον κώδικα, οπότε το Pro είναι ήδη ενεργό. Καλή απόλαυση!</value></data>
-  <data name="ProThanks" xml:space="preserve"><value>Ευχαριστώ, {0}! Το Pro ξεκλειδώθηκε.</value></data>
-  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Επικολλήστε το κλειδί υποστηρικτή</value></data>
-  <data name="Activate" xml:space="preserve"><value>Ενεργοποίηση</value></data>
-  <data name="KeyInvalid" xml:space="preserve"><value>Αυτό δεν είναι έγκυρο κλειδί υποστηρικτή. Ελέγξτε ότι το αντιγράψατε ολόκληρο.</value></data>
-  <data name="RemoveKey" xml:space="preserve"><value>Αφαίρεση κλειδιού</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>Το PandaPad είναι ελεύθερο λογισμικό με την άδεια GNU General Public License v3.0 και παρέχεται χωρίς καμία εγγύηση. Μπορείτε να το μοιράζεστε και να το αλλάζετε σύμφωνα με αυτή την άδεια.</value></data>
   <data name="AddAppLayer" xml:space="preserve"><value>Προσθήκη επιπέδου εφαρμογής…</value></data>
   <data name="AppLayerItem" xml:space="preserve"><value>Εφαρμογή: {0}</value></data>
@@ -158,10 +150,6 @@
   <data name="PinnedKeyTip" xml:space="preserve"><value>Σε κάθε επίπεδο</value></data>
   <data name="PinBlockedTitle" xml:space="preserve"><value>Το πλήκτρο δεν μπορεί να μπει σε κάθε επίπεδο</value></data>
   <data name="PinBlocked" xml:space="preserve"><value>Η θέση {0} χρησιμοποιείται ήδη σε: {1}. Μετακινήστε ή αφαιρέστε πρώτα αυτά τα πλήκτρα.</value></data>
-  <data name="ProFeatureTitle" xml:space="preserve"><value>Λειτουργία Pro</value></data>
-  <data name="ProFeatureAppLayers" xml:space="preserve"><value>Τα επίπεδα εφαρμογών είναι μέρος του PandaPad Pro: το κινητό σας αλλάζει μόνο του στα πλήκτρα της εφαρμογής που χρησιμοποιείτε.</value></data>
-  <data name="ProFeaturePin" xml:space="preserve"><value>Τα πλήκτρα σε κάθε επίπεδο είναι μέρος του PandaPad Pro.</value></data>
-  <data name="EnterKey" xml:space="preserve"><value>Έχω κλειδί</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>Διαγραφή: {0};</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>Θα διαγραφούν και τα πλήκτρα αυτού του επιπέδου. Αυτό δεν αναιρείται.</value></data>
   <data name="NavGridSize" xml:space="preserve"><value>Μέγεθος πλέγματος</value></data>
@@ -174,7 +162,6 @@
   <data name="GridShrinkTitle" xml:space="preserve"><value>Αφαίρεση {0} πλήκτρων;</value></data>
   <data name="GridShrinkBody" xml:space="preserve"><value>Το νέο πλέγμα είναι μικρότερο: {0} πλήκτρα έξω από αυτό θα αφαιρεθούν από τα επίπεδά σας. Αυτό δεν αναιρείται.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Αφαίρεση και εφαρμογή</value></data>
-  <data name="ProFeatureGrid" xml:space="preserve"><value>Η επιλογή του πόσα πλήκτρα δείχνει το κινητό σας είναι μέρος του PandaPad Pro.</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Ενημερώσεις</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Έλεγχος…</value></data>

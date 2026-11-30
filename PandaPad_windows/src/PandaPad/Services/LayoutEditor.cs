@@ -115,7 +115,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
 
     private PadLayer Layer => LayerAt(_layerIndex);
 
-    /// <summary>The layer being edited belongs to an app (Pro).</summary>
+    /// <summary>The layer being edited belongs to an app.</summary>
     public bool IsAppLayer => _layerIndex >= Layout.Layers.Count;
 
     /// <summary>"Your phone shows this layer while Microsoft Excel is in front…", under the layer list.</summary>
@@ -235,7 +235,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     /// <summary>Rows of the key grid as the phone is held right now.</summary>
     public int Rows => IsLandscape ? Layout.Grid.Columns : Layout.Grid.Rows;
 
-    // ---- Grid size (Pro) ----
+    // ---- Grid size ----
 
     /// <summary>The phone's grid, as it's held upright.</summary>
     public PadGrid Grid => Layout.Grid;
@@ -307,7 +307,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         Changed();
     }
 
-    // ---- Keys on every layer (Pro) ----
+    // ---- Keys on every layer ----
 
     /// <summary>The key pinned to spot <paramref name="index"/> on every layer, or null.</summary>
     internal PadButton? PinnedAt(int index) => Layout.Pinned[index];
@@ -547,7 +547,7 @@ public sealed class KeySlot : INotifyPropertyChanged
 
     public bool HasButton => Button is not null;
 
-    /// <summary>The key is on every layer (Pro).</summary>
+    /// <summary>The key is on every layer.</summary>
     public bool IsPinned => _editor.PinnedAt(Index) is not null;
 
     private bool _isDropTarget;

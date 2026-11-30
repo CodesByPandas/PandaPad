@@ -26,7 +26,7 @@ public partial class AboutPage : Page
         VersionText.Text = string.Format(Loc.Instance["AboutVersion"], version is null ? "" : version.ToString(3));
     }
 
-    private void OnBuyBeer(object sender, RoutedEventArgs e) => ProLicense.OpenDonatePage();
+    private void OnBuyBeer(object sender, RoutedEventArgs e) => Donate.OpenPage();
 
     private void OnGitHub(object sender, RoutedEventArgs e)
     {

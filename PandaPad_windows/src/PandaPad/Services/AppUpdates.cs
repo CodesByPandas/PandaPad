@@ -35,7 +35,7 @@ public sealed class AppUpdates : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>The official download updates itself; a build from source doesn't.</summary>
-    public static bool IsSupported => !ProLicense.IsSourceBuild && Environment.ProcessPath is not null;
+    public static bool IsSupported => !BuildInfo.IsSourceBuild && Environment.ProcessPath is not null;
 
     /// <summary><see cref="IsSupported"/> for bindings.</summary>
     public bool CanUpdate => IsSupported;

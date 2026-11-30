@@ -54,13 +54,13 @@ Each button does one thing. On the PC, pick a key and choose **Add macro…** to
 
 Every button gets its own label, icon and color. Buttons that open or switch to an app show that app's own icon. You can export a phone's setup to a file and import it on another phone.
 
-## More with Pro ⭐
+## More ways to set it up
 
 - **App layers.** Give an app its own layer of buttons, for example Excel or Outlook. While that app is in front on your PC, your phone switches to its buttons by itself. Switch to another app, and your phone goes back to your other layers.
 - **Buttons on every layer.** Turn on **Show on every layer** for a button you always want at hand, like mute or lock the PC. It stays in the same spot on all your layers, app layers too.
 - **Grid size.** Choose how many buttons your phone shows: from 2 to 5 across and 2 to 8 down (3×4 as standard). Fewer, bigger buttons, or up to 40 on one layer.
 
-⭐ **Coming with Pro:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users. See the [roadmap](ROADMAP.md).
+**Coming soon:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users. See the [roadmap](ROADMAP.md).
 
 ## Screenshots
 
@@ -96,7 +96,7 @@ An iPhone app, PandaPad for macOS and Linux, buttons that flash to show they wor
 
 ## Support PandaPad
 
-PandaPad is free and open source. If it saves you time, [buy me a beer on Ko-fi](https://ko-fi.com/codesbypandas) 🍺. As a thank-you you get a **supporter key** that unlocks the Pro features: paste it in **Settings → Support PandaPad** on your PC.
+PandaPad is free and open source, with every feature for everyone. If it saves you time, [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas) 🍺. It's a thank-you that helps keep PandaPad going; it doesn't unlock anything, because everything is already yours.
 
 ## License
 

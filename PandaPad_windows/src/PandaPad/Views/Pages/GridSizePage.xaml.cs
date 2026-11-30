@@ -8,7 +8,7 @@ using PandaPad.Services;
 namespace PandaPad.Views.Pages;
 
 /// <summary>
-/// Pro: how many keys the connected phone shows per layer, as columns and rows (the phone held
+/// How many keys the connected phone shows per layer, as columns and rows (the phone held
 /// upright). The preview follows the choice; "Apply" changes the layout, asking first when keys
 /// would be removed.
 /// </summary>
@@ -80,12 +80,11 @@ public partial class GridSizePage : Page
         return new ItemsPanelTemplate(factory);
     }
 
-    /// <summary>Applies the size (Pro), after asking when keys outside the new grid would be removed.</summary>
+    /// <summary>Applies the size, after asking when keys outside the new grid would be removed.</summary>
     private async void OnApply(object sender, RoutedEventArgs e)
     {
         var grid = Chosen;
         if (grid == App.Layout.Grid) return;
-        if (!await ProGate.AllowAsync(this, "ProFeatureGrid")) return;
 
         var removed = App.Layout.KeysOutside(grid);
         if (removed > 0)

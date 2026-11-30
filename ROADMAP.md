@@ -18,7 +18,7 @@ What's still needed:
 
 Today's PC app is Windows only (C# with WPF). Plan:
 
-- **The engine is reused.** `PandaPad.Engine` (connecting to phones, layouts, import/export, supporter keys) is plain .NET and runs on macOS and Linux as well.
+- **The engine is reused.** `PandaPad.Engine` (connecting to phones, layouts, import/export, updates) is plain .NET and runs on macOS and Linux as well.
 - **A new cross-platform UI.** WPF only exists on Windows. The likely choice is [Avalonia UI](https://avaloniaui.net/): C#, XAML much like WPF's, and it runs on Windows, macOS and Linux. Once it does everything the WPF app does, one app could serve all three systems.
 - **Each system does keys its own way.** What a key does (pressing shortcuts, typing text, media keys, switching to an app, listing installed apps and their icons, starting with the computer, the tray icon) has to be written for each system:
   - **macOS:** keyboard events through Quartz (needs the user's *Accessibility* permission), apps through `NSWorkspace`, start at login, menu bar icon.
@@ -28,9 +28,9 @@ Today's PC app is Windows only (C# with WPF). Plan:
 ## New features
 
 - **Tap feedback:** the PC answers each tap, and the key briefly flashes green (done) or red (didn't work, e.g. the app isn't open) on the phone.
-- **Sequential macros (Pro):** several commands in a row on one key, with waits in between ("switch to Outlook → new email → type my signature"). Later also *If/Else* and *Repeat*.
-- **Scripts (Pro):** short JavaScript scripts on a key, for power users. They run safely inside PandaPad (sandboxed) and can do everything the other keys can.
-- **More layers and keys (Pro).**
+- **Sequential macros:** several commands in a row on one key, with waits in between ("switch to Outlook → new email → type my signature"). Later also *If/Else* and *Repeat*.
+- **Scripts:** short JavaScript scripts on a key, for power users. They run safely inside PandaPad (sandboxed) and can do everything the other keys can.
+- **More layers.**
 - **Live keys:** keys that show a state, like whether the sound is muted.
 - **Folders:** a key that opens a group of more keys.
 - **Connecting without the automatic search:** a QR code or typing the PC's address, for networks where phones can't be found automatically.

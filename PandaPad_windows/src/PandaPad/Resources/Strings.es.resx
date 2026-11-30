@@ -93,9 +93,7 @@
   <data name="LooksButton" xml:space="preserve"><value>Etiqueta, icono y color…</value></data>
   <data name="Done" xml:space="preserve"><value>Listo</value></data>
   <data name="NavMacros" xml:space="preserve"><value>Macros y scripts</value></data>
-  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
-  <data name="ProNote" xml:space="preserve"><value>Parte de PandaPad Pro.</value></data>
-  <data name="MacrosIntro" xml:space="preserve"><value>Macros secuenciales y scripts, próximamente con PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Macros secuenciales y scripts, próximamente.</value></data>
   <data name="ScriptsTab" xml:space="preserve"><value>Scripts</value></data>
   <data name="ScriptsTitle" xml:space="preserve"><value>Tu propio código en una tecla</value></data>
   <data name="ScriptsText" xml:space="preserve"><value>Para usuarios avanzados: escribe un script corto en JavaScript, con variables, bucles y condiciones. Puede hacer todo lo que hace una tecla o una macro y se ejecuta de forma segura dentro de PandaPad.</value></data>
@@ -140,14 +138,8 @@
   <data name="AboutMotto" xml:space="preserve"><value>Pandas tranquilos. Código sólido.</value></data>
   <data name="AboutGitHub" xml:space="preserve"><value>Nuestro GitHub</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Apoya PandaPad</value></data>
-  <data name="SupportText" xml:space="preserve"><value>PandaPad es gratis y de código abierto. Si te ahorra tiempo, invítame a una cerveza: como agradecimiento recibirás una clave de colaborador que desbloquea las funciones Pro.</value></data>
+  <data name="SupportText" xml:space="preserve"><value>PandaPad es gratis y de código abierto, con todas las funciones para todos. Si te ahorra tiempo, puedes invitarnos a una cerveza para darnos las gracias y ayudar a que siga adelante.</value></data>
   <data name="BuyBeer" xml:space="preserve"><value>Invítame a una cerveza 🍺</value></data>
-  <data name="ProSourceBuild" xml:space="preserve"><value>Has compilado PandaPad desde el código, así que Pro ya está activado. ¡Que lo disfrutes!</value></data>
-  <data name="ProThanks" xml:space="preserve"><value>¡Gracias, {0}! Pro está desbloqueado.</value></data>
-  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Pega tu clave de colaborador</value></data>
-  <data name="Activate" xml:space="preserve"><value>Activar</value></data>
-  <data name="KeyInvalid" xml:space="preserve"><value>No es una clave de colaborador válida. Comprueba que la copiaste entera.</value></data>
-  <data name="RemoveKey" xml:space="preserve"><value>Quitar clave</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad es software libre bajo la GNU General Public License v3.0 y se ofrece sin ninguna garantía. Puedes compartirlo y modificarlo según esa licencia.</value></data>
   <data name="AddAppLayer" xml:space="preserve"><value>Añadir capa de app…</value></data>
   <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
@@ -158,10 +150,6 @@
   <data name="PinnedKeyTip" xml:space="preserve"><value>En todas las capas</value></data>
   <data name="PinBlockedTitle" xml:space="preserve"><value>No se puede mostrar la tecla en todas las capas</value></data>
   <data name="PinBlocked" xml:space="preserve"><value>El sitio {0} ya se usa en: {1}. Mueve o quita esas teclas primero.</value></data>
-  <data name="ProFeatureTitle" xml:space="preserve"><value>Una función Pro</value></data>
-  <data name="ProFeatureAppLayers" xml:space="preserve"><value>Las capas de app son parte de PandaPad Pro: tu teléfono cambia solo a las teclas de la app que estás usando.</value></data>
-  <data name="ProFeaturePin" xml:space="preserve"><value>Las teclas en todas las capas son parte de PandaPad Pro.</value></data>
-  <data name="EnterKey" xml:space="preserve"><value>Tengo una clave</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>¿Eliminar {0}?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>También se eliminarán las teclas de esta capa. No se puede deshacer.</value></data>
   <data name="NavGridSize" xml:space="preserve"><value>Tamaño de cuadrícula</value></data>
@@ -174,7 +162,6 @@
   <data name="GridShrinkTitle" xml:space="preserve"><value>¿Quitar {0} teclas?</value></data>
   <data name="GridShrinkBody" xml:space="preserve"><value>La nueva cuadrícula es más pequeña: se quitarán de tus capas {0} teclas que quedan fuera. No se puede deshacer.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Quitar y aplicar</value></data>
-  <data name="ProFeatureGrid" xml:space="preserve"><value>Elegir cuántas teclas muestra tu teléfono es parte de PandaPad Pro.</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Actualizaciones</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Comprobando…</value></data>

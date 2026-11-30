@@ -27,7 +27,7 @@ public sealed class ConnectionController : INotifyPropertyChanged, IAsyncDisposa
     private readonly AppSettings _settings;
     private readonly Func<string, PadLayout> _layoutFor;
     private readonly Func<string, int> _keyCountOf;
-    private readonly Func<bool> _isPro;
+
     private readonly Func<PadLayout, int?> _appLayerOf;
     private readonly PhoneDiscovery _discovery = new();
     private readonly PhoneLink _link;
@@ -44,15 +44,15 @@ public sealed class ConnectionController : INotifyPropertyChanged, IAsyncDisposa
 
     /// <param name="layoutFor">The layout of a phone (by id), sent to it as soon as it connects.</param>
     /// <param name="keyCountOf">How many keys a phone (by id) has set up, for the Devices list.</param>
-    /// <param name="isPro">Whether Pro is unlocked: app layers and keys on every layer are sent only then.</param>
+
     /// <param name="appLayerOf">The app layer the phone should show for the app in front right now, or null.</param>
     public ConnectionController(AppSettings settings, Func<string, PadLayout> layoutFor, Func<string, int> keyCountOf,
-        Func<bool> isPro, Func<PadLayout, int?> appLayerOf)
+        Func<PadLayout, int?> appLayerOf)
     {
         _settings = settings;
         _layoutFor = layoutFor;
         _keyCountOf = keyCountOf;
-        _isPro = isPro;
+
         _appLayerOf = appLayerOf;
         _link = new PhoneLink(settings.PcId, Environment.MachineName);
         _discovery.PhonesChanged += phones => OnUi(() => OnPhonesChanged(phones));
@@ -145,7 +145,7 @@ public sealed class ConnectionController : INotifyPropertyChanged, IAsyncDisposa
     /// </summary>
     public async Task SendLayoutAsync(PadLayout layout)
     {
-        await _link.SendAsync(LayoutStore.ToMessage(layout, _isPro()));
+        await _link.SendAsync(LayoutStore.ToMessage(layout));
         // The layer indexes may have changed with the layout, so this is always sent again.
         _sentAppLayer = _appLayerOf(layout);
         await _link.SendAsync(LayoutStore.AppLayerMessage(_sentAppLayer));

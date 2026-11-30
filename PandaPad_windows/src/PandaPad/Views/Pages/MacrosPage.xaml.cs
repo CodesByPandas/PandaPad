@@ -4,8 +4,8 @@ using PandaPad.Services;
 namespace PandaPad.Views.Pages;
 
 /// <summary>
-/// The Pro area: Sequential macros (several commands in a row) and Scripts (JavaScript for power
-/// users). Both come later with PandaPad Pro; for now each tab says what it will hold.
+/// Sequential macros (several commands in a row) and Scripts (JavaScript for power
+/// users). Both come in a later version; for now each tab says what it will hold.
 /// </summary>
 public partial class MacrosPage : Page
 {

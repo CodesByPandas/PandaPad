@@ -12,7 +12,7 @@ public sealed class PadLayout
     /// <summary>The most layers a layout can have.</summary>
     public const int MaxLayers = 3;
 
-    /// <summary>The most app layers a layout can have (Pro).</summary>
+    /// <summary>The most app layers a layout can have.</summary>
     public const int MaxAppLayers = 10;
 
     /// <summary>The normal layers: the phone's arrows switch between them.</summary>
@@ -20,14 +20,14 @@ public sealed class PadLayout
     public List<PadLayer> Layers { get; set; } = [];
 
     /// <summary>
-    /// App layers (Pro): each belongs to an app, and the phone shows it by itself while that app
+    /// App layers: each belongs to an app, and the phone shows it by itself while that app
     /// is in front on the PC.
     /// </summary>
     [JsonPropertyName("appLayers")]
     public List<PadLayer> AppLayers { get; set; } = [];
 
     /// <summary>
-    /// Keys on every layer (Pro): a key here shows in the same spot on all layers, app layers
+    /// Keys on every layer: a key here shows in the same spot on all layers, app layers
     /// too. Exactly <see cref="SlotsPerLayer"/> slots; null = not pinned.
     /// </summary>
     [JsonPropertyName("pinned")]
@@ -38,7 +38,7 @@ public sealed class PadLayout
     public PadTheme Theme { get; set; } = new();
 
     /// <summary>
-    /// How many keys a layer has (Pro): columns and rows as the phone is held upright. Layouts
+    /// How many keys a layer has: columns and rows as the phone is held upright. Layouts
     /// from before this setting are 3×4.
     /// </summary>
     [JsonPropertyName("grid")]
@@ -130,39 +130,31 @@ public sealed class PadLayout
         return result;
     }
 
-    /// <summary>The grid the phone gets: the chosen one with Pro, otherwise the standard 3×4.</summary>
-    public PadGrid ShownGrid(bool pro) => pro ? Grid : new PadGrid();
 
     /// <summary>Every key in the layout: on the layers, the app layers and the pinned ones.</summary>
     public IEnumerable<PadButton> AllButtons() =>
         Layers.Concat(AppLayers).SelectMany(l => l.Buttons).Concat(Pinned).OfType<PadButton>();
 
     /// <summary>
-    /// The layers as the phone gets them, in the spots of <see cref="ShownGrid"/>: the normal
-    /// layers, then (with Pro) the app layers, with the pinned keys (with Pro) put in their spots
-    /// on every layer. Without Pro a bigger or smaller grid is shown as 3×4 (the keys stay saved).
-    /// Key presses from the phone are indexes into this list.
+    /// The layers as the phone gets them: the normal layers, then the app layers, with the
+    /// pinned keys put in their spots on every layer. Key presses from the phone are indexes
+    /// into this list.
     /// </summary>
-    public IReadOnlyList<ShownLayer> Shown(bool pro)
-    {
-        var shown = Layers.Select(l => new ShownLayer(null, ForPhone(l.Buttons, pro))).ToList();
-        if (pro) shown.AddRange(AppLayers.Select(l => new ShownLayer(l.App, ForPhone(l.Buttons, pro))));
-        return shown;
-    }
+    public IReadOnlyList<ShownLayer> Shown() =>
+        Layers.Select(l => new ShownLayer(null, WithPinned(l.Buttons)))
+            .Concat(AppLayers.Select(l => new ShownLayer(l.App, WithPinned(l.Buttons))))
+            .ToList();
 
-    private IReadOnlyList<PadButton?> ForPhone(List<PadButton?> buttons, bool pro)
-    {
-        if (!pro) return Grid == ShownGrid(false) ? buttons : Remap(buttons, Grid, ShownGrid(false));
-        return buttons.Select((b, i) => i < Pinned.Count && Pinned[i] is { } pinned ? pinned : b).ToList();
-    }
+    private List<PadButton?> WithPinned(List<PadButton?> buttons) =>
+        buttons.Select((b, i) => i < Pinned.Count && Pinned[i] is { } pinned ? pinned : b).ToList();
 
     /// <summary>
     /// Where the phone should be for the app in front (by process name): the index of that app's
-    /// layer in <see cref="Shown"/>, or null for the normal layers. Always null without Pro.
+    /// layer in <see cref="Shown"/>, or null for the normal layers.
     /// </summary>
-    public int? AppLayerFor(string? process, bool pro)
+    public int? AppLayerFor(string? process)
     {
-        if (!pro || string.IsNullOrEmpty(process)) return null;
+        if (string.IsNullOrEmpty(process)) return null;
         var index = AppLayers.FindIndex(l => string.Equals(l.App?.Process, process, StringComparison.OrdinalIgnoreCase));
         return index < 0 ? null : Layers.Count + index;
     }

@@ -14,27 +14,6 @@
         <views:VisibleWhen x:Key="Visible" />
         <views:VisibleWhen x:Key="Hidden" Invert="True" />
 
-        <!-- The Pro star, like the one on "Macros and scripts" in the menu. -->
-        <ControlTemplate x:Key="ProStar" TargetType="ContentControl">
-            <Border
-                Width="20"
-                Height="20"
-                Margin="8,0,0,0"
-                VerticalAlignment="Center"
-                Background="#26FFD700"
-                BorderBrush="#FFD700"
-                BorderThickness="1"
-                CornerRadius="10"
-                ToolTip="{Binding [ProNote], Source={x:Static services:Loc.Instance}}">
-                <ui:SymbolIcon
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Filled="True"
-                    FontSize="11"
-                    Foreground="#FFD700"
-                    Symbol="Star24" />
-            </Border>
-        </ControlTemplate>
 
         <!-- No selection chrome around keys: the key itself shows the selection. -->
         <Style x:Key="PlainItem" TargetType="ListBoxItem">
@@ -263,19 +242,15 @@
                 Icon="{ui:SymbolIcon Delete24}"
                 IsEnabled="{Binding CanDeleteLayer}"
                 ToolTip="{Binding [DeleteLayer], Source={x:Static services:Loc.Instance}}" />
-            <!-- Pro: a layer the phone shows by itself while its app is in front -->
+            <!-- A layer the phone shows by itself while its app is in front -->
             <ui:Button
                 Margin="0,0,8,8"
                 Click="OnAddAppLayer"
+                Content="{Binding [AddAppLayer], Source={x:Static services:Loc.Instance}}"
                 Icon="{ui:SymbolIcon AppsAddIn24}"
                 IsEnabled="{Binding CanAddAppLayer}"
                 ToolTip="{Binding [AppLayerLimit], Source={x:Static services:Loc.Instance}}"
-                ToolTipService.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock VerticalAlignment="Center" Text="{Binding [AddAppLayer], Source={x:Static services:Loc.Instance}}" />
-                    <ContentControl Focusable="False" Template="{StaticResource ProStar}" />
-                </StackPanel>
-            </ui:Button>
+                ToolTipService.ShowOnDisabled="True" />
         </WrapPanel>
         <TextBlock
             Margin="0,4,0,0"
@@ -426,14 +401,12 @@
                             Content="{Binding [LooksButton], Source={x:Static services:Loc.Instance}}"
                             Icon="{ui:SymbolIcon PaintBrush24}" />
 
-                        <!-- Pro: the key stays in this spot on every layer, app layers too -->
-                        <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
-                            <ui:ToggleSwitch
-                                Click="OnPinClick"
-                                Content="{Binding [PinKey], Source={x:Static services:Loc.Instance}}"
-                                IsChecked="{Binding IsPinned, Mode=OneWay}" />
-                            <ContentControl Focusable="False" Template="{StaticResource ProStar}" />
-                        </StackPanel>
+                        <!-- The key stays in this spot on every layer, app layers too -->
+                        <ui:ToggleSwitch
+                            Margin="0,0,0,4"
+                            Click="OnPinClick"
+                            Content="{Binding [PinKey], Source={x:Static services:Loc.Instance}}"
+                            IsChecked="{Binding IsPinned, Mode=OneWay}" />
                         <TextBlock
                             Margin="0,0,0,16"
                             FontSize="12"

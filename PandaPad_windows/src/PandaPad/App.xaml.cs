@@ -14,7 +14,7 @@ public partial class App : Application
     private TrayIcon? _tray;
     private MainWindow? _window;
 
-    /// <summary>Which app is in front, for app layers (Pro).</summary>
+    /// <summary>Which app is in front, for app layers.</summary>
     private static ForegroundWatcher? _front;
 
     public static AppSettings Settings { get; private set; } = new();
@@ -25,8 +25,6 @@ public partial class App : Application
     /// <summary>The key layout editor (Buttons page); saves to %AppData%\PandaPad\layout.json.</summary>
     public static LayoutEditor Layout { get; private set; } = null!;
 
-    /// <summary>Whether Pro is unlocked: always in builds from source, with a supporter key in the official release.</summary>
-    public static ProLicense Pro { get; private set; } = null!;
 
     /// <summary>Updates of the official PandaPad.exe from the GitHub releases.</summary>
     public static AppUpdates Updates { get; } = new();
@@ -51,7 +49,6 @@ public partial class App : Application
         }
 
         Settings = AppSettings.Load();
-        Pro = new ProLicense(Settings);
         // Saves the PC id created on first run, so phones recognise this PC next time.
         Settings.Save();
         // Start with Windows is on by default, so the phone can connect right after sign-in.
@@ -67,16 +64,11 @@ public partial class App : Application
         // Each phone has its own layout: connecting to a phone opens its layout in the editor.
         _front = new ForegroundWatcher();
         Connection = new ConnectionController(Settings, layoutFor: Layout.LoadFor, keyCountOf: layouts.CountKeys,
-            isPro: () => Pro.IsUnlocked, appLayerOf: layout => layout.AppLayerFor(_front.Current, Pro.IsUnlocked));
-        // App layers (Pro): the phone follows the app in front.
+            appLayerOf: layout => layout.AppLayerFor(_front.Current));
+        // App layers: the phone follows the app in front.
         _front.Changed += app =>
         {
             if (Connection.ConnectedPhone?.Id == Layout.PhoneId) _ = Connection.SendAppLayerAsync(Layout.Layout);
-        };
-        // A supporter key entered or removed: app layers and keys on every layer appear or go.
-        Pro.PropertyChanged += (_, _) =>
-        {
-            if (Connection.ConnectedPhone?.Id == Layout.PhoneId) _ = Connection.SendLayoutAsync(Layout.Layout);
         };
         // Every saved change goes to the phone too.
         Layout.Saved += (phoneId, layout) =>
@@ -115,7 +107,7 @@ public partial class App : Application
     /// </summary>
     private static void RunKey(int layer, int index)
     {
-        var layers = Layout.Layout.Shown(Pro.IsUnlocked);
+        var layers = Layout.Layout.Shown();
         if (layer < 0 || layer >= layers.Count) return;
         var buttons = layers[layer].Buttons;
         if (index < 0 || index >= buttons.Count) return;

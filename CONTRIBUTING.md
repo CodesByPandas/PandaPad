@@ -40,15 +40,12 @@ dotnet run --project src/PandaPad
 
 Or open `PandaPad.sln` in Visual Studio and press F5.
 
-A build from source has **all Pro features on**. Only the official release asks for a supporter key (see below).
-
 ### Project layout
 
 | Folder | What's in it |
 | --- | --- |
-| `src/PandaPad.Engine/` | Everything that isn't UI (no WPF): finding and connecting to phones (`Connection/`), key layouts and import/export (`Layout/`), what keys do (`Actions/`, `Commands/`, `Macros/`), supporter keys (`Licensing/`) |
+| `src/PandaPad.Engine/` | Everything that isn't UI (no WPF): finding and connecting to phones (`Connection/`), key layouts and import/export (`Layout/`), what keys do (`Actions/`, `Commands/`, `Macros/`), updates from GitHub (`Updates/`) |
 | `src/PandaPad/` | The WPF app: pages, dialogs, services, translations (`Resources/Strings*.resx`) |
-| `tools/PandaPad.KeyGen/` | The maintainer's tool for supporter keys |
 
 ### Making a release
 
@@ -61,16 +58,9 @@ dotnet publish src/PandaPad/PandaPad.csproj -p:PublishProfile=Release-win-arm64
 
 The files land in `PandaPad_windows\publish\win-x64\` and `publish\win-arm64\` (not committed). In Visual Studio: right-click **PandaPad** → **Publish** → **Release-win-x64** or **Release-win-arm64**. The ARM64 build is made on any PC; running it needs an ARM PC. The version is `<Version>` in `src/PandaPad/PandaPad.csproj`.
 
-Both profiles build the **official release**: it sets `OfficialBuild=true`, so Pro asks for a supporter key.
+Both profiles build the **official release**: they set `OfficialBuild=true`, so the app updates itself from the GitHub releases (see below). A build from source, or from Visual Studio, doesn't.
 
-### Pro and supporter keys
-
-PandaPad is free and open source. People who [buy a beer on Ko-fi](https://ko-fi.com/codesbypandas) get a supporter key that unlocks Pro in the official release. Anyone who builds from source gets Pro for free, on purpose.
-
-- A key looks like `PP1-<data>.<signature>`: a name and a date, signed with the maintainer's private key (ECDSA P-256). The app checks it offline with the public key in `src/PandaPad/Services/ProLicense.cs`.
-- Only the holder of the private key can make keys that the official release accepts. The private key is never in this repository.
-- The maintainer makes keys with `dotnet run --project tools/PandaPad.KeyGen -- issue "Name"` (from the `PandaPad_windows` folder). The tool finds the private key file, or asks for it with a file picker.
-- If you publish your own fork, make your own key pair (`init --new`) and put your public key in `ProLicense.cs`.
+Every feature is free for everyone. Donations on [Ko-fi](https://ko-fi.com/codesbypandas) are welcome but unlock nothing.
 
 ## The phone app (`PandaPad_mobile/`)
 

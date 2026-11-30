@@ -84,19 +84,17 @@
                 </StackPanel>
             </Border>
 
-            <!-- Support PandaPad: a beer for the maker, a supporter key back that unlocks Pro.
-                 Built from source, Pro is simply on. -->
+            <!-- Support PandaPad: everything is free; a beer for the makers is welcome. -->
             <Border
                 Margin="0,16,0,0"
                 Padding="16"
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
-                CornerRadius="8"
-                DataContext="{x:Static local:App.Pro}">
+                CornerRadius="8">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <ui:SymbolIcon Margin="0,0,10,0" FontSize="22" Foreground="#E3B23C" Filled="True" Symbol="Star24" />
+                        <ui:SymbolIcon Margin="0,0,10,0" FontSize="22" Foreground="#E3B23C" Filled="True" Symbol="DrinkBeer24" />
                         <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Medium" Text="{Binding [SupportTitle], Source={x:Static services:Loc.Instance}}" />
                     </StackPanel>
                     <TextBlock
@@ -104,56 +102,10 @@
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding [SupportText], Source={x:Static services:Loc.Instance}}"
                         TextWrapping="Wrap" />
-
                     <ui:Button
-                        Margin="0,0,0,12"
                         Appearance="Primary"
                         Click="OnBuyBeer"
-                        Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}"
-                        Visibility="{Binding CanDonate, Converter={StaticResource Visible}}" />
-
-                    <!-- Built from source -->
-                    <TextBlock
-                        Text="{Binding [ProSourceBuild], Source={x:Static services:Loc.Instance}}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding BuiltFromSource, Converter={StaticResource Visible}}" />
-
-                    <!-- Official build with a key -->
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding HasKey, Converter={StaticResource Visible}}">
-                        <TextBlock x:Name="ThanksText" VerticalAlignment="Center" TextWrapping="Wrap" />
-                        <ui:Button
-                            Margin="12,0,0,0"
-                            Appearance="Transparent"
-                            Click="OnRemoveKey"
-                            Content="{Binding [RemoveKey], Source={x:Static services:Loc.Instance}}" />
-                    </StackPanel>
-
-                    <!-- Official build without a key -->
-                    <StackPanel Visibility="{Binding NeedsKey, Converter={StaticResource Visible}}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:TextBox
-                                x:Name="KeyBox"
-                                Icon="{ui:SymbolIcon Key24}"
-                                PlaceholderText="{Binding [SupporterKeyPlaceholder], Source={x:Static services:Loc.Instance}}"
-                                TextChanged="OnKeyChanged" />
-                            <ui:Button
-                                Grid.Column="1"
-                                Margin="8,0,0,0"
-                                Click="OnActivate"
-                                Content="{Binding [Activate], Source={x:Static services:Loc.Instance}}" />
-                        </Grid>
-                        <TextBlock
-                            x:Name="KeyProblem"
-                            Margin="2,6,0,0"
-                            FontSize="12"
-                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                            Text="{Binding [KeyInvalid], Source={x:Static services:Loc.Instance}}"
-                            Visibility="Collapsed" />
-                    </StackPanel>
+                        Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}" />
                 </StackPanel>
             </Border>
         </StackPanel>

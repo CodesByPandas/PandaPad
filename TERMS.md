@@ -21,14 +21,14 @@ So:
 - **Don't put secrets in your buttons.** The PC stores button setups as plain files (see the [privacy policy](PRIVACY.md)).
 - **Use it on networks you trust.** The phone and PC talk directly over your local network, and that connection isn't encrypted.
 
-## 3. Pro features and supporter keys
+## 3. Everything is free; donations are welcome
 
-Some features are marked **Pro**. In the official PandaPad for Windows download, Pro is unlocked with a **supporter key**: our thank-you when you [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas). Copies built from the source code have Pro unlocked anyway; that's on purpose, and allowed.
+Every feature of PandaPad is free for everyone. Nothing is locked, and there's nothing to buy, in either app.
 
-- **A donation is a voluntary gift** to support PandaPad's development. It's not a purchase of software, a subscription or a promise of future features. Payments are handled by Ko-fi under [Ko-fi's terms](https://more.ko-fi.com/terms). Refunds depend on Ko-fi's rules and the law where you live.
-- **Your supporter key is personal.** Please don't publish or share it.
-- **A key keeps unlocking the Pro features** of the official PandaPad for Windows, now and in later versions. What Pro includes may change over time.
-- **The phone app has no purchases.** Pro is only on the PC.
+If PandaPad saves you time, you can [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas):
+
+- **A donation is a voluntary gift** to support PandaPad's development. It doesn't buy software, features, a subscription or support, and it doesn't unlock anything.
+- **Payments are handled by Ko-fi** under [Ko-fi's terms](https://more.ko-fi.com/terms). Refunds depend on Ko-fi's rules and the law where you live.
 
 ## 4. Updates
 

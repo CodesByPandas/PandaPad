@@ -93,9 +93,7 @@
   <data name="LooksButton" xml:space="preserve"><value>Label, icon and color…</value></data>
   <data name="Done" xml:space="preserve"><value>Done</value></data>
   <data name="NavMacros" xml:space="preserve"><value>Macros and scripts</value></data>
-  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
-  <data name="ProNote" xml:space="preserve"><value>Part of PandaPad Pro.</value></data>
-  <data name="MacrosIntro" xml:space="preserve"><value>Sequential macros and scripts, coming with PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Sequential macros and scripts, coming soon.</value></data>
   <data name="ScriptsTab" xml:space="preserve"><value>Scripts</value></data>
   <data name="ScriptsTitle" xml:space="preserve"><value>Your own code on a key</value></data>
   <data name="ScriptsText" xml:space="preserve"><value>For advanced users: write a short script in JavaScript, with variables, loops and conditions. It can do everything a key or macro can, and runs safely inside PandaPad.</value></data>
@@ -140,14 +138,8 @@
   <data name="AboutMotto" xml:space="preserve"><value>Chill pandas. Solid code.</value></data>
   <data name="AboutGitHub" xml:space="preserve"><value>Our GitHub</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Support PandaPad</value></data>
-  <data name="SupportText" xml:space="preserve"><value>PandaPad is free and open source. If it saves you time, buy me a beer: as a thank-you you get a supporter key that unlocks the Pro features.</value></data>
+  <data name="SupportText" xml:space="preserve"><value>PandaPad is free and open source, with every feature for everyone. If it saves you time, you can buy us a beer to say thanks and keep it going.</value></data>
   <data name="BuyBeer" xml:space="preserve"><value>Buy me a beer 🍺</value></data>
-  <data name="ProSourceBuild" xml:space="preserve"><value>You built PandaPad from source, so Pro is already on. Enjoy!</value></data>
-  <data name="ProThanks" xml:space="preserve"><value>Thank you, {0}! Pro is unlocked.</value></data>
-  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Paste your supporter key</value></data>
-  <data name="Activate" xml:space="preserve"><value>Activate</value></data>
-  <data name="KeyInvalid" xml:space="preserve"><value>That isn't a valid supporter key. Check that you copied all of it.</value></data>
-  <data name="RemoveKey" xml:space="preserve"><value>Remove key</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad is free software under the GNU General Public License v3.0, and comes with no warranty. You may share and change it under that license.</value></data>
   <data name="AddAppLayer" xml:space="preserve"><value>Add app layer…</value></data>
   <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
@@ -158,10 +150,6 @@
   <data name="PinnedKeyTip" xml:space="preserve"><value>On every layer</value></data>
   <data name="PinBlockedTitle" xml:space="preserve"><value>Can't show the key on every layer</value></data>
   <data name="PinBlocked" xml:space="preserve"><value>Spot {0} is already used on: {1}. Move or remove those keys first.</value></data>
-  <data name="ProFeatureTitle" xml:space="preserve"><value>A Pro feature</value></data>
-  <data name="ProFeatureAppLayers" xml:space="preserve"><value>App layers come with PandaPad Pro: your phone switches to the keys for the app you are using, by itself.</value></data>
-  <data name="ProFeaturePin" xml:space="preserve"><value>Keys on every layer come with PandaPad Pro.</value></data>
-  <data name="EnterKey" xml:space="preserve"><value>I have a key</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>Delete {0}?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>The keys on this layer will be deleted too. This can't be undone.</value></data>
   <data name="NavGridSize" xml:space="preserve"><value>Grid size</value></data>
@@ -174,7 +162,6 @@
   <data name="GridShrinkTitle" xml:space="preserve"><value>Remove {0} keys?</value></data>
   <data name="GridShrinkBody" xml:space="preserve"><value>The new grid is smaller: {0} keys outside it will be removed from your layers. This can't be undone.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Remove and apply</value></data>
-  <data name="ProFeatureGrid" xml:space="preserve"><value>Choosing how many keys your phone shows comes with PandaPad Pro.</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Updates</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Check for updates</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Checking…</value></data>

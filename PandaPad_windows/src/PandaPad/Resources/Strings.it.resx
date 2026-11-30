@@ -93,9 +93,7 @@
   <data name="LooksButton" xml:space="preserve"><value>Etichetta, icona e colore…</value></data>
   <data name="Done" xml:space="preserve"><value>Fatto</value></data>
   <data name="NavMacros" xml:space="preserve"><value>Macro e script</value></data>
-  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
-  <data name="ProNote" xml:space="preserve"><value>Parte di PandaPad Pro.</value></data>
-  <data name="MacrosIntro" xml:space="preserve"><value>Macro sequenziali e script, in arrivo con PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Macro sequenziali e script, in arrivo.</value></data>
   <data name="ScriptsTab" xml:space="preserve"><value>Script</value></data>
   <data name="ScriptsTitle" xml:space="preserve"><value>Il tuo codice su un tasto</value></data>
   <data name="ScriptsText" xml:space="preserve"><value>Per utenti esperti: scrivi un breve script in JavaScript, con variabili, cicli e condizioni. Può fare tutto ciò che fanno un tasto o una macro e viene eseguito in sicurezza dentro PandaPad.</value></data>
@@ -140,14 +138,8 @@
   <data name="AboutMotto" xml:space="preserve"><value>Panda rilassati. Codice solido.</value></data>
   <data name="AboutGitHub" xml:space="preserve"><value>Il nostro GitHub</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Sostieni PandaPad</value></data>
-  <data name="SupportText" xml:space="preserve"><value>PandaPad è gratuito e open source. Se ti fa risparmiare tempo, offrimi una birra: per ringraziarti riceverai una chiave sostenitore che sblocca le funzioni Pro.</value></data>
+  <data name="SupportText" xml:space="preserve"><value>PandaPad è gratuito e open source, con tutte le funzioni per tutti. Se ti fa risparmiare tempo, puoi offrirci una birra per dire grazie e aiutarlo ad andare avanti.</value></data>
   <data name="BuyBeer" xml:space="preserve"><value>Offrimi una birra 🍺</value></data>
-  <data name="ProSourceBuild" xml:space="preserve"><value>Hai compilato PandaPad dal codice sorgente, quindi Pro è già attivo. Buon divertimento!</value></data>
-  <data name="ProThanks" xml:space="preserve"><value>Grazie, {0}! Pro è sbloccato.</value></data>
-  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Incolla la tua chiave sostenitore</value></data>
-  <data name="Activate" xml:space="preserve"><value>Attiva</value></data>
-  <data name="KeyInvalid" xml:space="preserve"><value>Questa non è una chiave sostenitore valida. Controlla di averla copiata tutta.</value></data>
-  <data name="RemoveKey" xml:space="preserve"><value>Rimuovi chiave</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad è software libero sotto la GNU General Public License v3.0 ed è fornito senza alcuna garanzia. Puoi condividerlo e modificarlo secondo quella licenza.</value></data>
   <data name="AddAppLayer" xml:space="preserve"><value>Aggiungi livello app…</value></data>
   <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
@@ -158,10 +150,6 @@
   <data name="PinnedKeyTip" xml:space="preserve"><value>Su ogni livello</value></data>
   <data name="PinBlockedTitle" xml:space="preserve"><value>Impossibile mostrare il tasto su ogni livello</value></data>
   <data name="PinBlocked" xml:space="preserve"><value>La posizione {0} è già usata su: {1}. Sposta o rimuovi prima quei tasti.</value></data>
-  <data name="ProFeatureTitle" xml:space="preserve"><value>Una funzione Pro</value></data>
-  <data name="ProFeatureAppLayers" xml:space="preserve"><value>I livelli app fanno parte di PandaPad Pro: il telefono passa da solo ai tasti dell'app che stai usando.</value></data>
-  <data name="ProFeaturePin" xml:space="preserve"><value>I tasti su ogni livello fanno parte di PandaPad Pro.</value></data>
-  <data name="EnterKey" xml:space="preserve"><value>Ho una chiave</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>Eliminare {0}?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>Verranno eliminati anche i tasti di questo livello. Non si può annullare.</value></data>
   <data name="NavGridSize" xml:space="preserve"><value>Dimensione griglia</value></data>
@@ -174,7 +162,6 @@
   <data name="GridShrinkTitle" xml:space="preserve"><value>Rimuovere {0} tasti?</value></data>
   <data name="GridShrinkBody" xml:space="preserve"><value>La nuova griglia è più piccola: {0} tasti fuori da essa verranno rimossi dai tuoi livelli. Non si può annullare.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Rimuovi e applica</value></data>
-  <data name="ProFeatureGrid" xml:space="preserve"><value>Scegliere quanti tasti mostra il telefono fa parte di PandaPad Pro.</value></data>
   <data name="UpdatesTitle" xml:space="preserve"><value>Aggiornamenti</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Cerca aggiornamenti</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Controllo…</value></data>

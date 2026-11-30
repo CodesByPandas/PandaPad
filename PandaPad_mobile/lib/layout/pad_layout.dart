@@ -10,7 +10,7 @@ class PadLayout {
   static const int defaultColumns = 3;
   static const int defaultRows = 4;
 
-  /// The grid sizes the PC may choose (Pro): 2–5 columns, 2–8 rows, upright.
+  /// The grid sizes the PC may choose: 2–5 columns, 2–8 rows, upright.
   static const int minColumns = 2;
   static const int maxColumns = 5;
   static const int minRows = 2;

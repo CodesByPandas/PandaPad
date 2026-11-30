@@ -13,16 +13,10 @@ public partial class SettingsPage : Page
         InitializeComponent();
         FillLanguages();
         AutostartSwitch.IsChecked = Autostart.IsEnabled;
-        ShowThanks();
 
         // "System default" is itself translated, so refill the list after a language change.
         Loc.Instance.LanguageChanged += FillLanguages;
-        Loc.Instance.LanguageChanged += ShowThanks;
-        Unloaded += (_, _) =>
-        {
-            Loc.Instance.LanguageChanged -= FillLanguages;
-            Loc.Instance.LanguageChanged -= ShowThanks;
-        };
+        Unloaded += (_, _) => Loc.Instance.LanguageChanged -= FillLanguages;
     }
 
     // ---- Updates ----
@@ -34,27 +28,7 @@ public partial class SettingsPage : Page
 
     // ---- Support PandaPad ----
 
-    private void ShowThanks() =>
-        ThanksText.Text = App.Pro.SupporterName is { } name ? string.Format(Loc.Instance["ProThanks"], name) : "";
-
-    private void OnBuyBeer(object sender, RoutedEventArgs e) => ProLicense.OpenDonatePage();
-
-    private void OnKeyChanged(object sender, TextChangedEventArgs e) => KeyProblem.Visibility = Visibility.Collapsed;
-
-    private void OnActivate(object sender, RoutedEventArgs e)
-    {
-        if (App.Pro.Activate(KeyBox.Text))
-        {
-            KeyBox.Text = "";
-            ShowThanks();
-        }
-        else
-        {
-            KeyProblem.Visibility = Visibility.Visible;
-        }
-    }
-
-    private void OnRemoveKey(object sender, RoutedEventArgs e) => App.Pro.RemoveKey();
+    private void OnBuyBeer(object sender, RoutedEventArgs e) => Donate.OpenPage();
 
     private void FillLanguages()
     {
