@@ -102,6 +102,8 @@ PandaPad is free and open source. If it saves you time, [buy me a beer on Ko-fi]
 
 PandaPad is free software under the [GNU General Public License v3.0](LICENSE). Want to build it yourself or help out? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+See also the [privacy policy](PRIVACY.md) (in short: no accounts, no ads, no tracking, and your buttons stay on your own devices) and the [terms and conditions](TERMS.md).
+
 ---
 
 *Your phone. Your buttons. Your PC does the rest.*
