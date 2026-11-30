@@ -1,0 +1,152 @@
+# PandaPad: one .gitignore for both apps.
+# Rules for one app are limited to its folder, so they can't hide the other app's files
+# (e.g. .NET's "Debug/" would otherwise hide the phone app's android/app/src/debug/).
+# Flutter's own small .gitignore files in PandaPad_mobile/android/ and ios/ stay where they are.
+
+# ---------- Everywhere ----------
+
+# Secrets: never commit keys or certificates (supporter key, Android release key…).
+*.pem
+*.pfx
+*.jks
+*.keystore
+key.properties
+.env
+
+# Operating system and editor junk
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+*.lnk
+*.swp
+*~
+*.log
+.idea/
+.history/
+
+# ---------- Windows app (PandaPad_windows/) ----------
+
+# Visual Studio
+/PandaPad_windows/.vs/
+/PandaPad_windows/**/*.suo
+/PandaPad_windows/**/*.user
+/PandaPad_windows/**/*.rsuser
+/PandaPad_windows/**/*.userosscache
+/PandaPad_windows/**/*.sln.docstates
+/PandaPad_windows/**/*.userprefs
+/PandaPad_windows/**/*.VisualState.xml
+/PandaPad_windows/**/*.DotSettings.user
+/PandaPad_windows/**/_ReSharper*/
+/PandaPad_windows/**/*.[Rr]e[Ss]harper
+/PandaPad_windows/**/.vscode/*
+!/PandaPad_windows/**/.vscode/settings.json
+!/PandaPad_windows/**/.vscode/tasks.json
+!/PandaPad_windows/**/.vscode/launch.json
+!/PandaPad_windows/**/.vscode/extensions.json
+/PandaPad_windows/**/*.code-workspace
+
+# Build results
+/PandaPad_windows/**/[Dd]ebug/
+/PandaPad_windows/**/[Dd]ebugPublic/
+/PandaPad_windows/**/[Rr]elease/
+/PandaPad_windows/**/[Rr]eleases/
+/PandaPad_windows/**/x64/
+/PandaPad_windows/**/x86/
+/PandaPad_windows/**/[Aa][Rr][Mm]/
+/PandaPad_windows/**/[Aa][Rr][Mm]64/
+/PandaPad_windows/**/bld/
+/PandaPad_windows/**/[Bb]in/
+/PandaPad_windows/**/[Oo]bj/
+/PandaPad_windows/**/[Ll]og/
+/PandaPad_windows/**/[Ll]ogs/
+/PandaPad_windows/**/artifacts/
+/PandaPad_windows/**/*_wpftmp.csproj
+/PandaPad_windows/**/*.binlog
+/PandaPad_windows/**/*.pdb
+/PandaPad_windows/**/*.tmp
+/PandaPad_windows/**/*.cache
+!/PandaPad_windows/**/*.[Cc]ache/
+/PandaPad_windows/**/[Tt]est[Rr]esult*/
+/PandaPad_windows/**/BenchmarkDotNet.Artifacts/
+
+# Publishing: the release output, and publish profiles except the shared release profile
+/PandaPad_windows/publish/
+/PandaPad_windows/**/*.pubxml
+!/PandaPad_windows/src/PandaPad/Properties/PublishProfiles/Release-win-x64.pubxml
+/PandaPad_windows/**/*.[Pp]ublish.xml
+/PandaPad_windows/**/*.publishproj
+/PandaPad_windows/**/*.publishsettings
+/PandaPad_windows/**/*.azurePubxml
+
+# NuGet
+/PandaPad_windows/**/*.nupkg
+/PandaPad_windows/**/*.snupkg
+/PandaPad_windows/**/[Pp]ackages/*
+!/PandaPad_windows/**/[Pp]ackages/build/
+/PandaPad_windows/**/*.nuget.props
+/PandaPad_windows/**/*.nuget.targets
+/PandaPad_windows/**/project.lock.json
+/PandaPad_windows/**/project.fragment.lock.json
+
+# Installers and app packages
+/PandaPad_windows/**/AppPackages/
+/PandaPad_windows/**/BundleArtifacts/
+/PandaPad_windows/**/*.appx
+/PandaPad_windows/**/*.appxbundle
+/PandaPad_windows/**/*.appxupload
+/PandaPad_windows/**/*.msix
+/PandaPad_windows/**/*.msi
+/PandaPad_windows/**/*.cab
+
+# Upgrade and backup leftovers
+/PandaPad_windows/**/_UpgradeReport_Files/
+/PandaPad_windows/**/Backup*/
+/PandaPad_windows/**/UpgradeLog*.XML
+/PandaPad_windows/**/UpgradeLog*.htm
+/PandaPad_windows/**/MigrationBackup/
+/PandaPad_windows/**/.localhistory/
+/PandaPad_windows/**/.vshistory/
+
+# ---------- Phone app (PandaPad_mobile/) ----------
+
+# Flutter, Dart and Pub
+/PandaPad_mobile/.dart_tool/
+/PandaPad_mobile/.flutter-plugins-dependencies
+/PandaPad_mobile/.pub-cache/
+/PandaPad_mobile/.pub/
+/PandaPad_mobile/build/
+/PandaPad_mobile/coverage/
+/PandaPad_mobile/**/doc/api/
+/PandaPad_mobile/**/ios/Flutter/.last_build_id
+/PandaPad_mobile/.widget_preview/
+/PandaPad_mobile/migrate_working_dir/
+
+# Symbolication and obfuscation
+/PandaPad_mobile/**/app.*.symbols
+/PandaPad_mobile/**/app.*.map.json
+
+# Android Studio build artifacts
+/PandaPad_mobile/android/app/debug
+/PandaPad_mobile/android/app/profile
+/PandaPad_mobile/android/app/release
+
+# IntelliJ / Android Studio
+/PandaPad_mobile/**/*.iml
+/PandaPad_mobile/**/*.ipr
+/PandaPad_mobile/**/*.iws
+
+# Other tools
+/PandaPad_mobile/**/*.class
+/PandaPad_mobile/**/*.pyc
+/PandaPad_mobile/**/.atom/
+/PandaPad_mobile/**/.build/
+/PandaPad_mobile/**/.buildlog/
+/PandaPad_mobile/**/.svn/
+/PandaPad_mobile/**/.swiftpm/

@@ -12,7 +12,7 @@ PandaPad has two apps that work together. For what PandaPad does, see the [READM
 - The phone runs a small WebSocket server and announces itself on the local network (mDNS, `_pandapad._tcp`) while the app is open. The PC lists the phones it finds, the user picks one, and the PC connects. The phone asks once whether to allow that PC.
 - The PC owns everything: layers, keys, icons, the phone's theme. Each phone has its own layout in `%AppData%\PandaPad\layouts\` on the PC.
 - The phone keeps nothing of its own: it draws what the PC sends. When a key is tapped, the phone sends `tap {layer, button}`, and the PC looks up and runs what that key does.
-- How the two talk is described in `docs/protocol.md`. Each app has a copy (`PandaPad_windows/docs/` and `PandaPad_mobile/docs/`); they must stay identical, so change both.
+- How the two talk is described in [docs/protocol.md](docs/protocol.md). A change there usually means changing both apps.
 
 ## Translations
 

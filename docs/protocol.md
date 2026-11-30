@@ -1,6 +1,6 @@
 # PandaPad phone ↔ PC protocol
 
-This file is kept identical in `PandaPad_mobile/docs/` and `PandaPad_windows/docs/`. Change both.
+How the phone app (`PandaPad_mobile/`) and the PC app (`PandaPad_windows/`) talk to each other. A change here usually means changing both apps.
 
 ## Roles
 

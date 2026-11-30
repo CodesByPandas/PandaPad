@@ -1,3 +1,5 @@
+[![Buy me a beer on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/codesbypandas)
+
 # 🐼 PandaPad
 
 **Turn your phone into a control panel for your PC.**
