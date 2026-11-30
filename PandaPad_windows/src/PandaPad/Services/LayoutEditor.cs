@@ -244,6 +244,9 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         if (!CanAddLayer) return;
         var at = IsAppLayer ? Layout.Layers.Count : _layerIndex + 1;
         Layout.Layers.Insert(at, PadLayer.CreateEmpty(""));
+        // The new entry goes into the list in its place, so the entry selected now stays in the
+        // list as it is (renaming it in place would leave the dropdown blank).
+        LayerNames.Insert(at, DisplayName(at));
         _layerIndex = at;
         RefreshLayerNames();
         LoadSlots();
@@ -254,9 +257,14 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     public void DeleteLayer()
     {
         if (!CanDeleteLayer) return;
-        if (IsAppLayer) Layout.AppLayers.RemoveAt(_layerIndex - Layout.Layers.Count);
-        else Layout.Layers.RemoveAt(_layerIndex);
-        _layerIndex = Math.Min(_layerIndex, LayerCount - 1);
+        var deleted = _layerIndex;
+        // After a delete the editor always goes back to the first layer. The dropdown is moved
+        // there before the deleted layer leaves the list: a dropdown whose selected entry is
+        // removed shows nothing, even when it's told which entry to show afterwards.
+        _layerIndex = 0;
+        Raise(nameof(LayerIndex));
+        if (deleted >= Layout.Layers.Count) Layout.AppLayers.RemoveAt(deleted - Layout.Layers.Count);
+        else Layout.Layers.RemoveAt(deleted);
         RefreshLayerNames();
         LoadSlots();
         RaiseLayers();

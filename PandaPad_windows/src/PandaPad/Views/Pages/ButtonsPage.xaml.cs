@@ -209,7 +209,25 @@ public partial class ButtonsPage : Page
 
     private void OnAddLayer(object sender, RoutedEventArgs e) => App.Layout.AddLayer();
 
-    private void OnDeleteLayer(object sender, RoutedEventArgs e) => App.Layout.DeleteLayer();
+    /// <summary>Deletes the layer being edited, with its keys, after asking.</summary>
+    private async void OnDeleteLayer(object sender, RoutedEventArgs e)
+    {
+        if (!App.Layout.CanDeleteLayer) return;
+        var index = App.Layout.LayerIndex;
+        var name = App.Layout.LayerNames[index];
+        var confirm = new Wpf.Ui.Controls.MessageBox
+        {
+            Title = string.Format(Loc.Instance["DeleteLayerTitle"], name),
+            Content = new System.Windows.Controls.TextBlock { Text = Loc.Instance["DeleteLayerBody"], TextWrapping = TextWrapping.Wrap, MaxWidth = 420 },
+            PrimaryButtonText = Loc.Instance["DeleteLayer"],
+            PrimaryButtonAppearance = Wpf.Ui.Controls.ControlAppearance.Danger,
+            CloseButtonText = Loc.Instance["Cancel"],
+        };
+        if (await confirm.ShowDialogAsync() != Wpf.Ui.Controls.MessageBoxResult.Primary) return;
+        // The layer shown may have changed while the question was open (e.g. the phone disconnected).
+        if (App.Layout.LayerIndex != index || App.Layout.LayerNames[index] != name) return;
+        App.Layout.DeleteLayer();
+    }
 
     /// <summary>Pro: a layer for an app, picked from the open apps (or by its program file).</summary>
     private async void OnAddAppLayer(object sender, RoutedEventArgs e)

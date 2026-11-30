@@ -162,4 +162,6 @@
   <data name="ProFeatureAppLayers" xml:space="preserve"><value>Las capas de app son parte de PandaPad Pro: tu teléfono cambia solo a las teclas de la app que estás usando.</value></data>
   <data name="ProFeaturePin" xml:space="preserve"><value>Las teclas en todas las capas son parte de PandaPad Pro.</value></data>
   <data name="EnterKey" xml:space="preserve"><value>Tengo una clave</value></data>
+  <data name="DeleteLayerTitle" xml:space="preserve"><value>¿Eliminar {0}?</value></data>
+  <data name="DeleteLayerBody" xml:space="preserve"><value>También se eliminarán las teclas de esta capa. No se puede deshacer.</value></data>
 </root>

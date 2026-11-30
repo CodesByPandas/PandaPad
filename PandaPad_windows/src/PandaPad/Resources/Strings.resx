@@ -162,4 +162,6 @@
   <data name="ProFeatureAppLayers" xml:space="preserve"><value>App layers come with PandaPad Pro: your phone switches to the keys for the app you are using, by itself.</value></data>
   <data name="ProFeaturePin" xml:space="preserve"><value>Keys on every layer come with PandaPad Pro.</value></data>
   <data name="EnterKey" xml:space="preserve"><value>I have a key</value></data>
+  <data name="DeleteLayerTitle" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="DeleteLayerBody" xml:space="preserve"><value>The keys on this layer will be deleted too. This can't be undone.</value></data>
 </root>

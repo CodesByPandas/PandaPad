@@ -162,4 +162,6 @@
   <data name="ProFeatureAppLayers" xml:space="preserve"><value>Τα επίπεδα εφαρμογών είναι μέρος του PandaPad Pro: το κινητό σας αλλάζει μόνο του στα πλήκτρα της εφαρμογής που χρησιμοποιείτε.</value></data>
   <data name="ProFeaturePin" xml:space="preserve"><value>Τα πλήκτρα σε κάθε επίπεδο είναι μέρος του PandaPad Pro.</value></data>
   <data name="EnterKey" xml:space="preserve"><value>Έχω κλειδί</value></data>
+  <data name="DeleteLayerTitle" xml:space="preserve"><value>Διαγραφή: {0};</value></data>
+  <data name="DeleteLayerBody" xml:space="preserve"><value>Θα διαγραφούν και τα πλήκτρα αυτού του επιπέδου. Αυτό δεν αναιρείται.</value></data>
 </root>

@@ -162,4 +162,6 @@
   <data name="ProFeatureAppLayers" xml:space="preserve"><value>I livelli app fanno parte di PandaPad Pro: il telefono passa da solo ai tasti dell'app che stai usando.</value></data>
   <data name="ProFeaturePin" xml:space="preserve"><value>I tasti su ogni livello fanno parte di PandaPad Pro.</value></data>
   <data name="EnterKey" xml:space="preserve"><value>Ho una chiave</value></data>
+  <data name="DeleteLayerTitle" xml:space="preserve"><value>Eliminare {0}?</value></data>
+  <data name="DeleteLayerBody" xml:space="preserve"><value>Verranno eliminati anche i tasti di questo livello. Non si può annullare.</value></data>
 </root>

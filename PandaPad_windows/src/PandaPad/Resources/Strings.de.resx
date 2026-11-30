@@ -162,4 +162,6 @@
   <data name="ProFeatureAppLayers" xml:space="preserve"><value>App-Ebenen gehören zu PandaPad Pro: Dein Handy wechselt von selbst zu den Tasten der App, die du gerade benutzt.</value></data>
   <data name="ProFeaturePin" xml:space="preserve"><value>Tasten auf jeder Ebene gehören zu PandaPad Pro.</value></data>
   <data name="EnterKey" xml:space="preserve"><value>Ich habe einen Schlüssel</value></data>
+  <data name="DeleteLayerTitle" xml:space="preserve"><value>{0} löschen?</value></data>
+  <data name="DeleteLayerBody" xml:space="preserve"><value>Die Tasten auf dieser Ebene werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.</value></data>
 </root>
