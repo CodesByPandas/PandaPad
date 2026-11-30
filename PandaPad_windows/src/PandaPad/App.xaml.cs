@@ -1,5 +1,6 @@
 using System.Windows;
 using PandaPad.Engine.Actions;
+using PandaPad.Engine.Commands;
 using PandaPad.Engine.Layout;
 using PandaPad.Engine.Macros;
 using PandaPad.Services;
@@ -12,6 +13,9 @@ public partial class App : Application
     private SingleInstance? _singleInstance;
     private TrayIcon? _tray;
     private MainWindow? _window;
+
+    /// <summary>Which app is in front, for app layers (Pro).</summary>
+    private static ForegroundWatcher? _front;
 
     public static AppSettings Settings { get; private set; } = new();
 
@@ -55,7 +59,19 @@ public partial class App : Application
         var layouts = new LayoutStore();
         Layout = new LayoutEditor(layouts);
         // Each phone has its own layout: connecting to a phone opens its layout in the editor.
-        Connection = new ConnectionController(Settings, layoutFor: Layout.LoadFor, keyCountOf: layouts.CountKeys);
+        _front = new ForegroundWatcher();
+        Connection = new ConnectionController(Settings, layoutFor: Layout.LoadFor, keyCountOf: layouts.CountKeys,
+            isPro: () => Pro.IsUnlocked, appLayerOf: layout => layout.AppLayerFor(_front.Current, Pro.IsUnlocked));
+        // App layers (Pro): the phone follows the app in front.
+        _front.Changed += app =>
+        {
+            if (Connection.ConnectedPhone?.Id == Layout.PhoneId) _ = Connection.SendAppLayerAsync(Layout.Layout);
+        };
+        // A supporter key entered or removed: app layers and keys on every layer appear or go.
+        Pro.PropertyChanged += (_, _) =>
+        {
+            if (Connection.ConnectedPhone?.Id == Layout.PhoneId) _ = Connection.SendLayoutAsync(Layout.Layout);
+        };
         // Every saved change goes to the phone too.
         Layout.Saved += (phoneId, layout) =>
         {
@@ -84,18 +100,24 @@ public partial class App : Application
         if (!e.Args.Contains(Autostart.HiddenArg)) ShowMainWindow();
     }
 
-    /// <summary>Runs what the pressed key is set up to do. Out-of-range keys (an older layout on the phone) are ignored.</summary>
+    /// <summary>
+    /// Runs what the pressed key is set up to do. The indexes are into the layers as the phone
+    /// got them (app layers and keys on every layer included). Out-of-range keys (an older
+    /// layout on the phone) are ignored.
+    /// </summary>
     private static void RunKey(int layer, int index)
     {
-        var layers = Layout.Layout.Layers;
+        var layers = Layout.Layout.Shown(Pro.IsUnlocked);
         if (layer < 0 || layer >= layers.Count) return;
         var buttons = layers[layer].Buttons;
         if (index < 0 || index >= buttons.Count) return;
         switch (buttons[index]?.Action)
         {
             // A macro runs in the background (typing takes a moment); pressing the key again stops it.
+            // A key on every layer is the same key wherever it's pressed.
             case { Type: PadAction.RunMacro, Command: { } command }:
-                Macros.Toggle($"{layer}:{index}", command);
+                var pinned = ReferenceEquals(buttons[index], Layout.Layout.Pinned[index]);
+                Macros.Toggle(pinned ? $"pinned:{index}" : $"{layer}:{index}", command);
                 break;
             case { } action:
                 ActionRunner.Run(action);
@@ -123,6 +145,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _front?.Dispose();
         _tray?.Dispose();
         _singleInstance?.Dispose();
         base.OnExit(e);

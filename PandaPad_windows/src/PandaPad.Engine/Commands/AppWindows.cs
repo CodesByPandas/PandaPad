@@ -62,24 +62,46 @@ public static class AppWindows
         EnumWindows((window, _) =>
         {
             if (!IsTaskbarWindow(window)) return true;
-            GetWindowThreadProcessId(window, out var pid);
-            if (ProcessNameOf((int)pid) == "ApplicationFrameHost")
-            {
-                var inner = 0u;
-                EnumChildWindows(window, (child, _) =>
-                {
-                    GetWindowThreadProcessId(child, out var childPid);
-                    if (childPid == pid) return true;
-                    inner = childPid;
-                    return false;
-                }, IntPtr.Zero);
-                if (inner == 0) return true; // a suspended Store app's empty frame
-                pid = inner;
-            }
-            result.Add((window, (int)pid));
+            // 0: a suspended Store app's empty frame
+            if (AppPidOf(window) is var pid and not 0) result.Add((window, pid));
             return true;
         }, IntPtr.Zero);
         return result;
+    }
+
+    /// <summary>
+    /// The process of the app that owns a top-level window. A Store app is drawn inside an
+    /// ApplicationFrameHost window and found through the inner window; 0 if there is none (yet).
+    /// </summary>
+    private static int AppPidOf(IntPtr window)
+    {
+        GetWindowThreadProcessId(window, out var pid);
+        if (ProcessNameOf((int)pid) != "ApplicationFrameHost") return (int)pid;
+        var inner = 0u;
+        EnumChildWindows(window, (child, _) =>
+        {
+            GetWindowThreadProcessId(child, out var childPid);
+            if (childPid == pid) return true;
+            inner = childPid;
+            return false;
+        }, IntPtr.Zero);
+        return (int)inner;
+    }
+
+    /// <summary>
+    /// The app whose window just came to the front, by process name (like <see cref="OpenAppWindow.ProcessName"/>).
+    /// "" when the desktop came to the front. Null when it isn't an app's window: the taskbar,
+    /// Start, Alt+Tab, a dialog, or PandaPad itself (then the phone should stay where it is).
+    /// </summary>
+    public static string? FrontApp(IntPtr window)
+    {
+        if (window == IntPtr.Zero) return null;
+        var className = new StringBuilder(64);
+        GetClassName(window, className, className.Capacity);
+        if (className.ToString() is "Progman" or "WorkerW") return "";
+        if (!IsTaskbarWindow(window)) return null;
+        var pid = AppPidOf(window);
+        return pid == 0 || pid == Environment.ProcessId ? null : ProcessNameOf(pid);
     }
 
     private static bool IsTaskbarWindow(IntPtr window)
@@ -145,6 +167,9 @@ public static class AppWindows
 
     [DllImport("user32.dll")]
     private static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetClassName(IntPtr window, StringBuilder name, int max);
 
     [DllImport("user32.dll")]
     private static extern bool IsWindowVisible(IntPtr window);

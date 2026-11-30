@@ -149,4 +149,17 @@
   <data name="KeyInvalid" xml:space="preserve"><value>Das ist kein gültiger Unterstützer-Schlüssel. Prüfe, ob du ihn vollständig kopiert hast.</value></data>
   <data name="RemoveKey" xml:space="preserve"><value>Schlüssel entfernen</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad ist freie Software unter der GNU General Public License v3.0 und wird ohne jede Gewährleistung bereitgestellt. Du darfst es nach dieser Lizenz weitergeben und verändern.</value></data>
+  <data name="AddAppLayer" xml:space="preserve"><value>App-Ebene hinzufügen…</value></data>
+  <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
+  <data name="AppLayerHint" xml:space="preserve"><value>Dein Handy zeigt diese Ebene von selbst, solange {0} auf diesem PC im Vordergrund ist, und kehrt zu deinen anderen Ebenen zurück, wenn du es verlässt.</value></data>
+  <data name="AppLayerLimit" xml:space="preserve"><value>Bis zu 10 App-Ebenen</value></data>
+  <data name="PinKey" xml:space="preserve"><value>Auf jeder Ebene zeigen</value></data>
+  <data name="PinKeyHint" xml:space="preserve"><value>Die Taste bleibt an dieser Stelle auf jeder Ebene, auch auf App-Ebenen.</value></data>
+  <data name="PinnedKeyTip" xml:space="preserve"><value>Auf jeder Ebene</value></data>
+  <data name="PinBlockedTitle" xml:space="preserve"><value>Taste kann nicht auf jeder Ebene gezeigt werden</value></data>
+  <data name="PinBlocked" xml:space="preserve"><value>Platz {0} ist schon belegt auf: {1}. Verschiebe oder entferne diese Tasten zuerst.</value></data>
+  <data name="ProFeatureTitle" xml:space="preserve"><value>Eine Pro-Funktion</value></data>
+  <data name="ProFeatureAppLayers" xml:space="preserve"><value>App-Ebenen gehören zu PandaPad Pro: Dein Handy wechselt von selbst zu den Tasten der App, die du gerade benutzt.</value></data>
+  <data name="ProFeaturePin" xml:space="preserve"><value>Tasten auf jeder Ebene gehören zu PandaPad Pro.</value></data>
+  <data name="EnterKey" xml:space="preserve"><value>Ich habe einen Schlüssel</value></data>
 </root>

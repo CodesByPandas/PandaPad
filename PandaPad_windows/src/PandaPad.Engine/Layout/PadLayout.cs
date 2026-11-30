@@ -16,18 +16,41 @@ public sealed class PadLayout
     /// <summary>The most layers a layout can have.</summary>
     public const int MaxLayers = 3;
 
+    /// <summary>The most app layers a layout can have (Pro).</summary>
+    public const int MaxAppLayers = 10;
+
+    /// <summary>The normal layers: the phone's arrows switch between them.</summary>
     [JsonPropertyName("layers")]
     public List<PadLayer> Layers { get; set; } = [];
+
+    /// <summary>
+    /// App layers (Pro): each belongs to an app, and the phone shows it by itself while that app
+    /// is in front on the PC.
+    /// </summary>
+    [JsonPropertyName("appLayers")]
+    public List<PadLayer> AppLayers { get; set; } = [];
+
+    /// <summary>
+    /// Keys on every layer (Pro): a key here shows in the same spot on all layers, app layers
+    /// too. Exactly <see cref="SlotsPerLayer"/> slots; null = not pinned.
+    /// </summary>
+    [JsonPropertyName("pinned")]
+    public List<PadButton?> Pinned { get; set; } = [];
 
     /// <summary>How the phone looks. Saved with the phone's layout, sent as its own "theme" message.</summary>
     [JsonPropertyName("theme")]
     public PadTheme Theme { get; set; } = new();
 
-    public static PadLayout CreateDefault() => new() { Layers = [PadLayer.CreateEmpty("")] };
+    public static PadLayout CreateDefault() => new PadLayout { Layers = [PadLayer.CreateEmpty("")] }.Normalize();
 
-    /// <summary>Repairs a layout read from disk: 1 to 3 layers, exactly 12 slots each, no names.</summary>
+    /// <summary>
+    /// Repairs a layout read from disk: 1 to 3 layers, up to 10 app layers (one per app),
+    /// exactly 12 slots each, no names.
+    /// </summary>
     public PadLayout Normalize()
     {
+        Layers ??= [];
+        AppLayers ??= [];
         if (Layers.Count == 0) Layers.Add(PadLayer.CreateEmpty(""));
         Theme ??= new PadTheme();
         if (Theme.Mode != PadTheme.Custom || !PadTheme.IsHexColor(Theme.Background)) Theme.Mode = PadTheme.FollowDesktop;
@@ -36,12 +59,80 @@ public sealed class PadLayout
         {
             // Layers aren't named any more: they're always "Layer 1, 2, 3".
             layer.Name = "";
-            layer.Buttons ??= [];
-            if (layer.Buttons.Count > SlotsPerLayer) layer.Buttons.RemoveRange(SlotsPerLayer, layer.Buttons.Count - SlotsPerLayer);
-            while (layer.Buttons.Count < SlotsPerLayer) layer.Buttons.Add(null);
+            layer.App = null;
+            layer.Buttons = FixSlots(layer.Buttons);
         }
+
+        // An app layer needs its app, and each app has one layer.
+        AppLayers = AppLayers
+            .Where(l => l?.App is { } app && !string.IsNullOrWhiteSpace(app.Process))
+            .DistinctBy(l => l.App!.Process, StringComparer.OrdinalIgnoreCase)
+            .Take(MaxAppLayers)
+            .ToList();
+        foreach (var layer in AppLayers)
+        {
+            layer.App!.Process = layer.App.Process.Trim();
+            layer.App.Name = string.IsNullOrWhiteSpace(layer.App.Name) ? layer.App.Process : layer.App.Name.Trim();
+            layer.Name = "";
+            layer.Buttons = FixSlots(layer.Buttons);
+        }
+
+        Pinned = FixSlots(Pinned);
         return this;
     }
+
+    private static List<PadButton?> FixSlots(List<PadButton?>? slots)
+    {
+        slots ??= [];
+        if (slots.Count > SlotsPerLayer) slots.RemoveRange(SlotsPerLayer, slots.Count - SlotsPerLayer);
+        while (slots.Count < SlotsPerLayer) slots.Add(null);
+        return slots;
+    }
+
+    /// <summary>Every key in the layout: on the layers, the app layers and the pinned ones.</summary>
+    public IEnumerable<PadButton> AllButtons() =>
+        Layers.Concat(AppLayers).SelectMany(l => l.Buttons).Concat(Pinned).OfType<PadButton>();
+
+    /// <summary>
+    /// The layers as the phone gets them: the normal layers, then (with Pro) the app layers, with
+    /// the pinned keys (with Pro) put in their spots on every layer. Key presses from the phone
+    /// are indexes into this list.
+    /// </summary>
+    public IReadOnlyList<ShownLayer> Shown(bool pro)
+    {
+        var shown = Layers.Select(l => new ShownLayer(null, WithPinned(l.Buttons, pro))).ToList();
+        if (pro) shown.AddRange(AppLayers.Select(l => new ShownLayer(l.App, WithPinned(l.Buttons, pro))));
+        return shown;
+    }
+
+    private IReadOnlyList<PadButton?> WithPinned(List<PadButton?> buttons, bool pro) =>
+        pro ? buttons.Select((b, i) => i < Pinned.Count && Pinned[i] is { } pinned ? pinned : b).ToList() : buttons;
+
+    /// <summary>
+    /// Where the phone should be for the app in front (by process name): the index of that app's
+    /// layer in <see cref="Shown"/>, or null for the normal layers. Always null without Pro.
+    /// </summary>
+    public int? AppLayerFor(string? process, bool pro)
+    {
+        if (!pro || string.IsNullOrEmpty(process)) return null;
+        var index = AppLayers.FindIndex(l => string.Equals(l.App?.Process, process, StringComparison.OrdinalIgnoreCase));
+        return index < 0 ? null : Layers.Count + index;
+    }
+}
+
+/// <summary>A layer as the phone shows it; <see cref="App"/> is set for an app layer.</summary>
+public sealed record ShownLayer(LayerApp? App, IReadOnlyList<PadButton?> Buttons);
+
+/// <summary>The app an app layer belongs to.</summary>
+public sealed class LayerApp
+{
+    /// <summary>The app's process name, like "EXCEL" or "ms-teams" (as for "Switch to an app").</summary>
+    [JsonPropertyName("process")]
+    public string Process { get; set; } = "";
+
+    /// <summary>A readable name ("Microsoft Excel"), shown on the PC and as the layer's title on the phone.</summary>
+    [JsonPropertyName("name")]
+    public string Name { get; set; } = "";
 }
 
 public sealed class PadLayer
@@ -53,6 +144,11 @@ public sealed class PadLayer
     /// <summary>Exactly <see cref="PadLayout.SlotsPerLayer"/> slots, row by row; null = empty key.</summary>
     [JsonPropertyName("buttons")]
     public List<PadButton?> Buttons { get; set; } = [];
+
+    /// <summary>For an app layer: its app. Null for a normal layer.</summary>
+    [JsonPropertyName("app")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LayerApp? App { get; set; }
 
     public static PadLayer CreateEmpty(string name) =>
         new() { Name = name, Buttons = [.. Enumerable.Repeat<PadButton?>(null, PadLayout.SlotsPerLayer)] };

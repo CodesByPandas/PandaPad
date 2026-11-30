@@ -34,7 +34,7 @@ public static class LayoutTransfer
     /// <summary>
     /// Reads an exported file. Also accepts a phone's own layout file from the layouts folder.
     /// Returns null if it isn't a PandaPad layout. The result is repaired like a saved layout
-    /// (1–3 layers, 12 keys each) and keeps only actions this version knows how to run.
+    /// (1–3 layers, up to 10 app layers, 12 keys each) and keeps only actions this version knows how to run.
     /// </summary>
     public static PadLayout? Import(string path)
     {
@@ -55,7 +55,7 @@ public static class LayoutTransfer
             var layout = layoutNode.Deserialize<PadLayout>();
             if (layout is null) return null;
 
-            foreach (var button in layout.Layers.SelectMany(l => l.Buttons ?? []).OfType<PadButton>())
+            foreach (var button in (layout.Layers ?? []).Concat(layout.AppLayers ?? []).SelectMany(l => l?.Buttons ?? []).Concat(layout.Pinned ?? []).OfType<PadButton>())
             {
                 button.Label ??= "";
                 button.Icon ??= "";
@@ -81,7 +81,7 @@ public static class LayoutTransfer
 
     /// <summary>The apps and files the layout's keys open, by name, for the "replace?" question.</summary>
     public static IReadOnlyList<string> AppsOpened(PadLayout layout) =>
-        layout.Layers.SelectMany(l => l.Buttons).Select(b => b?.Action).OfType<PadAction>()
+        layout.AllButtons().Select(b => b.Action).OfType<PadAction>()
             .Select(a => a.Type switch
             {
                 PadAction.OpenApp => string.IsNullOrWhiteSpace(a.Name) ? Path.GetFileName(a.Target) : a.Name,
@@ -93,5 +93,5 @@ public static class LayoutTransfer
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-    public static int KeyCount(PadLayout layout) => layout.Layers.Sum(l => l.Buttons.Count(b => b is not null));
+    public static int KeyCount(PadLayout layout) => layout.AllButtons().Count();
 }

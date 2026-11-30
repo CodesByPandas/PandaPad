@@ -87,28 +87,68 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         Saved?.Invoke(phoneId, Layout);
     }
 
-    /// <summary>"Layer 1", "Layer 2", "Layer 3".</summary>
+    /// <summary>"Layer 1", "Layer 2", "Layer 3", then the app layers ("App: Microsoft Excel").</summary>
     public ObservableCollection<string> LayerNames { get; } = [];
 
     public ObservableCollection<KeySlot> Slots { get; } = [];
 
+    /// <summary>The layer being edited: the normal layers first, then the app layers.</summary>
     public int LayerIndex
     {
         get => _layerIndex;
         set
         {
-            if (value < 0 || value >= Layout.Layers.Count || value == _layerIndex) return;
+            if (value < 0 || value >= LayerCount || value == _layerIndex) return;
             _layerIndex = value;
             LoadSlots();
             Raise();
+            RaiseLayers();
         }
     }
 
-    private PadLayer Layer => Layout.Layers[_layerIndex];
+    private int LayerCount => Layout.Layers.Count + Layout.AppLayers.Count;
 
-    public bool CanDeleteLayer => Layout.Layers.Count > 1;
+    private PadLayer LayerAt(int index) =>
+        index < Layout.Layers.Count ? Layout.Layers[index] : Layout.AppLayers[index - Layout.Layers.Count];
+
+    private PadLayer Layer => LayerAt(_layerIndex);
+
+    /// <summary>The layer being edited belongs to an app (Pro).</summary>
+    public bool IsAppLayer => _layerIndex >= Layout.Layers.Count;
+
+    /// <summary>"Your phone shows this layer while Microsoft Excel is in front…", under the layer list.</summary>
+    public string AppLayerHint => Layer.App is { } app ? string.Format(Loc.Instance["AppLayerHint"], app.Name) : "";
+
+    /// <summary>An app layer can always go; one normal layer must stay.</summary>
+    public bool CanDeleteLayer => IsAppLayer || Layout.Layers.Count > 1;
 
     public bool CanAddLayer => Layout.Layers.Count < PadLayout.MaxLayers;
+
+    public bool CanAddAppLayer => Layout.AppLayers.Count < PadLayout.MaxAppLayers;
+
+    /// <summary>
+    /// Adds a layer for an app (by process name, as "Switch to an app" picks it) and opens it.
+    /// If the app has one already, that one is opened. False when there's no room for another.
+    /// </summary>
+    public bool AddAppLayer(string process, string name)
+    {
+        var existing = Layout.AppLayers.FindIndex(l => string.Equals(l.App?.Process, process, StringComparison.OrdinalIgnoreCase));
+        if (existing >= 0)
+        {
+            LayerIndex = Layout.Layers.Count + existing;
+            return true;
+        }
+        if (!CanAddAppLayer) return false;
+        var layer = PadLayer.CreateEmpty("");
+        layer.App = new LayerApp { Process = process, Name = string.IsNullOrWhiteSpace(name) ? process : name.Trim() };
+        Layout.AppLayers.Add(layer);
+        _layerIndex = LayerCount - 1;
+        RefreshLayerNames();
+        LoadSlots();
+        RaiseLayers();
+        Changed();
+        return true;
+    }
 
     // ---- Mobile theme (saved with the phone's layout) ----
 
@@ -198,12 +238,14 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         }
     }
 
+    /// <summary>Adds a normal layer after the one being edited (or after the last normal one, from an app layer).</summary>
     public void AddLayer()
     {
         if (!CanAddLayer) return;
-        Layout.Layers.Insert(_layerIndex + 1, PadLayer.CreateEmpty(""));
+        var at = IsAppLayer ? Layout.Layers.Count : _layerIndex + 1;
+        Layout.Layers.Insert(at, PadLayer.CreateEmpty(""));
+        _layerIndex = at;
         RefreshLayerNames();
-        _layerIndex++;
         LoadSlots();
         RaiseLayers();
         Changed();
@@ -212,12 +254,69 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     public void DeleteLayer()
     {
         if (!CanDeleteLayer) return;
-        Layout.Layers.RemoveAt(_layerIndex);
-        _layerIndex = Math.Min(_layerIndex, Layout.Layers.Count - 1);
+        if (IsAppLayer) Layout.AppLayers.RemoveAt(_layerIndex - Layout.Layers.Count);
+        else Layout.Layers.RemoveAt(_layerIndex);
+        _layerIndex = Math.Min(_layerIndex, LayerCount - 1);
         RefreshLayerNames();
         LoadSlots();
         RaiseLayers();
         Changed();
+    }
+
+    // ---- Keys on every layer (Pro) ----
+
+    /// <summary>The key pinned to spot <paramref name="index"/> on every layer, or null.</summary>
+    internal PadButton? PinnedAt(int index) => Layout.Pinned[index];
+
+    /// <summary>
+    /// The layers (by name) that have their own key in spot <paramref name="index"/>, other than
+    /// the one being edited. A key can only go on every layer when that spot is free everywhere else.
+    /// </summary>
+    public IReadOnlyList<string> LayersUsingSpot(int index) =>
+        Enumerable.Range(0, LayerCount)
+            .Where(i => i != _layerIndex && LayerAt(i).Buttons[index] is not null)
+            .Select(DisplayName)
+            .ToList();
+
+    /// <summary>
+    /// Puts the key in spot <paramref name="index"/> on every layer. False (nothing changes) when
+    /// another layer has a key in that spot; see <see cref="LayersUsingSpot"/>.
+    /// </summary>
+    public bool Pin(int index)
+    {
+        if (!IsSlot(index) || PinnedAt(index) is not null || Layer.Buttons[index] is not { } button) return false;
+        if (LayersUsingSpot(index).Count > 0) return false;
+        Layout.Pinned[index] = button;
+        Layer.Buttons[index] = null;
+        Select(index);
+        Changed();
+        return true;
+    }
+
+    /// <summary>Takes a key off the other layers: it stays only on the layer being edited.</summary>
+    public void Unpin(int index)
+    {
+        if (!IsSlot(index) || PinnedAt(index) is not { } button) return;
+        // The spot is free on every layer while a key is pinned there; if an imported file says
+        // otherwise, this layer's own key keeps the spot and the unpinned one goes to a free one.
+        Layout.Pinned[index] = null;
+        var spot = Layer.Buttons[index] is null ? index : FreeSpot(Layer);
+        if (spot < 0)
+        {
+            Layout.Pinned[index] = button;
+            return;
+        }
+        Layer.Buttons[spot] = button;
+        Select(spot);
+        Changed();
+    }
+
+    /// <summary>The first spot of <paramref name="layer"/> that is free and not taken by a key on every layer; -1 if none.</summary>
+    private int FreeSpot(PadLayer layer)
+    {
+        for (var i = 0; i < PadLayout.SlotsPerLayer; i++)
+            if (layer.Buttons[i] is null && PinnedAt(i) is null) return i;
+        return -1;
     }
 
     // ---- Rearranging keys ----
@@ -227,13 +326,18 @@ public sealed class LayoutEditor : INotifyPropertyChanged
 
     public bool CanPaste => _clipboard is not null;
 
+    /// <summary>Whether something can be pasted onto spot <paramref name="index"/> (not onto a key on every layer).</summary>
+    public bool CanPasteAt(int index) => CanPaste && IsSlot(index) && PinnedAt(index) is null;
+
     /// <summary>
     /// Drag and drop within the layer: onto an empty spot the key moves there, onto another key
     /// the two swap places. The moved key stays selected.
     /// </summary>
     public void MoveOrSwap(int from, int to)
     {
-        if (from == to || !IsSlot(from) || !IsSlot(to) || Layer.Buttons[from] is null) return;
+        // Keys on every layer stay in their spot, and their spot stays theirs.
+        if (from == to || !IsSlot(from) || !IsSlot(to) || Layer.Buttons[from] is null
+            || PinnedAt(from) is not null || PinnedAt(to) is not null) return;
         (Layer.Buttons[from], Layer.Buttons[to]) = (Layer.Buttons[to], Layer.Buttons[from]);
         Select(to);
         Changed();
@@ -241,7 +345,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
 
     public void Copy(int index)
     {
-        if (IsSlot(index) && Layer.Buttons[index] is { } button)
+        if (IsSlot(index) && (PinnedAt(index) ?? Layer.Buttons[index]) is { } button)
         {
             _clipboard = Clone(button);
             Raise(nameof(CanPaste));
@@ -250,9 +354,10 @@ public sealed class LayoutEditor : INotifyPropertyChanged
 
     public void Cut(int index)
     {
-        if (!IsSlot(index) || Layer.Buttons[index] is null) return;
+        if (!IsSlot(index) || (PinnedAt(index) ?? Layer.Buttons[index]) is null) return;
         Copy(index);
-        Layer.Buttons[index] = null;
+        if (PinnedAt(index) is not null) Layout.Pinned[index] = null;
+        else Layer.Buttons[index] = null;
         Select(index);
         Changed();
     }
@@ -260,16 +365,18 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     /// <summary>Puts a copy of the clipboard key at <paramref name="index"/>, replacing what's there. Can be pasted again.</summary>
     public void Paste(int index)
     {
-        if (!IsSlot(index) || _clipboard is null) return;
-        Layer.Buttons[index] = Clone(_clipboard);
+        if (!CanPasteAt(index)) return;
+        Layer.Buttons[index] = Clone(_clipboard!);
         Select(index);
         Changed();
     }
 
+    /// <summary>Removes the key; a key on every layer goes from all layers.</summary>
     public void Remove(int index)
     {
-        if (!IsSlot(index) || Layer.Buttons[index] is null) return;
-        Layer.Buttons[index] = null;
+        if (!IsSlot(index) || (PinnedAt(index) ?? Layer.Buttons[index]) is null) return;
+        if (PinnedAt(index) is not null) Layout.Pinned[index] = null;
+        else Layer.Buttons[index] = null;
         Select(index);
         Changed();
     }
@@ -280,21 +387,21 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     /// </summary>
     public bool MoveToLayer(int index, int targetLayer)
     {
-        if (!IsSlot(index) || targetLayer == _layerIndex || targetLayer < 0 || targetLayer >= Layout.Layers.Count) return false;
-        if (Layer.Buttons[index] is not { } button) return false;
-        var target = Layout.Layers[targetLayer].Buttons;
-        var spot = target[index] is null ? index : target.IndexOf(null);
+        if (!IsSlot(index) || targetLayer == _layerIndex || targetLayer < 0 || targetLayer >= LayerCount) return false;
+        if (PinnedAt(index) is not null || Layer.Buttons[index] is not { } button) return false;
+        var target = LayerAt(targetLayer);
+        var spot = target.Buttons[index] is null ? index : FreeSpot(target);
         if (spot < 0) return false;
-        target[spot] = button;
+        target.Buttons[spot] = button;
         Layer.Buttons[index] = null;
         Select(index);
         Changed();
         return true;
     }
 
-    /// <summary>"Layer N" for the other layers, for the "Move to" menu.</summary>
+    /// <summary>The other layers by name ("Layer 2", "App: Microsoft Excel"), for the "Move to" menu.</summary>
     public IEnumerable<(int Index, string Name)> OtherLayers() =>
-        Enumerable.Range(0, Layout.Layers.Count).Where(i => i != _layerIndex).Select(i => (i, DisplayName(i)));
+        Enumerable.Range(0, LayerCount).Where(i => i != _layerIndex).Select(i => (i, DisplayName(i)));
 
     private static bool IsSlot(int index) => index is >= 0 and < PadLayout.SlotsPerLayer;
 
@@ -323,7 +430,9 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         if (_phoneId is { } phoneId) _store.Save(phoneId, Layout);
     }
 
-    private static string DisplayName(int index) => string.Format(Loc.Instance["LayerDefault"], index + 1);
+    private string DisplayName(int index) => LayerAt(index).App is { } app
+        ? string.Format(Loc.Instance["AppLayerItem"], app.Name)
+        : string.Format(Loc.Instance["LayerDefault"], index + 1);
 
     /// <summary>
     /// Brings the layer list up to date in place. Clearing and refilling it would make the layer
@@ -331,7 +440,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     /// </summary>
     private void RefreshLayerNames()
     {
-        var count = Layout.Layers.Count;
+        var count = LayerCount;
         while (LayerNames.Count > count) LayerNames.RemoveAt(LayerNames.Count - 1);
         for (var i = 0; i < count; i++)
         {
@@ -350,6 +459,8 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         var selected = _selectedSlot?.Index ?? 0;
         Slots.Clear();
         for (var i = 0; i < PadLayout.SlotsPerLayer; i++) Slots.Add(new KeySlot(this, Layer, i));
+        Raise(nameof(IsAppLayer));
+        Raise(nameof(AppLayerHint));
         SelectedSlot = Slots[selected];
     }
 
@@ -358,6 +469,9 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         Raise(nameof(LayerIndex));
         Raise(nameof(CanDeleteLayer));
         Raise(nameof(CanAddLayer));
+        Raise(nameof(CanAddAppLayer));
+        Raise(nameof(IsAppLayer));
+        Raise(nameof(AppLayerHint));
     }
 
     private void Raise([CallerMemberName] string? name = null) =>
@@ -383,9 +497,13 @@ public sealed class KeySlot : INotifyPropertyChanged
 
     public int Number => Index + 1;
 
-    private PadButton? Button => _layer.Buttons[Index];
+    /// <summary>A key on every layer shows (and is edited) in its spot on each layer.</summary>
+    private PadButton? Button => _editor.PinnedAt(Index) ?? _layer.Buttons[Index];
 
     public bool HasButton => Button is not null;
+
+    /// <summary>The key is on every layer (Pro).</summary>
+    public bool IsPinned => _editor.PinnedAt(Index) is not null;
 
     private bool _isDropTarget;
 
@@ -571,12 +689,7 @@ public sealed class KeySlot : INotifyPropertyChanged
         _editor.Changed();
     }
 
-    public void RemoveButton()
-    {
-        _layer.Buttons[Index] = null;
-        RaiseAll();
-        _editor.Changed();
-    }
+    public void RemoveButton() => _editor.Remove(Index);
 
     private void Edit(Action<PadButton> change)
     {

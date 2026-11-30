@@ -111,7 +111,8 @@ public partial class ButtonsPage : Page
     {
         // Not handled: the click must still select the key.
         _dragStart = e.GetPosition(this);
-        _dragSlot = SlotOf(sender) is { HasButton: true } slot ? slot : null;
+        // A key on every layer keeps its spot.
+        _dragSlot = SlotOf(sender) is { HasButton: true, IsPinned: false } slot ? slot : null;
     }
 
     private void OnKeyMouseMove(object sender, MouseEventArgs e)
@@ -130,7 +131,7 @@ public partial class ButtonsPage : Page
 
     private void OnKeyDragOver(object sender, DragEventArgs e)
     {
-        var valid = e.Data.GetData(DragFormat) is int from && SlotOf(sender) is { } target && target.Index != from;
+        var valid = e.Data.GetData(DragFormat) is int from && SlotOf(sender) is { IsPinned: false } target && target.Index != from;
         e.Effects = valid ? DragDropEffects.Move : DragDropEffects.None;
         if (SlotOf(sender) is { } slot) slot.IsDropTarget = valid;
         e.Handled = true;
@@ -159,11 +160,11 @@ public partial class ButtonsPage : Page
         var menu = new ContextMenu();
         menu.Items.Add(Item("Copy", SymbolRegular.Copy24, "Ctrl+C", hasKey, () => App.Layout.Copy(index)));
         menu.Items.Add(Item("Cut", SymbolRegular.Cut24, "Ctrl+X", hasKey, () => App.Layout.Cut(index)));
-        menu.Items.Add(Item("Paste", SymbolRegular.ClipboardPaste24, "Ctrl+V", App.Layout.CanPaste, () => App.Layout.Paste(index)));
+        menu.Items.Add(Item("Paste", SymbolRegular.ClipboardPaste24, "Ctrl+V", App.Layout.CanPasteAt(index), () => App.Layout.Paste(index)));
         menu.Items.Add(new Separator());
         foreach (var (layer, name) in App.Layout.OtherLayers())
         {
-            menu.Items.Add(Item(string.Format(Loc.Instance["MoveToLayer"], name), SymbolRegular.ArrowMove24, null, hasKey, () =>
+            menu.Items.Add(Item(string.Format(Loc.Instance["MoveToLayer"], name), SymbolRegular.ArrowMove24, null, hasKey && !slot.IsPinned, () =>
             {
                 if (!App.Layout.MoveToLayer(index, layer))
                     _ = ShowMessageAsync(Loc.Instance["LayerFullTitle"], string.Format(Loc.Instance["LayerFull"], name));
@@ -209,6 +210,41 @@ public partial class ButtonsPage : Page
     private void OnAddLayer(object sender, RoutedEventArgs e) => App.Layout.AddLayer();
 
     private void OnDeleteLayer(object sender, RoutedEventArgs e) => App.Layout.DeleteLayer();
+
+    /// <summary>Pro: a layer for an app, picked from the open apps (or by its program file).</summary>
+    private async void OnAddAppLayer(object sender, RoutedEventArgs e)
+    {
+        if (!await ProGate.AllowAsync(this, "ProFeatureAppLayers")) return;
+        var picker = new RunningAppWindow { Owner = Window.GetWindow(this) };
+        if (picker.ShowDialog() != true || picker.Result is not { } app) return;
+        App.Layout.AddAppLayer(app.ProcessName, app.Name);
+    }
+
+    /// <summary>
+    /// Pro: puts the selected key on every layer, or takes it off the others. The switch shows
+    /// what the key is, not the click, so a refused click doesn't leave it flipped.
+    /// </summary>
+    private async void OnPinClick(object sender, RoutedEventArgs e)
+    {
+        (sender as ToggleSwitch)?.GetBindingExpression(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty)?.UpdateTarget();
+        if (App.Layout.SelectedSlot is not { HasButton: true } slot) return;
+        var index = slot.Index;
+        if (slot.IsPinned)
+        {
+            // Taking a key off is always allowed, also without Pro.
+            App.Layout.Unpin(index);
+            return;
+        }
+        if (!await ProGate.AllowAsync(this, "ProFeaturePin")) return;
+        if (App.Layout.SelectedSlot != slot) return;
+        var used = App.Layout.LayersUsingSpot(index);
+        if (used.Count > 0)
+        {
+            await ShowMessageAsync(Loc.Instance["PinBlockedTitle"], string.Format(Loc.Instance["PinBlocked"], slot.Number, string.Join(", ", used)));
+            return;
+        }
+        App.Layout.Pin(index);
+    }
 
     private void OnAddButton(object sender, RoutedEventArgs e) => App.Layout.SelectedSlot?.AddButton();
 

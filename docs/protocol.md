@@ -73,8 +73,9 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 
 | Field | Meaning |
 |---|---|
-| `layers` | One or more layers, in order. The phone's arrows switch between them. |
-| `name` | Shown on the phone's top bar. Empty means "Layer N". |
+| `layers` | One or more layers, in order: the normal layers first, then any app layers. The phone's arrows switch between the normal layers. |
+| `name` | Shown on the phone's top bar. Empty means "Layer N" (N counts the normal layers only). For an app layer, the app's name. |
+| `app` | Optional, `true` for an **app layer** (Pro): the phone doesn't show it with the arrows, only when the PC says its app is in front (see "App layer" below). |
 | `buttons` | Exactly 12 slots, row by row: 3×4 when the phone is upright, 4×3 sideways. `null` is an empty slot. |
 | `label` | Text on the key; may be empty. |
 | `icon` | An icon key from the shared list (`KeyCatalog.cs` on the PC, `key_icons.dart` on the phone). Unknown or empty means no icon. |
@@ -83,7 +84,23 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 
 What a key *does* (e.g. which app it opens) is never sent: it stays on the PC.
 
+Keys on every layer (Pro) are set up on the PC once, but the PC sends them already in their spot on each layer, so the phone needs nothing special for them.
+
 The phone keeps the layout only while connected. When the connection ends, it goes back to "No key layout yet".
+
+### App layer (PC → phone)
+
+With Pro, a layer can belong to an app on the PC. Whenever a different app comes to the front on the PC, and right after every `layout`, the PC says which layer the phone should show:
+
+```json
+{ "type": "appLayer", "layer": 3 }
+```
+
+| Field | Meaning |
+|---|---|
+| `layer` | The index of an app layer in the last `layout` (one with `app: true`): show it. `null`: the app in front has no layer, so go back to the normal layer that was showing before. Anything else is treated as `null`. |
+
+PandaPad's own window, the taskbar, Start and dialogs don't count as "an app in front", so they don't change the layer. While an app layer shows, the phone's arrows lead back to the normal layers; the app layer comes back when the PC sends another app layer.
 
 ## 4. Key presses (phone → PC)
 
@@ -93,7 +110,7 @@ When a key with something on it is pressed, the phone sends which one, nothing m
 { "type": "tap", "layer": 0, "button": 4 }
 ```
 
-`layer` and `button` are indexes into the layout the PC sent (`button` 0–11, row by row). The PC looks up that key's action in its own copy of the layout and runs it, e.g. opens the app. Indexes that don't exist in the PC's layout are ignored. Empty slots send nothing; the phone says to set them up on the computer instead.
+`layer` and `button` are indexes into the layout the PC sent, app layers included (`button` 0–11, row by row). The PC looks up that key's action in its own copy of the layout and runs it, e.g. opens the app. Indexes that don't exist in the PC's layout are ignored. Empty slots send nothing; the phone says to set them up on the computer instead.
 
 ## 5. Theme (PC → phone)
 

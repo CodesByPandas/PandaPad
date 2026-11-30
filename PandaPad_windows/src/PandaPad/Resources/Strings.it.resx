@@ -149,4 +149,17 @@
   <data name="KeyInvalid" xml:space="preserve"><value>Questa non è una chiave sostenitore valida. Controlla di averla copiata tutta.</value></data>
   <data name="RemoveKey" xml:space="preserve"><value>Rimuovi chiave</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad è software libero sotto la GNU General Public License v3.0 ed è fornito senza alcuna garanzia. Puoi condividerlo e modificarlo secondo quella licenza.</value></data>
+  <data name="AddAppLayer" xml:space="preserve"><value>Aggiungi livello app…</value></data>
+  <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
+  <data name="AppLayerHint" xml:space="preserve"><value>Il telefono mostra questo livello da solo mentre {0} è in primo piano su questo PC, e torna agli altri livelli quando lo lasci.</value></data>
+  <data name="AppLayerLimit" xml:space="preserve"><value>Fino a 10 livelli app</value></data>
+  <data name="PinKey" xml:space="preserve"><value>Mostra su ogni livello</value></data>
+  <data name="PinKeyHint" xml:space="preserve"><value>Il tasto resta in questa posizione su ogni livello, anche sui livelli app.</value></data>
+  <data name="PinnedKeyTip" xml:space="preserve"><value>Su ogni livello</value></data>
+  <data name="PinBlockedTitle" xml:space="preserve"><value>Impossibile mostrare il tasto su ogni livello</value></data>
+  <data name="PinBlocked" xml:space="preserve"><value>La posizione {0} è già usata su: {1}. Sposta o rimuovi prima quei tasti.</value></data>
+  <data name="ProFeatureTitle" xml:space="preserve"><value>Una funzione Pro</value></data>
+  <data name="ProFeatureAppLayers" xml:space="preserve"><value>I livelli app fanno parte di PandaPad Pro: il telefono passa da solo ai tasti dell'app che stai usando.</value></data>
+  <data name="ProFeaturePin" xml:space="preserve"><value>I tasti su ogni livello fanno parte di PandaPad Pro.</value></data>
+  <data name="EnterKey" xml:space="preserve"><value>Ho una chiave</value></data>
 </root>

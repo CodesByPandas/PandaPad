@@ -149,4 +149,17 @@
   <data name="KeyInvalid" xml:space="preserve"><value>Αυτό δεν είναι έγκυρο κλειδί υποστηρικτή. Ελέγξτε ότι το αντιγράψατε ολόκληρο.</value></data>
   <data name="RemoveKey" xml:space="preserve"><value>Αφαίρεση κλειδιού</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>Το PandaPad είναι ελεύθερο λογισμικό με την άδεια GNU General Public License v3.0 και παρέχεται χωρίς καμία εγγύηση. Μπορείτε να το μοιράζεστε και να το αλλάζετε σύμφωνα με αυτή την άδεια.</value></data>
+  <data name="AddAppLayer" xml:space="preserve"><value>Προσθήκη επιπέδου εφαρμογής…</value></data>
+  <data name="AppLayerItem" xml:space="preserve"><value>Εφαρμογή: {0}</value></data>
+  <data name="AppLayerHint" xml:space="preserve"><value>Το κινητό σας δείχνει αυτό το επίπεδο μόνο του όσο το {0} είναι μπροστά σε αυτόν τον υπολογιστή, και επιστρέφει στα άλλα επίπεδά σας όταν το αφήσετε.</value></data>
+  <data name="AppLayerLimit" xml:space="preserve"><value>Έως 10 επίπεδα εφαρμογών</value></data>
+  <data name="PinKey" xml:space="preserve"><value>Εμφάνιση σε κάθε επίπεδο</value></data>
+  <data name="PinKeyHint" xml:space="preserve"><value>Το πλήκτρο μένει σε αυτή τη θέση σε κάθε επίπεδο, και στα επίπεδα εφαρμογών.</value></data>
+  <data name="PinnedKeyTip" xml:space="preserve"><value>Σε κάθε επίπεδο</value></data>
+  <data name="PinBlockedTitle" xml:space="preserve"><value>Το πλήκτρο δεν μπορεί να μπει σε κάθε επίπεδο</value></data>
+  <data name="PinBlocked" xml:space="preserve"><value>Η θέση {0} χρησιμοποιείται ήδη σε: {1}. Μετακινήστε ή αφαιρέστε πρώτα αυτά τα πλήκτρα.</value></data>
+  <data name="ProFeatureTitle" xml:space="preserve"><value>Λειτουργία Pro</value></data>
+  <data name="ProFeatureAppLayers" xml:space="preserve"><value>Τα επίπεδα εφαρμογών είναι μέρος του PandaPad Pro: το κινητό σας αλλάζει μόνο του στα πλήκτρα της εφαρμογής που χρησιμοποιείτε.</value></data>
+  <data name="ProFeaturePin" xml:space="preserve"><value>Τα πλήκτρα σε κάθε επίπεδο είναι μέρος του PandaPad Pro.</value></data>
+  <data name="EnterKey" xml:space="preserve"><value>Έχω κλειδί</value></data>
 </root>

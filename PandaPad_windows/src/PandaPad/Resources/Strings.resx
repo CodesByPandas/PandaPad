@@ -149,4 +149,17 @@
   <data name="KeyInvalid" xml:space="preserve"><value>That isn't a valid supporter key. Check that you copied all of it.</value></data>
   <data name="RemoveKey" xml:space="preserve"><value>Remove key</value></data>
   <data name="AboutLicense" xml:space="preserve"><value>PandaPad is free software under the GNU General Public License v3.0, and comes with no warranty. You may share and change it under that license.</value></data>
+  <data name="AddAppLayer" xml:space="preserve"><value>Add app layer…</value></data>
+  <data name="AppLayerItem" xml:space="preserve"><value>App: {0}</value></data>
+  <data name="AppLayerHint" xml:space="preserve"><value>Your phone shows this layer by itself while {0} is in front on this PC, and goes back to your other layers when you leave it.</value></data>
+  <data name="AppLayerLimit" xml:space="preserve"><value>Up to 10 app layers</value></data>
+  <data name="PinKey" xml:space="preserve"><value>Show on every layer</value></data>
+  <data name="PinKeyHint" xml:space="preserve"><value>The key stays in this spot on every layer, app layers too.</value></data>
+  <data name="PinnedKeyTip" xml:space="preserve"><value>On every layer</value></data>
+  <data name="PinBlockedTitle" xml:space="preserve"><value>Can't show the key on every layer</value></data>
+  <data name="PinBlocked" xml:space="preserve"><value>Spot {0} is already used on: {1}. Move or remove those keys first.</value></data>
+  <data name="ProFeatureTitle" xml:space="preserve"><value>A Pro feature</value></data>
+  <data name="ProFeatureAppLayers" xml:space="preserve"><value>App layers come with PandaPad Pro: your phone switches to the keys for the app you are using, by itself.</value></data>
+  <data name="ProFeaturePin" xml:space="preserve"><value>Keys on every layer come with PandaPad Pro.</value></data>
+  <data name="EnterKey" xml:space="preserve"><value>I have a key</value></data>
 </root>

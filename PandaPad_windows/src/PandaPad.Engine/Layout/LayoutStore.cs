@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
 namespace PandaPad.Engine.Layout;
@@ -65,7 +66,7 @@ public sealed partial class LayoutStore
         try
         {
             var layout = JsonSerializer.Deserialize<PadLayout>(File.ReadAllText(path));
-            return layout?.Layers.Sum(l => l.Buttons.Count(b => b is not null)) ?? 0;
+            return layout?.Normalize().AllButtons().Count() ?? 0;
         }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException)
         {
@@ -112,20 +113,36 @@ public sealed partial class LayoutStore
     private static partial Regex SafeId();
 
     /// <summary>
-    /// The layout as the "layout" message for the phone. Actions are left out: the phone only
-    /// reports which key was pressed, and the PC decides what that does.
+    /// The layout as the "layout" message for the phone: the layers as <see cref="PadLayout.Shown"/>
+    /// lists them (app layers marked "app", with the app's name as their title). Actions are
+    /// left out: the phone only reports which key was pressed, and the PC decides what that does.
+    /// The theme goes in its own message (it also changes when Windows switches light/dark).
     /// </summary>
-    public static string ToMessage(PadLayout layout)
+    public static string ToMessage(PadLayout layout, bool pro)
     {
-        var json = JsonSerializer.SerializeToNode(layout)!.AsObject();
-        foreach (var layer in json["layers"]!.AsArray())
-            foreach (var button in layer!["buttons"]!.AsArray())
-                button?.AsObject().Remove("action");
-        // The theme goes in its own message (it also changes when Windows switches light/dark).
-        json.Remove("theme");
-        json.Insert(0, "type", "layout");
-        return json.ToJsonString();
+        var layers = new JsonArray();
+        foreach (var shown in layout.Shown(pro))
+        {
+            var buttons = new JsonArray();
+            foreach (var button in shown.Buttons)
+            {
+                var node = button is null ? null : JsonSerializer.SerializeToNode(button)!.AsObject();
+                node?.Remove("action");
+                buttons.Add(node);
+            }
+            var layer = new JsonObject { ["name"] = shown.App?.Name ?? "", ["buttons"] = buttons };
+            if (shown.App is not null) layer["app"] = true;
+            layers.Add(layer);
+        }
+        return new JsonObject { ["type"] = "layout", ["layers"] = layers }.ToJsonString();
     }
+
+    /// <summary>
+    /// The "appLayer" message: the phone shows that layer (an index into the layout's layers)
+    /// because its app is in front, or goes back to its normal layers for null.
+    /// </summary>
+    public static string AppLayerMessage(int? layer) =>
+        new JsonObject { ["type"] = "appLayer", ["layer"] = layer }.ToJsonString();
 
     /// <summary>
     /// The "theme" message: the phone gets a resolved look, not the mode, so it never needs to
@@ -135,7 +152,7 @@ public sealed partial class LayoutStore
     {
         var custom = theme.Mode == PadTheme.Custom && PadTheme.IsHexColor(theme.Background);
         var dark = custom ? PadTheme.IsDark(theme.Background) : pcIsDark;
-        return new System.Text.Json.Nodes.JsonObject
+        return new JsonObject
         {
             ["type"] = "theme",
             ["brightness"] = dark ? "dark" : "light",

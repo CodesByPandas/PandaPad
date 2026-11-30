@@ -13,6 +13,28 @@
         <views:VisibleWhen x:Key="Visible" />
         <views:VisibleWhen x:Key="Hidden" Invert="True" />
 
+        <!-- The Pro star, like the one on "Macros and scripts" in the menu. -->
+        <ControlTemplate x:Key="ProStar" TargetType="ContentControl">
+            <Border
+                Width="20"
+                Height="20"
+                Margin="8,0,0,0"
+                VerticalAlignment="Center"
+                Background="#26FFD700"
+                BorderBrush="#FFD700"
+                BorderThickness="1"
+                CornerRadius="10"
+                ToolTip="{Binding [ProNote], Source={x:Static services:Loc.Instance}}">
+                <ui:SymbolIcon
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Filled="True"
+                    FontSize="11"
+                    Foreground="#FFD700"
+                    Symbol="Star24" />
+            </Border>
+        </ControlTemplate>
+
         <!-- No selection chrome around keys: the key itself shows the selection. -->
         <Style x:Key="PlainItem" TargetType="ListBoxItem">
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -59,6 +81,17 @@
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Opacity="0.5"
                             Text="{Binding Number}" />
+
+                        <!-- On every layer -->
+                        <ui:SymbolIcon
+                            Margin="0,6,9,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            FontSize="13"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Symbol="Pin24"
+                            ToolTip="{Binding [PinnedKeyTip], Source={x:Static services:Loc.Instance}}"
+                            Visibility="{Binding IsPinned, Converter={StaticResource Visible}}" />
 
                         <!-- Configured key: app icon (or symbol icon) and label -->
                         <StackPanel
@@ -178,10 +211,11 @@
             <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ButtonsIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
         </StackPanel>
 
-        <!-- Layers (up to 3, named "Layer 1–3"). The grid turns with the phone. -->
-        <WrapPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,16" Orientation="Horizontal">
+        <!-- Layers (up to 3, named "Layer 1–3"), then the app layers. The grid turns with the phone. -->
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,16">
+        <WrapPanel Orientation="Horizontal">
             <ComboBox
-                Width="190"
+                Width="220"
                 Margin="0,0,8,8"
                 ItemsSource="{Binding LayerNames}"
                 SelectedIndex="{Binding LayerIndex}" />
@@ -199,6 +233,19 @@
                 Content="{Binding [DeleteLayer], Source={x:Static services:Loc.Instance}}"
                 Icon="{ui:SymbolIcon Delete24}"
                 IsEnabled="{Binding CanDeleteLayer}" />
+            <!-- Pro: a layer the phone shows by itself while its app is in front -->
+            <ui:Button
+                Margin="0,0,8,8"
+                Click="OnAddAppLayer"
+                Icon="{ui:SymbolIcon AppsAddIn24}"
+                IsEnabled="{Binding CanAddAppLayer}"
+                ToolTip="{Binding [AppLayerLimit], Source={x:Static services:Loc.Instance}}"
+                ToolTipService.ShowOnDisabled="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [AddAppLayer], Source={x:Static services:Loc.Instance}}" />
+                    <ContentControl Focusable="False" Template="{StaticResource ProStar}" />
+                </StackPanel>
+            </ui:Button>
             <!-- The whole setup to and from a file, e.g. to copy one phone's keys to another. -->
             <ui:Button
                 Margin="24,0,8,8"
@@ -211,6 +258,13 @@
                 Content="{Binding [ImportLayout], Source={x:Static services:Loc.Instance}}"
                 Icon="{ui:SymbolIcon ArrowImport24}" />
         </WrapPanel>
+        <TextBlock
+            Margin="0,4,0,0"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="{Binding AppLayerHint}"
+            TextWrapping="Wrap"
+            Visibility="{Binding IsAppLayer, Converter={StaticResource Visible}}" />
+        </StackPanel>
 
         <!-- The phone, with its keys -->
         <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -346,6 +400,21 @@
                             Click="OnEditLooks"
                             Content="{Binding [LooksButton], Source={x:Static services:Loc.Instance}}"
                             Icon="{ui:SymbolIcon PaintBrush24}" />
+
+                        <!-- Pro: the key stays in this spot on every layer, app layers too -->
+                        <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                            <ui:ToggleSwitch
+                                Click="OnPinClick"
+                                Content="{Binding [PinKey], Source={x:Static services:Loc.Instance}}"
+                                IsChecked="{Binding IsPinned, Mode=OneWay}" />
+                            <ContentControl Focusable="False" Template="{StaticResource ProStar}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,16"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding [PinKeyHint], Source={x:Static services:Loc.Instance}}"
+                            TextWrapping="Wrap" />
 
                         <ui:Button
                             Appearance="Danger"
