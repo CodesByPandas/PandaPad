@@ -137,10 +137,10 @@ Both apps are released together, with the same version number. From the reposito
 .\release.ps1
 ```
 
-It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad.exe` and `PandaPad.apk` in `release\<version>\` (not committed). Then:
+It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad.exe` and `PandaPad.apk` in `release\<version>\` (not committed), each with an MD5 checksum file next to it (`PandaPad.exe.md5`, `PandaPad.apk.md5`, in the usual `<hash>  <name>` form, so `md5sum -c PandaPad.exe.md5` checks a download). Then:
 
 1. Commit the version change.
-2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach both files, **Publish release**.
+2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach all four files (`PandaPad.exe`, `PandaPad.apk` and their `.md5` files), **Publish release**.
 
 Always name the files `PandaPad.exe` and `PandaPad.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
 

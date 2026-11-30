@@ -13,6 +13,8 @@
     5. Copies both into release\<version>\ as PandaPad.exe and PandaPad.apk, ready to attach
        to a GitHub release. The names carry no version (it's in the release's tag), so shortcuts
        and pins keep working after an update.
+    6. Writes PandaPad.exe.md5 and PandaPad.apk.md5 next to them ("<hash>  <name>"), for
+       people who want to check their download.
 
 .EXAMPLE
     .\release.ps1
@@ -133,6 +135,16 @@ try {
 finally { Pop-Location }
 Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-release.apk') (Join-Path $out 'PandaPad.apk') -Force
 
+# ---- Checksums ----
+
+# PandaPad.exe.md5 and PandaPad.apk.md5 next to the files, in the usual "<hash>  <name>" form,
+# so people can check their download (md5sum -c PandaPad.exe.md5, or Get-FileHash -Algorithm MD5).
+foreach ($name in @('PandaPad.exe', 'PandaPad.apk')) {
+    $file = Join-Path $out $name
+    $md5 = (Get-FileHash -Path $file -Algorithm MD5).Hash.ToLowerInvariant()
+    [IO.File]::WriteAllText("$file.md5", "$md5  $name`n", (New-Object Text.ASCIIEncoding))
+}
+
 # ---- Done ----
 
 Write-Host ''
@@ -140,4 +152,4 @@ Write-Host "PandaPad $Version is ready:" -ForegroundColor Green
 Get-ChildItem $out | ForEach-Object { Write-Host ("  {0,-22} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
 Write-Host "  in $out"
 Write-Host ''
-Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach both files."
+Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach all four files."
