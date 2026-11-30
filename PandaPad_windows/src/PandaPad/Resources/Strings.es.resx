@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>PandaPad</value></data>
+  <data name="NavButtons" xml:space="preserve"><value>Botones</value></data>
+  <data name="NavDevices" xml:space="preserve"><value>Dispositivos</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Abrir PandaPad</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>Salir</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="SystemDefault" xml:space="preserve"><value>Predeterminado del sistema</value></data>
+  <data name="StartWithComputer" xml:space="preserve"><value>Iniciar con el ordenador</value></data>
+  <data name="StartWithComputerHint" xml:space="preserve"><value>PandaPad se inicia oculto en la bandeja del sistema, para que el móvil pueda conectarse enseguida.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="AppearanceHint" xml:space="preserve"><value>PandaPad sigue el modo claro u oscuro de Windows.</value></data>
+  <data name="ConnectedTo" xml:space="preserve"><value>Conectado a {0}</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="PickAPhone" xml:space="preserve"><value>Elige un móvil de la lista para conectarte.</value></data>
+  <data name="Connect" xml:space="preserve"><value>Conectar</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Desconectar</value></data>
+  <data name="PhonesOnNetwork" xml:space="preserve"><value>Móviles en esta red</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando móviles…</value></data>
+  <data name="NoPhonesFound" xml:space="preserve"><value>No se ha encontrado ningún móvil. Abre PandaPad en tu móvil y comprueba que esté en la misma red Wi-Fi que este ordenador.</value></data>
+  <data name="WaitingForApproval" xml:space="preserve"><value>Esperando a que lo permitas en {0}…</value></data>
+  <data name="ErrorDenied" xml:space="preserve"><value>{0} no ha permitido la conexión.</value></data>
+  <data name="ErrorBusy" xml:space="preserve"><value>{0} está conectado a otro ordenador.</value></data>
+  <data name="ErrorVersion" xml:space="preserve"><value>{0} tiene otra versión de PandaPad. Actualiza las dos apps.</value></data>
+  <data name="ErrorUnreachable" xml:space="preserve"><value>No se ha podido conectar con {0}. Comprueba que esté en la misma red Wi-Fi que este ordenador.</value></data>
+  <data name="ThisPhone" xml:space="preserve"><value>Conectado</value></data>
+  <data name="ButtonsIntro" xml:space="preserve"><value>Configura las teclas que muestra tu móvil. Los cambios se guardan al momento.</value></data>
+  <data name="LayerDefault" xml:space="preserve"><value>Capa {0}</value></data>
+  <data name="AddLayer" xml:space="preserve"><value>Añadir capa</value></data>
+  <data name="DeleteLayer" xml:space="preserve"><value>Eliminar capa</value></data>
+  <data name="KeyNumber" xml:space="preserve"><value>Tecla {0}</value></data>
+  <data name="EmptyKey" xml:space="preserve"><value>Esta tecla está vacía. Añade una macro: abrir una app o un sitio web, pulsar un atajo, escribir texto…</value></data>
+  <data name="Label" xml:space="preserve"><value>Etiqueta</value></data>
+  <data name="LabelPlaceholder" xml:space="preserve"><value>Se muestra en la tecla</value></data>
+  <data name="Icon" xml:space="preserve"><value>Icono</value></data>
+  <data name="Color" xml:space="preserve"><value>Color</value></data>
+  <data name="RemoveButton" xml:space="preserve"><value>Quitar botón</value></data>
+  <data name="Action" xml:space="preserve"><value>Acción</value></data>
+  <data name="NoAction" xml:space="preserve"><value>Esta tecla todavía no hace nada.</value></data>
+  <data name="OpensApp" xml:space="preserve"><value>Abre {0}</value></data>
+  <data name="PickAppTitle" xml:space="preserve"><value>Elige una app</value></data>
+  <data name="SearchApps" xml:space="preserve"><value>Buscar apps</value></data>
+  <data name="LoadingApps" xml:space="preserve"><value>Cargando apps…</value></data>
+  <data name="BrowseProgram" xml:space="preserve"><value>Examinar…</value></data>
+  <data name="ProgramsFilter" xml:space="preserve"><value>Programas</value></data>
+  <data name="Choose" xml:space="preserve"><value>Elegir</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="AddEmptyButton" xml:space="preserve"><value>Añadir una tecla sin app</value></data>
+  <data name="LooksSection" xml:space="preserve"><value>Etiqueta, icono y color</value></data>
+  <data name="LayerLimit" xml:space="preserve"><value>Hasta 3 capas</value></data>
+  <data name="ButtonsNeedPhoneTitle" xml:space="preserve"><value>Primero conecta tu móvil</value></data>
+  <data name="ButtonsNeedPhoneBody" xml:space="preserve"><value>Las teclas que configuras aquí aparecen en tu móvil. Abre PandaPad en tu móvil y conéctate a él desde la página Dispositivos.</value></data>
+  <data name="GoToDevices" xml:space="preserve"><value>Ir a Dispositivos</value></data>
+  <data name="KeysSetUp" xml:space="preserve"><value>{0} teclas configuradas</value></data>
+  <data name="NoKeysYet" xml:space="preserve"><value>Aún no hay teclas</value></data>
+  <data name="NavMobileTheme" xml:space="preserve"><value>Tema del móvil</value></data>
+  <data name="MobileThemeIntro" xml:space="preserve"><value>Elige cómo se ve PandaPad en tu móvil. Cada móvil guarda su propio tema.</value></data>
+  <data name="FollowThisPc" xml:space="preserve"><value>Como este ordenador</value></data>
+  <data name="FollowThisPcHint" xml:space="preserve"><value>Claro u oscuro, como Windows en este ordenador. Cambia cuando cambia Windows.</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Color de fondo personalizado</value></data>
+  <data name="CustomBackgroundHint" xml:space="preserve"><value>Elige cualquier color. El texto y las teclas pasan a claro u oscuro para que se lean bien.</value></data>
+  <data name="PickColor" xml:space="preserve"><value>Elegir un color…</value></data>
+  <data name="Preview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="ThemeNeedPhoneBody" xml:space="preserve"><value>El tema que elijas aquí se aplica a tu móvil. Abre PandaPad en tu móvil y conéctate a él desde la página Dispositivos.</value></data>
+  <data name="ExportLayout" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="ImportLayout" xml:space="preserve"><value>Importar…</value></data>
+  <data name="LayoutFileType" xml:space="preserve"><value>Distribución de PandaPad</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>No se ha podido guardar el archivo</value></data>
+  <data name="ImportInvalidTitle" xml:space="preserve"><value>No se puede importar este archivo</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>Este archivo no es una distribución de PandaPad o está dañado.</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>¿Reemplazar las teclas de {0}?</value></data>
+  <data name="ImportBody" xml:space="preserve"><value>Todas las capas, teclas y el tema de {0} se reemplazan por las {1} teclas del archivo. Exporta primero si quieres guardar una copia.</value></data>
+  <data name="ImportApps" xml:space="preserve"><value>Las teclas de este archivo abren estas apps en este ordenador: {0}. Importa solo archivos de confianza.</value></data>
+  <data name="ImportReplace" xml:space="preserve"><value>Reemplazar</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="Cut" xml:space="preserve"><value>Cortar</value></data>
+  <data name="Paste" xml:space="preserve"><value>Pegar</value></data>
+  <data name="MoveToLayer" xml:space="preserve"><value>Mover a {0}</value></data>
+  <data name="LayerFullTitle" xml:space="preserve"><value>No se puede mover la tecla</value></data>
+  <data name="LayerFull" xml:space="preserve"><value>{0} no tiene teclas libres. Haz sitio allí primero.</value></data>
+  <data name="RearrangeHint" xml:space="preserve"><value>Arrastra una tecla para moverla. Clic derecho para copiar, pegar y más.</value></data>
+  <data name="WebsiteTitle" xml:space="preserve"><value>Abrir un sitio web</value></data>
+  <data name="WebsiteHint" xml:space="preserve"><value>La página se abre en el navegador predeterminado de este ordenador.</value></data>
+  <data name="WebsitePlaceholder" xml:space="preserve"><value>youtube.com o una dirección completa</value></data>
+  <data name="WebsiteInvalid" xml:space="preserve"><value>Escribe una dirección web, como youtube.com</value></data>
+  <data name="ReprogramHint" xml:space="preserve"><value>Para cambiar lo que hace esta tecla, quítala y vuelve a configurarla.</value></data>
+  <data name="LooksButton" xml:space="preserve"><value>Etiqueta, icono y color…</value></data>
+  <data name="Done" xml:space="preserve"><value>Listo</value></data>
+  <data name="NavMacros" xml:space="preserve"><value>Macros y scripts</value></data>
+  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
+  <data name="ProNote" xml:space="preserve"><value>Parte de PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Macros secuenciales y scripts, próximamente con PandaPad Pro.</value></data>
+  <data name="ScriptsTab" xml:space="preserve"><value>Scripts</value></data>
+  <data name="ScriptsTitle" xml:space="preserve"><value>Tu propio código en una tecla</value></data>
+  <data name="ScriptsText" xml:space="preserve"><value>Para usuarios avanzados: escribe un script corto en JavaScript, con variables, bucles y condiciones. Puede hacer todo lo que hace una tecla o una macro y se ejecuta de forma segura dentro de PandaPad.</value></data>
+  <data name="StepSwitchTo" xml:space="preserve"><value>Cambiar a una app…</value></data>
+  <data name="StepShortcut" xml:space="preserve"><value>Pulsar un atajo…</value></data>
+  <data name="StepType" xml:space="preserve"><value>Escribir texto…</value></data>
+  <data name="StepMedia" xml:space="preserve"><value>Multimedia y sonido</value></data>
+  <data name="StepOpenFile" xml:space="preserve"><value>Abrir un archivo…</value></data>
+  <data name="StepOpenFolder" xml:space="preserve"><value>Abrir una carpeta…</value></data>
+  <data name="Media_playPause" xml:space="preserve"><value>Reproducir / pausa</value></data>
+  <data name="Media_next" xml:space="preserve"><value>Pista siguiente</value></data>
+  <data name="Media_previous" xml:space="preserve"><value>Pista anterior</value></data>
+  <data name="Media_volumeUp" xml:space="preserve"><value>Subir volumen</value></data>
+  <data name="Media_volumeDown" xml:space="preserve"><value>Bajar volumen</value></data>
+  <data name="Media_mute" xml:space="preserve"><value>Silenciar / activar sonido</value></data>
+  <data name="DoOpen" xml:space="preserve"><value>Abrir {0}</value></data>
+  <data name="DoSwitchTo" xml:space="preserve"><value>Cambiar a {0}</value></data>
+  <data name="DoShortcut" xml:space="preserve"><value>Pulsar {0}</value></data>
+  <data name="DoType" xml:space="preserve"><value>Escribir «{0}»</value></data>
+  <data name="RunningAppTitle" xml:space="preserve"><value>Elige una app abierta</value></data>
+  <data name="RunningAppHint" xml:space="preserve"><value>Estas apps están abiertas ahora. Si la tuya no aparece, ábrela y actualiza, o busca su programa.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="NoOpenApps" xml:space="preserve"><value>No se encontraron apps abiertas.</value></data>
+  <data name="ShortcutTitle" xml:space="preserve"><value>Pulsar un atajo</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>Haz clic en el cuadro y pulsa las teclas, p. ej. Ctrl+Shift+N. Marca Win para atajos con la tecla Windows.</value></data>
+  <data name="ShortcutPlaceholder" xml:space="preserve"><value>Pulsa una tecla</value></data>
+  <data name="TypeTextTitle" xml:space="preserve"><value>Escribir texto</value></data>
+  <data name="TypeTextHint" xml:space="preserve"><value>PandaPad lo escribe en la app que está delante, como si lo escribieras tú. Los saltos de línea pulsan Intro.</value></data>
+  <data name="AllFiles" xml:space="preserve"><value>Todos los archivos</value></data>
+  <data name="SequencesTab" xml:space="preserve"><value>Macros secuenciales</value></data>
+  <data name="SequencesTitle" xml:space="preserve"><value>Macros en fila</value></data>
+  <data name="SequencesText" xml:space="preserve"><value>Pon varios comandos en fila en una tecla, con esperas cuando haga falta. Por ejemplo: cambiar a Outlook, pulsar Ctrl+N, escribir tu firma.</value></data>
+  <data name="AddMacro" xml:space="preserve"><value>Añadir macro…</value></data>
+  <data name="StepOpenApp" xml:space="preserve"><value>Abrir una app…</value></data>
+  <data name="StepOpenUrl" xml:space="preserve"><value>Abrir un sitio web…</value></data>
+  <data name="AppIconLocked" xml:space="preserve"><value>Esta tecla muestra el icono de la app.</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Tu móvil. Tus botones. Tu PC hace el resto.</value></data>
+  <data name="AboutText" xml:space="preserve"><value>PandaPad convierte tu móvil en un panel de teclas para tu PC. Configura aquí lo que hace cada tecla y púlsala en el móvil para abrir apps y sitios web, pulsar atajos, escribir texto o controlar la música. Sin hardware extra.</value></data>
+  <data name="AboutMadeBy" xml:space="preserve"><value>Hecho por</value></data>
+  <data name="AboutMotto" xml:space="preserve"><value>Pandas tranquilos. Código sólido.</value></data>
+  <data name="AboutGitHub" xml:space="preserve"><value>Nuestro GitHub</value></data>
+  <data name="SupportTitle" xml:space="preserve"><value>Apoya PandaPad</value></data>
+  <data name="SupportText" xml:space="preserve"><value>PandaPad es gratis y de código abierto. Si te ahorra tiempo, invítame a una cerveza: como agradecimiento recibirás una clave de colaborador que desbloquea las funciones Pro.</value></data>
+  <data name="BuyBeer" xml:space="preserve"><value>Invítame a una cerveza 🍺</value></data>
+  <data name="ProSourceBuild" xml:space="preserve"><value>Has compilado PandaPad desde el código, así que Pro ya está activado. ¡Que lo disfrutes!</value></data>
+  <data name="ProThanks" xml:space="preserve"><value>¡Gracias, {0}! Pro está desbloqueado.</value></data>
+  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Pega tu clave de colaborador</value></data>
+  <data name="Activate" xml:space="preserve"><value>Activar</value></data>
+  <data name="KeyInvalid" xml:space="preserve"><value>No es una clave de colaborador válida. Comprueba que la copiaste entera.</value></data>
+  <data name="RemoveKey" xml:space="preserve"><value>Quitar clave</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>PandaPad es software libre bajo la GNU General Public License v3.0 y se ofrece sin ninguna garantía. Puedes compartirlo y modificarlo según esa licencia.</value></data>
+</root>

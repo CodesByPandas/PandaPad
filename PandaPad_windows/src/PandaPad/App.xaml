@@ -1,0 +1,32 @@
+<Application
+    x:Class="PandaPad.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    ShutdownMode="OnExplicitShutdown">
+    <!-- No StartupUri: App.OnStartup decides whether to show the window
+         (it stays in the tray when Windows starts PandaPad at sign-in). -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- A list that shows all its items and scrolls with the page around it. A normal
+                 list has its own scroll area, which swallows the mouse wheel even when there's
+                 nothing to scroll, so the page under the mouse wouldn't move. -->
+            <Style x:Key="FlatList" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBox">
+                            <ItemsPresenter />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <FontFamily x:Key="BrandFont">pack://application:,,,/Assets/Fonts/#Ubuntu</FontFamily>
+            <!-- WPF-UI's control styles read their font from this key; point it at Ubuntu. -->
+            <FontFamily x:Key="ContentControlThemeFontFamily">pack://application:,,,/Assets/Fonts/#Ubuntu</FontFamily>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

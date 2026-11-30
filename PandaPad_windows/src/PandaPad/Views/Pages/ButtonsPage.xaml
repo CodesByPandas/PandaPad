@@ -1,0 +1,361 @@
+<Page
+    x:Class="PandaPad.Views.Pages.ButtonsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:PandaPad"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    xmlns:views="clr-namespace:PandaPad.Views"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <Page.Resources>
+        <views:VisibleWhen x:Key="Visible" />
+        <views:VisibleWhen x:Key="Hidden" Invert="True" />
+
+        <!-- No selection chrome around keys: the key itself shows the selection. -->
+        <Style x:Key="PlainItem" TargetType="ListBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Keys in the grid: dragged to move, dropped on, right-clicked for more. -->
+        <Style x:Key="KeyItem" TargetType="ListBoxItem" BasedOn="{StaticResource PlainItem}">
+            <Setter Property="AllowDrop" Value="True" />
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="OnKeyMouseDown" />
+            <EventSetter Event="PreviewMouseMove" Handler="OnKeyMouseMove" />
+            <EventSetter Event="PreviewMouseRightButtonUp" Handler="OnKeyRightClick" />
+            <EventSetter Event="DragEnter" Handler="OnKeyDragEnter" />
+            <EventSetter Event="DragOver" Handler="OnKeyDragOver" />
+            <EventSetter Event="DragLeave" Handler="OnKeyDragLeave" />
+            <EventSetter Event="Drop" Handler="OnKeyDrop" />
+        </Style>
+
+        <!-- A key in the grid, drawn like the phone draws it. -->
+        <DataTemplate x:Key="KeyTemplate" DataType="{x:Type services:KeySlot}">
+            <Border
+                x:Name="Frame"
+                Width="104"
+                Height="88"
+                Margin="5"
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorSecondaryBrush}"
+                BorderThickness="2"
+                CornerRadius="16"
+                Cursor="Hand">
+                <Border Background="{Binding Background}" CornerRadius="14">
+                    <Grid>
+                        <TextBlock
+                            Margin="9,5,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            FontSize="10"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Opacity="0.5"
+                            Text="{Binding Number}" />
+
+                        <!-- Configured key: app icon (or symbol icon) and label -->
+                        <StackPanel
+                            Margin="6"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding HasButton, Converter={StaticResource Visible}}">
+                            <ui:SymbolIcon
+                                x:Name="KeyIcon"
+                                HorizontalAlignment="Center"
+                                FontSize="28"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Symbol="{Binding Symbol}"
+                                Visibility="{Binding ShowsSymbol, Converter={StaticResource Visible}}" />
+                            <Image
+                                Width="34"
+                                Height="34"
+                                HorizontalAlignment="Center"
+                                RenderOptions.BitmapScalingMode="HighQuality"
+                                Source="{Binding Image}"
+                                Visibility="{Binding HasImage, Converter={StaticResource Visible}}" />
+                            <TextBlock
+                                x:Name="KeyLabel"
+                                MaxHeight="36"
+                                Margin="0,2,0,0"
+                                HorizontalAlignment="Center"
+                                FontSize="13"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Text="{Binding Label}"
+                                TextAlignment="Center"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!-- Empty key -->
+                        <ui:SymbolIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="22"
+                            Opacity="0.35"
+                            Symbol="Add24"
+                            Visibility="{Binding HasButton, Converter={StaticResource Hidden}}" />
+                    </Grid>
+                </Border>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding HasColor}" Value="True">
+                    <Setter TargetName="KeyIcon" Property="Foreground" Value="{Binding Foreground}" />
+                    <Setter TargetName="KeyLabel" Property="Foreground" Value="{Binding Foreground}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding HasButton}" Value="False">
+                    <Setter TargetName="Frame" Property="Background" Value="Transparent" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Setter TargetName="Frame" Property="BorderThickness" Value="3" />
+                </DataTrigger>
+                <!-- Where a dragged key will land -->
+                <DataTrigger Binding="{Binding IsDropTarget}" Value="True">
+                    <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Setter TargetName="Frame" Property="BorderThickness" Value="3" />
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+    <!-- The keys belong to a phone, so they can only be set up while one is connected. -->
+    <StackPanel
+        MaxWidth="440"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Hidden}}">
+        <ui:SymbolIcon
+            HorizontalAlignment="Center"
+            FontSize="64"
+            Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+            Symbol="PhoneLaptop24" />
+        <TextBlock
+            Margin="0,16,0,8"
+            HorizontalAlignment="Center"
+            FontSize="22"
+            FontWeight="Medium"
+            Text="{Binding [ButtonsNeedPhoneTitle], Source={x:Static services:Loc.Instance}}"
+            TextAlignment="Center"
+            TextWrapping="Wrap" />
+        <TextBlock
+            Margin="0,0,0,20"
+            HorizontalAlignment="Center"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="{Binding [ButtonsNeedPhoneBody], Source={x:Static services:Loc.Instance}}"
+            TextAlignment="Center"
+            TextWrapping="Wrap" />
+        <ui:Button
+            HorizontalAlignment="Center"
+            Appearance="Primary"
+            Click="OnGoToDevices"
+            Content="{Binding [GoToDevices], Source={x:Static services:Loc.Instance}}"
+            Icon="{ui:SymbolIcon PhoneLaptop24}" />
+    </StackPanel>
+
+    <Grid Margin="32,24" Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="24" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,16">
+            <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavButtons], Source={x:Static services:Loc.Instance}}" />
+            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ButtonsIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Layers (up to 3, named "Layer 1–3"). The grid turns with the phone. -->
+        <WrapPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,16" Orientation="Horizontal">
+            <ComboBox
+                Width="190"
+                Margin="0,0,8,8"
+                ItemsSource="{Binding LayerNames}"
+                SelectedIndex="{Binding LayerIndex}" />
+            <ui:Button
+                Margin="0,0,8,8"
+                Click="OnAddLayer"
+                Content="{Binding [AddLayer], Source={x:Static services:Loc.Instance}}"
+                Icon="{ui:SymbolIcon Add24}"
+                IsEnabled="{Binding CanAddLayer}"
+                ToolTip="{Binding [LayerLimit], Source={x:Static services:Loc.Instance}}"
+                ToolTipService.ShowOnDisabled="True" />
+            <ui:Button
+                Margin="0,0,8,8"
+                Click="OnDeleteLayer"
+                Content="{Binding [DeleteLayer], Source={x:Static services:Loc.Instance}}"
+                Icon="{ui:SymbolIcon Delete24}"
+                IsEnabled="{Binding CanDeleteLayer}" />
+            <!-- The whole setup to and from a file, e.g. to copy one phone's keys to another. -->
+            <ui:Button
+                Margin="24,0,8,8"
+                Click="OnExport"
+                Content="{Binding [ExportLayout], Source={x:Static services:Loc.Instance}}"
+                Icon="{ui:SymbolIcon ArrowExportUp24}" />
+            <ui:Button
+                Margin="0,0,8,8"
+                Click="OnImport"
+                Content="{Binding [ImportLayout], Source={x:Static services:Loc.Instance}}"
+                Icon="{ui:SymbolIcon ArrowImport24}" />
+        </WrapPanel>
+
+        <!-- The phone, with its keys -->
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Border
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Padding="14,22"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="2"
+                CornerRadius="32">
+                <ListBox
+                    Style="{StaticResource FlatList}"
+                    x:Name="KeyGrid"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource KeyItem}"
+                    PreviewKeyDown="OnKeyGridKeyDown"
+                    ItemTemplate="{StaticResource KeyTemplate}"
+                    ItemsSource="{Binding Slots}"
+                    SelectedItem="{Binding SelectedSlot}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding Columns}" Rows="{Binding Rows}" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+            </Border>
+            <TextBlock
+                Margin="0,10,0,0"
+                HorizontalAlignment="Center"
+                FontSize="12"
+                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                Text="{Binding [RearrangeHint], Source={x:Static services:Loc.Instance}}"
+                TextAlignment="Center"
+                TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- The selected key -->
+        <ScrollViewer Grid.Row="2" Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <Border
+                VerticalAlignment="Top"
+                Padding="20"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                DataContext="{Binding SelectedSlot}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,12" FontSize="18" FontWeight="Medium" Text="{Binding Title}" />
+
+                    <!-- Empty key: giving it a macro (open an app or website, a shortcut…) is the main thing to do -->
+                    <StackPanel Visibility="{Binding HasButton, Converter={StaticResource Hidden}}">
+                        <TextBlock Margin="0,0,0,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [EmptyKey], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+                        <!-- Opens a menu: open an app or website, switch to an app, shortcut, text, media, file, folder -->
+                        <ui:Button
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Stretch"
+                            Appearance="Primary"
+                            Click="OnAddMacro"
+                            Content="{Binding [AddMacro], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon Flash24}" />
+                        <!-- For advanced users who will give the key a script instead of an app -->
+                        <ui:Button
+                            HorizontalAlignment="Stretch"
+                            Appearance="Transparent"
+                            Click="OnAddButton"
+                            Content="{Binding [AddEmptyButton], Source={x:Static services:Loc.Instance}}" />
+                    </StackPanel>
+
+                    <!-- Configured key -->
+                    <StackPanel Visibility="{Binding HasButton, Converter={StaticResource Visible}}">
+                        <!-- What pressing the key does: an app, a website or a macro -->
+                        <TextBlock Margin="0,0,0,6" FontWeight="Medium" Text="{Binding [Action], Source={x:Static services:Loc.Instance}}" />
+                        <Border
+                            Margin="0,0,0,8"
+                            Padding="10,8"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}"
+                            CornerRadius="6">
+                            <StackPanel Orientation="Horizontal">
+                                <Image
+                                    Width="24"
+                                    Height="24"
+                                    Margin="0,0,10,0"
+                                    Source="{Binding Image}"
+                                    Visibility="{Binding HasImage, Converter={StaticResource Visible}}" />
+                                <ui:SymbolIcon
+                                    Margin="0,0,10,0"
+                                    FontSize="22"
+                                    Symbol="Globe24"
+                                    Visibility="{Binding OpensWebsite, Converter={StaticResource Visible}}" />
+                                <ui:SymbolIcon
+                                    Margin="0,0,10,0"
+                                    FontSize="22"
+                                    Symbol="{Binding MacroSymbol}"
+                                    Visibility="{Binding ShowsMacroSymbol, Converter={StaticResource Visible}}" />
+                                <StackPanel MaxWidth="240" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding ActionText}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                                    <!-- A website's full address, a macro's file path -->
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        Text="{Binding ActionDetail}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip="{Binding ActionDetail}"
+                                        Visibility="{Binding HasActionDetail, Converter={StaticResource Visible}}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <!-- A key does one thing. Until it has an action (a key added without one),
+                             "Add macro…" is offered; once it has one, it's gone for good. -->
+                        <ui:Button
+                            Margin="0,0,0,16"
+                            Appearance="Primary"
+                            Click="OnAddMacro"
+                            Content="{Binding [AddMacro], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon Flash24}"
+                            Visibility="{Binding HasAction, Converter={StaticResource Hidden}}" />
+                        <!-- To change what a key does, remove the key and set it up again. -->
+                        <TextBlock
+                            Margin="0,0,0,16"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding [ReprogramHint], Source={x:Static services:Loc.Instance}}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HasAction, Converter={StaticResource Visible}}" />
+
+                        <!-- The key's look: optional, for advanced users. By default it shows the app's icon and name. -->
+                        <ui:Button
+                            Margin="0,0,0,16"
+                            Click="OnEditLooks"
+                            Content="{Binding [LooksButton], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon PaintBrush24}" />
+
+                        <ui:Button
+                            Appearance="Danger"
+                            Click="OnRemoveButton"
+                            Content="{Binding [RemoveButton], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+    </Grid>
+</Page>

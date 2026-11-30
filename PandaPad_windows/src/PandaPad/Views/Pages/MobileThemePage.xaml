@@ -1,0 +1,180 @@
+<Page
+    x:Class="PandaPad.Views.Pages.MobileThemePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:PandaPad"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    xmlns:views="clr-namespace:PandaPad.Views"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <Page.Resources>
+        <views:VisibleWhen x:Key="Visible" />
+        <views:VisibleWhen x:Key="Hidden" Invert="True" />
+
+        <Style x:Key="PlainItem" TargetType="ListBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <!-- The theme belongs to a phone, so it can only be set while one is connected. -->
+        <StackPanel
+            MaxWidth="440"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Hidden}}">
+            <ui:SymbolIcon HorizontalAlignment="Center" FontSize="64" Foreground="{DynamicResource AccentFillColorDefaultBrush}" Symbol="PhoneLaptop24" />
+            <TextBlock Margin="0,16,0,8" HorizontalAlignment="Center" FontSize="22" FontWeight="Medium" Text="{Binding [ButtonsNeedPhoneTitle], Source={x:Static services:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock Margin="0,0,0,20" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ThemeNeedPhoneBody], Source={x:Static services:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap" />
+            <ui:Button HorizontalAlignment="Center" Appearance="Primary" Click="OnGoToDevices" Content="{Binding [GoToDevices], Source={x:Static services:Loc.Instance}}" Icon="{ui:SymbolIcon PhoneLaptop24}" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
+            <Grid Margin="32,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="560" />
+                    <ColumnDefinition Width="32" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,20">
+                    <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavMobileTheme], Source={x:Static services:Loc.Instance}}" />
+                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [MobileThemeIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <!-- Follow this PC -->
+                    <ui:CardControl Margin="0,0,0,8">
+                        <ui:CardControl.Header>
+                            <RadioButton GroupName="Theme" IsChecked="{Binding FollowDesktopTheme}">
+                                <StackPanel>
+                                    <TextBlock FontWeight="Medium" Text="{Binding [FollowThisPc], Source={x:Static services:Loc.Instance}}" />
+                                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [FollowThisPcHint], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </RadioButton>
+                        </ui:CardControl.Header>
+                    </ui:CardControl>
+
+                    <!-- Custom background color -->
+                    <Border
+                        Padding="16"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel>
+                            <RadioButton Margin="0,0,0,12" GroupName="Theme" IsChecked="{Binding UseCustomBackground}">
+                                <StackPanel>
+                                    <TextBlock FontWeight="Medium" Text="{Binding [CustomBackground], Source={x:Static services:Loc.Instance}}" />
+                                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [CustomBackgroundHint], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </RadioButton>
+
+                            <!-- Quick colors: a click picks the color and switches to "custom" -->
+                            <ListBox
+                                Style="{StaticResource FlatList}"
+                                x:Name="Swatches"
+                                Margin="0,0,0,12"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource PlainItem}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                SelectionChanged="OnSwatchPicked">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Width="36"
+                                            Height="36"
+                                            Margin="3"
+                                            Background="{Binding Brush}"
+                                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="18"
+                                            Cursor="Hand"
+                                            ToolTip="{Binding Hex}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <WrapPanel>
+                                <ui:Button
+                                    Margin="0,0,12,0"
+                                    Click="OnPickColor"
+                                    Content="{Binding [PickColor], Source={x:Static services:Loc.Instance}}"
+                                    Icon="{ui:SymbolIcon Color24}" />
+                                <ui:TextBox
+                                    Width="120"
+                                    MaxLength="7"
+                                    Text="{Binding BackgroundHex, UpdateSourceTrigger=LostFocus}"
+                                    KeyDown="OnHexKeyDown" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Preview: the phone with this background -->
+                <StackPanel Grid.Row="1" Grid.Column="2">
+                    <TextBlock Margin="0,0,0,8" FontWeight="Medium" Text="{Binding [Preview], Source={x:Static services:Loc.Instance}}" />
+                    <Border
+                        Width="200"
+                        Height="380"
+                        Padding="14"
+                        Background="{Binding PreviewBackground}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="3"
+                        CornerRadius="28">
+                        <DockPanel>
+                            <TextBlock
+                                Margin="0,4,0,12"
+                                HorizontalAlignment="Center"
+                                DockPanel.Dock="Top"
+                                FontWeight="Medium"
+                                Foreground="{Binding PreviewForeground}"
+                                Text="PandaPad" />
+                            <UniformGrid Columns="3" Rows="4">
+                                <UniformGrid.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Margin" Value="4" />
+                                        <Setter Property="CornerRadius" Value="10" />
+                                        <Setter Property="BorderThickness" Value="1.5" />
+                                        <Setter Property="BorderBrush" Value="#1E1E1E" />
+                                    </Style>
+                                </UniformGrid.Resources>
+                                <Border Background="#4F8F32" />
+                                <Border Background="#FFFFFF" />
+                                <Border Background="#C8423B" />
+                                <Border Background="#2F6FBF" />
+                                <Border Background="#FFFFFF" />
+                                <Border Background="#7B4FB3" />
+                                <Border Background="#FFFFFF" />
+                                <Border Background="#E3B23C" />
+                                <Border Background="#FFFFFF" />
+                                <Border Background="#FFFFFF" />
+                                <Border Background="#BFE0F2" />
+                                <Border Background="#1E1E1E" />
+                            </UniformGrid>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

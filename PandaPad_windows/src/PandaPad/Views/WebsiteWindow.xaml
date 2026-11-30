@@ -1,0 +1,53 @@
+<ui:FluentWindow
+    x:Class="PandaPad.Views.WebsiteWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    Title="{Binding [WebsiteTitle], Source={x:Static services:Loc.Instance}}"
+    Width="460"
+    SizeToContent="Height"
+    ExtendsContentIntoTitleBar="True"
+    FontFamily="{StaticResource BrandFont}"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    WindowBackdropType="Mica"
+    WindowStartupLocation="CenterOwner"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <StackPanel>
+        <ui:TitleBar Title="{Binding [WebsiteTitle], Source={x:Static services:Loc.Instance}}" ShowMaximize="False" ShowMinimize="False" />
+        <StackPanel Margin="20,8,20,20">
+            <TextBlock
+                Margin="0,0,0,12"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{Binding [WebsiteHint], Source={x:Static services:Loc.Instance}}"
+                TextWrapping="Wrap" />
+            <ui:TextBox
+                x:Name="Address"
+                Icon="{ui:SymbolIcon Globe24}"
+                PlaceholderText="{Binding [WebsitePlaceholder], Source={x:Static services:Loc.Instance}}"
+                TextChanged="OnAddressChanged"
+                KeyDown="OnAddressKeyDown" />
+            <TextBlock
+                x:Name="Problem"
+                Margin="2,6,0,0"
+                FontSize="12"
+                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                Text="{Binding [WebsiteInvalid], Source={x:Static services:Loc.Instance}}"
+                Visibility="Collapsed" />
+            <StackPanel Margin="0,20,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Click="OnCancel"
+                    Content="{Binding [Cancel], Source={x:Static services:Loc.Instance}}" />
+                <ui:Button
+                    x:Name="OkButton"
+                    Appearance="Primary"
+                    Click="OnOk"
+                    Content="{Binding [Choose], Source={x:Static services:Loc.Instance}}"
+                    IsEnabled="False" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

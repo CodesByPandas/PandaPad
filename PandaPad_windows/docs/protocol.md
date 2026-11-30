@@ -1,0 +1,121 @@
+# PandaPad phone ↔ PC protocol
+
+This file is kept identical in `PandaPad_mobile/docs/` and `PandaPad_windows/docs/`. Change both.
+
+## Roles
+
+- **Phone** (PandaPad mobile): while the app is open it runs a small WebSocket server and announces itself on the local network.
+- **PC** (PandaPad for Windows): lists the phones it can see, and connects to the one the user picks.
+
+The PC starts every connection, and the phone approves it. So a phone only ever talks to a computer its owner said yes to, and a stranger's phone can never make your PC do anything: your PC never accepts incoming connections.
+
+## 1. Discovery (mDNS / DNS-SD, "Bonjour")
+
+The phone registers a service while the app is running:
+
+| Field | Value |
+|---|---|
+| Type | `_pandapad._tcp` |
+| Name | the phone's name, e.g. `Pixel 8` |
+| Port | the WebSocket server's port (picked by the OS) |
+| TXT `id` | the phone's PandaPad id (random, created on first run, stored) |
+| TXT `name` | the phone's name |
+| TXT `v` | protocol version, currently `1` |
+
+When the app is closed the service disappears, so the PC only lists phones that are running PandaPad. On iPhone the system pauses apps in the background, so the phone disappears from the list shortly after PandaPad leaves the screen.
+
+The PC browses for `_pandapad._tcp` every few seconds and shows what it finds.
+
+## 2. Connection (WebSocket, JSON text messages)
+
+The PC opens `ws://<phone address>:<port>/` and the two exchange JSON messages. Every message has a `type`.
+
+```
+PC                                   Phone
+ │ ── hello {id, name, v} ─────────▶ │  known PC id → accept at once
+ │                                   │  unknown → ask the user "Allow <PC name> to connect?"
+ │ ◀────────── welcome {id, name, v} │  accepted (the PC id is remembered)
+ │ ◀──────── rejected {reason}       │  "denied" (user said no), "busy" (already connected to another PC)
+ │                                   │  or "version" (incompatible versions); the phone then closes the socket
+```
+
+| Message | From | Fields |
+|---|---|---|
+| `hello` | PC | `id` (the PC's PandaPad id), `name` (computer name), `v` (protocol version) |
+| `welcome` | phone | `id`, `name`, `v` |
+| `rejected` | phone | `reason`: `denied`, `busy` or `version` |
+
+After `welcome`, both sides show the other device as connected. Either side ends the connection by closing the WebSocket; the other side then shows "not connected" again. Both sides send WebSocket pings, so a phone that leaves the Wi-Fi is noticed within about 10 seconds.
+
+A phone is connected to at most one PC at a time, and a PC to one phone.
+
+## 3. Key layout (PC → phone)
+
+The PC owns the key layout; the phone only draws it. Right after `welcome`, and again after every change saved in the desktop app's Buttons page, the PC sends the whole layout:
+
+```json
+{
+  "type": "layout",
+  "layers": [
+    {
+      "name": "Stream",
+      "buttons": [
+        { "label": "Go live", "icon": "live", "color": "#4F8F32" },
+        { "label": "Mic", "icon": "mic", "color": null },
+        { "label": "Spotify", "icon": "lightning", "color": null, "image": "iVBORw0KGgo…" },
+        null,
+        "… exactly 12 entries per layer …"
+      ]
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `layers` | One or more layers, in order. The phone's arrows switch between them. |
+| `name` | Shown on the phone's top bar. Empty means "Layer N". |
+| `buttons` | Exactly 12 slots, row by row: 3×4 when the phone is upright, 4×3 sideways. `null` is an empty slot. |
+| `label` | Text on the key; may be empty. |
+| `icon` | An icon key from the shared list (`KeyCatalog.cs` on the PC, `key_icons.dart` on the phone). Unknown or empty means no icon. |
+| `color` | `#RRGGBB`, or `null` for the phone's default key color. The phone picks black or white text, whichever reads better. |
+| `image` | Optional. A base64 PNG (96×96) shown instead of `icon`, e.g. the icon of the app the key opens. |
+
+What a key *does* (e.g. which app it opens) is never sent: it stays on the PC.
+
+The phone keeps the layout only while connected. When the connection ends, it goes back to "No key layout yet".
+
+## 4. Key presses (phone → PC)
+
+When a key with something on it is pressed, the phone sends which one, nothing more:
+
+```json
+{ "type": "tap", "layer": 0, "button": 4 }
+```
+
+`layer` and `button` are indexes into the layout the PC sent (`button` 0–11, row by row). The PC looks up that key's action in its own copy of the layout and runs it, e.g. opens the app. Indexes that don't exist in the PC's layout are ignored. Empty slots send nothing; the phone says to set them up on the computer instead.
+
+## 5. Theme (PC → phone)
+
+Each phone's look is chosen on the PC (Mobile theme page) and saved with that phone's layout. Right after the layout on connect, after every change, and whenever Windows switches between light and dark while the phone follows the PC, the PC sends:
+
+```json
+{ "type": "theme", "brightness": "dark", "background": "#1A2238" }
+```
+
+| Field | Meaning |
+|---|---|
+| `brightness` | `light` or `dark`: the style of text, keys and bars. For "follow this PC" it's the PC's current mode; for a custom color, whichever reads better on it. |
+| `background` | `#RRGGBB`, or `null` for the normal background of that brightness. |
+
+The PC sends the look already worked out, so the phone never needs to know the PC's settings. Until a theme arrives, and again after the connection ends, the phone follows its own light/dark setting.
+
+## 6. Orientation (phone → PC)
+
+The phone turns with its sensor: keys are 3×4 upright and 4×3 sideways (still row by row). So the PC's editor can show the grid the same way, the phone sends how it's held right after `welcome` and again whenever it turns:
+
+```json
+{ "type": "orientation", "value": "landscape" }
+```
+
+`value` is `portrait` or `landscape`. Anything else is ignored.

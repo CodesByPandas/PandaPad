@@ -1,0 +1,115 @@
+{
+  "@@locale": "en",
+  "appTitle": "PandaPad",
+  "@appTitle": {
+    "description": "App name. Do not translate."
+  },
+  "layerTitle": "Layer {number}",
+  "@layerTitle": {
+    "description": "Top bar title showing which button layer (page) is visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "previousLayer": "Previous layer",
+  "@previousLayer": {
+    "description": "Tooltip for the left arrow in the top bar."
+  },
+  "nextLayer": "Next layer",
+  "@nextLayer": {
+    "description": "Tooltip for the right arrow in the top bar."
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Tooltip for the settings (gear) button."
+  },
+  "emptyButton": "Empty button",
+  "@emptyButton": {
+    "description": "Tooltip and screen-reader label for a button slot with nothing assigned yet."
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings item and dialog title for choosing the app language."
+  },
+  "systemDefault": "System default",
+  "@systemDefault": {
+    "description": "Language option that follows the phone's language."
+  },
+  "connectedTo": "Connected to {name}",
+  "@connectedTo": {
+    "description": "Status line: this phone is connected to the named computer.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "DESKTOP-PANDA"
+      }
+    }
+  },
+  "waitingForComputer": "Waiting for a computer…",
+  "@waitingForComputer": {
+    "description": "Status line: no computer connected yet; the phone is visible on the network."
+  },
+  "connectionUnavailable": "Can't reach the network",
+  "@connectionUnavailable": {
+    "description": "Status line: the phone could not start listening on the network."
+  },
+  "disconnectTitle": "Disconnect from {name}?",
+  "@disconnectTitle": {
+    "description": "Dialog title when tapping the status line while connected.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "DESKTOP-PANDA"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Dialog button."
+  },
+  "disconnect": "Disconnect",
+  "@disconnect": {
+    "description": "Dialog button that ends the connection."
+  },
+  "allowPcTitle": "Allow {name} to connect?",
+  "@allowPcTitle": {
+    "description": "Dialog title when an unknown computer wants to connect.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "DESKTOP-PANDA"
+      }
+    }
+  },
+  "allowPcBody": "This computer will be able to change your buttons and receive your taps. You won't be asked again for it.",
+  "@allowPcBody": {
+    "description": "Dialog text explaining what allowing a computer means."
+  },
+  "allow": "Allow",
+  "@allow": {
+    "description": "Dialog button: let the computer connect."
+  },
+  "deny": "Deny",
+  "@deny": {
+    "description": "Dialog button: refuse the computer."
+  },
+  "setUpOnDesktop": "This layer is set up in PandaPad on your computer. Open it there to add buttons.",
+  "@setUpOnDesktop": {
+    "description": "Shown when tapping an empty button: buttons are configured in the desktop app."
+  },
+  "noLayoutTitle": "No key layout yet",
+  "noLayoutBody": "Open PandaPad on your computer to set up your key layouts. They appear here as soon as your computer sends them.",
+  "@noLayoutTitle": {
+    "description": "Main screen heading before the computer has sent any key layout."
+  },
+  "@noLayoutBody": {
+    "description": "Main screen text before the computer has sent any key layout: layouts are set up in the desktop app."
+  },
+  "licenseNotice": "PandaPad is free software under the GNU General Public License v3.0, and comes with no warranty. You may share and change it under that license.",
+  "@licenseNotice": { "description": "License notice in About (the GPL asks apps to show it)" },
+  "appVersion": "Version {version}",
+  "@appVersion": { "description": "Under About in Settings: the app version, e.g. Version 1.0.0", "placeholders": { "version": { "type": "String" } } }
+}

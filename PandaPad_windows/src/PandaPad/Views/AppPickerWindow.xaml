@@ -1,0 +1,88 @@
+<ui:FluentWindow
+    x:Class="PandaPad.Views.AppPickerWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    xmlns:views="clr-namespace:PandaPad.Views"
+    Title="{Binding [PickAppTitle], Source={x:Static services:Loc.Instance}}"
+    Width="520"
+    Height="640"
+    MinWidth="420"
+    MinHeight="420"
+    ExtendsContentIntoTitleBar="True"
+    FontFamily="{StaticResource BrandFont}"
+    ResizeMode="CanResize"
+    ShowInTaskbar="False"
+    WindowBackdropType="Mica"
+    WindowStartupLocation="CenterOwner"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <Window.Resources>
+        <views:VisibleWhen x:Key="Visible" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Title="{Binding [PickAppTitle], Source={x:Static services:Loc.Instance}}" ShowMaximize="False" ShowMinimize="False" />
+
+        <ui:TextBox
+            x:Name="Search"
+            Grid.Row="1"
+            Margin="16,8,16,8"
+            Icon="{ui:SymbolIcon Search24}"
+            PlaceholderText="{Binding [SearchApps], Source={x:Static services:Loc.Instance}}"
+            TextChanged="OnSearchChanged" />
+
+        <Grid Grid.Row="2" Margin="16,0">
+            <StackPanel
+                x:Name="Loading"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <ui:ProgressRing Width="20" Height="20" Margin="0,0,10,0" IsIndeterminate="True" />
+                <TextBlock Text="{Binding [LoadingApps], Source={x:Static services:Loc.Instance}}" />
+            </StackPanel>
+            <ListBox
+                x:Name="Apps"
+                MouseDoubleClick="OnDoubleClick"
+                SelectionChanged="OnSelectionChanged"
+                VirtualizingPanel.IsVirtualizing="True"
+                VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type services:AppEntry}">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="28" Height="28" Margin="0,0,12,0" Source="{Binding Icon}" />
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="16">
+            <ui:Button
+                HorizontalAlignment="Left"
+                Click="OnBrowse"
+                Content="{Binding [BrowseProgram], Source={x:Static services:Loc.Instance}}"
+                Icon="{ui:SymbolIcon FolderOpen24}" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Click="OnCancel"
+                    Content="{Binding [Cancel], Source={x:Static services:Loc.Instance}}" />
+                <ui:Button
+                    x:Name="ChooseButton"
+                    Appearance="Primary"
+                    Click="OnChoose"
+                    Content="{Binding [Choose], Source={x:Static services:Loc.Instance}}"
+                    IsEnabled="False" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

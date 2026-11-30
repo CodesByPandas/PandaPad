@@ -1,0 +1,66 @@
+<ui:FluentWindow
+    x:Class="PandaPad.Views.ShortcutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    Title="{Binding [ShortcutTitle], Source={x:Static services:Loc.Instance}}"
+    Width="460"
+    SizeToContent="Height"
+    ExtendsContentIntoTitleBar="True"
+    FontFamily="{StaticResource BrandFont}"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    WindowBackdropType="Mica"
+    WindowStartupLocation="CenterOwner"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <!-- The user presses the combination in the box. The Windows key can't be pressed there
+         (Windows acts on it first), so the modifier keys are also check boxes. -->
+    <StackPanel>
+        <ui:TitleBar Title="{Binding [ShortcutTitle], Source={x:Static services:Loc.Instance}}" ShowMaximize="False" ShowMinimize="False" />
+        <StackPanel Margin="20,8,20,20">
+            <TextBlock
+                Margin="0,0,0,12"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{Binding [ShortcutHint], Source={x:Static services:Loc.Instance}}"
+                TextWrapping="Wrap" />
+
+            <WrapPanel Margin="0,0,0,8">
+                <CheckBox x:Name="CtrlBox" Margin="0,0,16,4" Content="Ctrl" Click="OnModifierClick" />
+                <CheckBox x:Name="AltBox" Margin="0,0,16,4" Content="Alt" Click="OnModifierClick" />
+                <CheckBox x:Name="ShiftBox" Margin="0,0,16,4" Content="Shift" Click="OnModifierClick" />
+                <CheckBox x:Name="WinBox" Margin="0,0,16,4" Content="Win" Click="OnModifierClick" />
+            </WrapPanel>
+
+            <ui:TextBox
+                x:Name="KeyBox"
+                Icon="{ui:SymbolIcon Keyboard24}"
+                IsReadOnly="True"
+                IsUndoEnabled="False"
+                PlaceholderText="{Binding [ShortcutPlaceholder], Source={x:Static services:Loc.Instance}}"
+                PreviewKeyDown="OnKeyDown" />
+
+            <!-- The whole combination, as the step will show it -->
+            <TextBlock
+                x:Name="Preview"
+                Margin="0,14,0,0"
+                HorizontalAlignment="Center"
+                FontSize="22"
+                FontWeight="Medium" />
+
+            <StackPanel Margin="0,20,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Click="OnCancel"
+                    Content="{Binding [Cancel], Source={x:Static services:Loc.Instance}}" />
+                <ui:Button
+                    x:Name="OkButton"
+                    Appearance="Primary"
+                    Click="OnOk"
+                    Content="{Binding [Done], Source={x:Static services:Loc.Instance}}"
+                    IsEnabled="False" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

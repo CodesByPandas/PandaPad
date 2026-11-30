@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>PandaPad</value></data>
+  <data name="NavButtons" xml:space="preserve"><value>Κουμπιά</value></data>
+  <data name="NavDevices" xml:space="preserve"><value>Συσκευές</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Άνοιγμα PandaPad</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>Έξοδος</value></data>
+  <data name="Language" xml:space="preserve"><value>Γλώσσα</value></data>
+  <data name="SystemDefault" xml:space="preserve"><value>Προεπιλογή συστήματος</value></data>
+  <data name="StartWithComputer" xml:space="preserve"><value>Εκκίνηση με τον υπολογιστή</value></data>
+  <data name="StartWithComputerHint" xml:space="preserve"><value>Το PandaPad ξεκινά κρυμμένο στην περιοχή ειδοποιήσεων, ώστε το κινητό σας να συνδέεται αμέσως.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="AppearanceHint" xml:space="preserve"><value>Το PandaPad ακολουθεί τη φωτεινή ή σκοτεινή ρύθμιση των Windows.</value></data>
+  <data name="ConnectedTo" xml:space="preserve"><value>Συνδεδεμένο με {0}</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Δεν υπάρχει σύνδεση</value></data>
+  <data name="PickAPhone" xml:space="preserve"><value>Επιλέξτε ένα κινητό παρακάτω για να συνδεθείτε.</value></data>
+  <data name="Connect" xml:space="preserve"><value>Σύνδεση</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Αποσύνδεση</value></data>
+  <data name="PhonesOnNetwork" xml:space="preserve"><value>Κινητά σε αυτό το δίκτυο</value></data>
+  <data name="Searching" xml:space="preserve"><value>Αναζήτηση κινητών…</value></data>
+  <data name="NoPhonesFound" xml:space="preserve"><value>Δεν βρέθηκαν κινητά. Ανοίξτε το PandaPad στο κινητό σας και βεβαιωθείτε ότι είναι στο ίδιο Wi-Fi με αυτόν τον υπολογιστή.</value></data>
+  <data name="WaitingForApproval" xml:space="preserve"><value>Περιμένουμε να το επιτρέψετε στο {0}…</value></data>
+  <data name="ErrorDenied" xml:space="preserve"><value>Το {0} δεν επέτρεψε τη σύνδεση.</value></data>
+  <data name="ErrorBusy" xml:space="preserve"><value>Το {0} είναι συνδεδεμένο με άλλον υπολογιστή.</value></data>
+  <data name="ErrorVersion" xml:space="preserve"><value>Το {0} έχει διαφορετική έκδοση του PandaPad. Ενημερώστε και τις δύο εφαρμογές.</value></data>
+  <data name="ErrorUnreachable" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση με το {0}. Ελέγξτε ότι είναι στο ίδιο Wi-Fi με αυτόν τον υπολογιστή.</value></data>
+  <data name="ThisPhone" xml:space="preserve"><value>Συνδεδεμένο</value></data>
+  <data name="ButtonsIntro" xml:space="preserve"><value>Ρυθμίστε τα πλήκτρα που εμφανίζει το κινητό σας. Οι αλλαγές αποθηκεύονται αμέσως.</value></data>
+  <data name="LayerDefault" xml:space="preserve"><value>Επίπεδο {0}</value></data>
+  <data name="AddLayer" xml:space="preserve"><value>Προσθήκη επιπέδου</value></data>
+  <data name="DeleteLayer" xml:space="preserve"><value>Διαγραφή επιπέδου</value></data>
+  <data name="KeyNumber" xml:space="preserve"><value>Πλήκτρο {0}</value></data>
+  <data name="EmptyKey" xml:space="preserve"><value>Αυτό το πλήκτρο είναι κενό. Προσθέστε μια μακροεντολή: άνοιγμα εφαρμογής ή ιστότοπου, συντόμευση, πληκτρολόγηση κειμένου…</value></data>
+  <data name="Label" xml:space="preserve"><value>Ετικέτα</value></data>
+  <data name="LabelPlaceholder" xml:space="preserve"><value>Εμφανίζεται στο πλήκτρο</value></data>
+  <data name="Icon" xml:space="preserve"><value>Εικονίδιο</value></data>
+  <data name="Color" xml:space="preserve"><value>Χρώμα</value></data>
+  <data name="RemoveButton" xml:space="preserve"><value>Αφαίρεση κουμπιού</value></data>
+  <data name="Action" xml:space="preserve"><value>Ενέργεια</value></data>
+  <data name="NoAction" xml:space="preserve"><value>Αυτό το πλήκτρο δεν κάνει τίποτα ακόμα.</value></data>
+  <data name="OpensApp" xml:space="preserve"><value>Ανοίγει το {0}</value></data>
+  <data name="PickAppTitle" xml:space="preserve"><value>Επιλογή εφαρμογής</value></data>
+  <data name="SearchApps" xml:space="preserve"><value>Αναζήτηση εφαρμογών</value></data>
+  <data name="LoadingApps" xml:space="preserve"><value>Φόρτωση εφαρμογών…</value></data>
+  <data name="BrowseProgram" xml:space="preserve"><value>Αναζήτηση…</value></data>
+  <data name="ProgramsFilter" xml:space="preserve"><value>Προγράμματα</value></data>
+  <data name="Choose" xml:space="preserve"><value>Επιλογή</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Άκυρο</value></data>
+  <data name="AddEmptyButton" xml:space="preserve"><value>Προσθήκη πλήκτρου χωρίς εφαρμογή</value></data>
+  <data name="LooksSection" xml:space="preserve"><value>Ετικέτα, εικονίδιο και χρώμα</value></data>
+  <data name="LayerLimit" xml:space="preserve"><value>Έως 3 επίπεδα</value></data>
+  <data name="ButtonsNeedPhoneTitle" xml:space="preserve"><value>Συνδέστε πρώτα το κινητό σας</value></data>
+  <data name="ButtonsNeedPhoneBody" xml:space="preserve"><value>Τα πλήκτρα που ρυθμίζετε εδώ εμφανίζονται στο κινητό σας. Ανοίξτε το PandaPad στο κινητό σας και συνδεθείτε σε αυτό από τη σελίδα Συσκευές.</value></data>
+  <data name="GoToDevices" xml:space="preserve"><value>Μετάβαση στις Συσκευές</value></data>
+  <data name="KeysSetUp" xml:space="preserve"><value>{0} πλήκτρα ρυθμισμένα</value></data>
+  <data name="NoKeysYet" xml:space="preserve"><value>Κανένα πλήκτρο ακόμα</value></data>
+  <data name="NavMobileTheme" xml:space="preserve"><value>Θέμα κινητού</value></data>
+  <data name="MobileThemeIntro" xml:space="preserve"><value>Επιλέξτε πώς φαίνεται το PandaPad στο κινητό σας. Κάθε κινητό κρατά το δικό του θέμα.</value></data>
+  <data name="FollowThisPc" xml:space="preserve"><value>Όπως αυτός ο υπολογιστής</value></data>
+  <data name="FollowThisPcHint" xml:space="preserve"><value>Φωτεινό ή σκοτεινό, όπως τα Windows σε αυτόν τον υπολογιστή. Αλλάζει όταν αλλάζουν τα Windows.</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Δικό σας χρώμα φόντου</value></data>
+  <data name="CustomBackgroundHint" xml:space="preserve"><value>Διαλέξτε οποιοδήποτε χρώμα. Το κείμενο και τα πλήκτρα γίνονται φωτεινά ή σκοτεινά για να διαβάζονται.</value></data>
+  <data name="PickColor" xml:space="preserve"><value>Επιλογή χρώματος…</value></data>
+  <data name="Preview" xml:space="preserve"><value>Προεπισκόπηση</value></data>
+  <data name="ThemeNeedPhoneBody" xml:space="preserve"><value>Το θέμα που επιλέγετε εδώ εφαρμόζεται στο κινητό σας. Ανοίξτε το PandaPad στο κινητό σας και συνδεθείτε σε αυτό από τη σελίδα Συσκευές.</value></data>
+  <data name="ExportLayout" xml:space="preserve"><value>Εξαγωγή…</value></data>
+  <data name="ImportLayout" xml:space="preserve"><value>Εισαγωγή…</value></data>
+  <data name="LayoutFileType" xml:space="preserve"><value>Διάταξη PandaPad</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση του αρχείου</value></data>
+  <data name="ImportInvalidTitle" xml:space="preserve"><value>Δεν είναι δυνατή η εισαγωγή αυτού του αρχείου</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>Αυτό το αρχείο δεν είναι διάταξη PandaPad ή είναι κατεστραμμένο.</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>Αντικατάσταση των πλήκτρων του {0};</value></data>
+  <data name="ImportBody" xml:space="preserve"><value>Όλα τα επίπεδα, τα πλήκτρα και το θέμα του {0} αντικαθίστανται από τα {1} πλήκτρα του αρχείου. Κάντε πρώτα εξαγωγή αν θέλετε να κρατήσετε αντίγραφο.</value></data>
+  <data name="ImportApps" xml:space="preserve"><value>Τα πλήκτρα αυτού του αρχείου ανοίγουν αυτές τις εφαρμογές σε αυτόν τον υπολογιστή: {0}. Εισάγετε μόνο αρχεία που εμπιστεύεστε.</value></data>
+  <data name="ImportReplace" xml:space="preserve"><value>Αντικατάσταση</value></data>
+  <data name="Copy" xml:space="preserve"><value>Αντιγραφή</value></data>
+  <data name="Cut" xml:space="preserve"><value>Αποκοπή</value></data>
+  <data name="Paste" xml:space="preserve"><value>Επικόλληση</value></data>
+  <data name="MoveToLayer" xml:space="preserve"><value>Μετακίνηση στο {0}</value></data>
+  <data name="LayerFullTitle" xml:space="preserve"><value>Δεν είναι δυνατή η μετακίνηση του πλήκτρου</value></data>
+  <data name="LayerFull" xml:space="preserve"><value>Το {0} δεν έχει ελεύθερο πλήκτρο. Κάντε πρώτα χώρο εκεί.</value></data>
+  <data name="RearrangeHint" xml:space="preserve"><value>Σύρετε ένα πλήκτρο για να το μετακινήσετε. Δεξί κλικ για αντιγραφή, επικόλληση και άλλα.</value></data>
+  <data name="WebsiteTitle" xml:space="preserve"><value>Άνοιγμα ιστοσελίδας</value></data>
+  <data name="WebsiteHint" xml:space="preserve"><value>Η σελίδα ανοίγει στο προεπιλεγμένο πρόγραμμα περιήγησης αυτού του υπολογιστή.</value></data>
+  <data name="WebsitePlaceholder" xml:space="preserve"><value>youtube.com ή πλήρης διεύθυνση</value></data>
+  <data name="WebsiteInvalid" xml:space="preserve"><value>Γράψτε μια διεύθυνση ιστού, π.χ. youtube.com</value></data>
+  <data name="ReprogramHint" xml:space="preserve"><value>Για να αλλάξετε τι κάνει αυτό το πλήκτρο, αφαιρέστε το και ρυθμίστε το ξανά.</value></data>
+  <data name="LooksButton" xml:space="preserve"><value>Ετικέτα, εικονίδιο και χρώμα…</value></data>
+  <data name="Done" xml:space="preserve"><value>Τέλος</value></data>
+  <data name="NavMacros" xml:space="preserve"><value>Μακροεντολές και σενάρια</value></data>
+  <data name="ProBadge" xml:space="preserve"><value>Pro</value></data>
+  <data name="ProNote" xml:space="preserve"><value>Μέρος του PandaPad Pro.</value></data>
+  <data name="MacrosIntro" xml:space="preserve"><value>Διαδοχικές μακροεντολές και σενάρια, έρχονται με το PandaPad Pro.</value></data>
+  <data name="ScriptsTab" xml:space="preserve"><value>Σενάρια</value></data>
+  <data name="ScriptsTitle" xml:space="preserve"><value>Δικός σας κώδικας σε ένα πλήκτρο</value></data>
+  <data name="ScriptsText" xml:space="preserve"><value>Για προχωρημένους: γράψτε ένα μικρό σενάριο σε JavaScript, με μεταβλητές, επαναλήψεις και συνθήκες. Μπορεί να κάνει ό,τι και ένα πλήκτρο ή μια μακροεντολή, και εκτελείται με ασφάλεια μέσα στο PandaPad.</value></data>
+  <data name="StepSwitchTo" xml:space="preserve"><value>Μετάβαση σε εφαρμογή…</value></data>
+  <data name="StepShortcut" xml:space="preserve"><value>Πάτημα συντόμευσης…</value></data>
+  <data name="StepType" xml:space="preserve"><value>Πληκτρολόγηση κειμένου…</value></data>
+  <data name="StepMedia" xml:space="preserve"><value>Πολυμέσα και ήχος</value></data>
+  <data name="StepOpenFile" xml:space="preserve"><value>Άνοιγμα αρχείου…</value></data>
+  <data name="StepOpenFolder" xml:space="preserve"><value>Άνοιγμα φακέλου…</value></data>
+  <data name="Media_playPause" xml:space="preserve"><value>Αναπαραγωγή / παύση</value></data>
+  <data name="Media_next" xml:space="preserve"><value>Επόμενο κομμάτι</value></data>
+  <data name="Media_previous" xml:space="preserve"><value>Προηγούμενο κομμάτι</value></data>
+  <data name="Media_volumeUp" xml:space="preserve"><value>Αύξηση έντασης</value></data>
+  <data name="Media_volumeDown" xml:space="preserve"><value>Μείωση έντασης</value></data>
+  <data name="Media_mute" xml:space="preserve"><value>Σίγαση / κατάργηση σίγασης</value></data>
+  <data name="DoOpen" xml:space="preserve"><value>Άνοιγμα {0}</value></data>
+  <data name="DoSwitchTo" xml:space="preserve"><value>Μετάβαση σε {0}</value></data>
+  <data name="DoShortcut" xml:space="preserve"><value>Πάτημα {0}</value></data>
+  <data name="DoType" xml:space="preserve"><value>Πληκτρολόγηση «{0}»</value></data>
+  <data name="RunningAppTitle" xml:space="preserve"><value>Επιλογή ανοιχτής εφαρμογής</value></data>
+  <data name="RunningAppHint" xml:space="preserve"><value>Αυτές οι εφαρμογές είναι ανοιχτές τώρα. Αν η δική σας δεν υπάρχει, ανοίξτε την και ανανεώστε ή αναζητήστε το πρόγραμμά της.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Ανανέωση</value></data>
+  <data name="NoOpenApps" xml:space="preserve"><value>Δεν βρέθηκαν ανοιχτές εφαρμογές.</value></data>
+  <data name="ShortcutTitle" xml:space="preserve"><value>Πάτημα συντόμευσης</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>Κάντε κλικ στο πλαίσιο και πατήστε τα πλήκτρα, π.χ. Ctrl+Shift+N. Τσεκάρετε το Win για συντομεύσεις με το πλήκτρο Windows.</value></data>
+  <data name="ShortcutPlaceholder" xml:space="preserve"><value>Πατήστε ένα πλήκτρο</value></data>
+  <data name="TypeTextTitle" xml:space="preserve"><value>Πληκτρολόγηση κειμένου</value></data>
+  <data name="TypeTextHint" xml:space="preserve"><value>Το PandaPad το πληκτρολογεί στην εφαρμογή που είναι μπροστά, σαν να το γράφατε εσείς. Οι νέες γραμμές πατούν Enter.</value></data>
+  <data name="AllFiles" xml:space="preserve"><value>Όλα τα αρχεία</value></data>
+  <data name="SequencesTab" xml:space="preserve"><value>Διαδοχικές μακροεντολές</value></data>
+  <data name="SequencesTitle" xml:space="preserve"><value>Μακροεντολές στη σειρά</value></data>
+  <data name="SequencesText" xml:space="preserve"><value>Βάλτε πολλές εντολές στη σειρά σε ένα πλήκτρο, με αναμονές ενδιάμεσα όπου χρειάζεται. Για παράδειγμα: μετάβαση στο Outlook, πάτημα Ctrl+N, πληκτρολόγηση της υπογραφής σας.</value></data>
+  <data name="AddMacro" xml:space="preserve"><value>Προσθήκη μακροεντολής…</value></data>
+  <data name="StepOpenApp" xml:space="preserve"><value>Άνοιγμα εφαρμογής…</value></data>
+  <data name="StepOpenUrl" xml:space="preserve"><value>Άνοιγμα ιστότοπου…</value></data>
+  <data name="AppIconLocked" xml:space="preserve"><value>Αυτό το πλήκτρο δείχνει το εικονίδιο της εφαρμογής.</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>Σχετικά</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Έκδοση {0}</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Το κινητό σας. Τα κουμπιά σας. Τα υπόλοιπα τα κάνει ο υπολογιστής.</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Το PandaPad κάνει το κινητό σας πάνελ πλήκτρων για τον υπολογιστή. Ρυθμίστε εδώ τι κάνει κάθε πλήκτρο και πατήστε το στο κινητό για να ανοίξετε εφαρμογές και ιστότοπους, να πατήσετε συντομεύσεις, να πληκτρολογήσετε κείμενο ή να ελέγξετε τη μουσική. Χωρίς επιπλέον υλικό.</value></data>
+  <data name="AboutMadeBy" xml:space="preserve"><value>Από τους</value></data>
+  <data name="AboutMotto" xml:space="preserve"><value>Χαλαρά πάντα. Γερός κώδικας.</value></data>
+  <data name="AboutGitHub" xml:space="preserve"><value>Το GitHub μας</value></data>
+  <data name="SupportTitle" xml:space="preserve"><value>Στηρίξτε το PandaPad</value></data>
+  <data name="SupportText" xml:space="preserve"><value>Το PandaPad είναι δωρεάν και ανοιχτού κώδικα. Αν σας γλιτώνει χρόνο, κεράστε μου μια μπύρα: ως ευχαριστώ θα πάρετε ένα κλειδί υποστηρικτή που ξεκλειδώνει τις δυνατότητες Pro.</value></data>
+  <data name="BuyBeer" xml:space="preserve"><value>Κεράστε μου μια μπύρα 🍺</value></data>
+  <data name="ProSourceBuild" xml:space="preserve"><value>Φτιάξατε το PandaPad από τον κώδικα, οπότε το Pro είναι ήδη ενεργό. Καλή απόλαυση!</value></data>
+  <data name="ProThanks" xml:space="preserve"><value>Ευχαριστώ, {0}! Το Pro ξεκλειδώθηκε.</value></data>
+  <data name="SupporterKeyPlaceholder" xml:space="preserve"><value>Επικολλήστε το κλειδί υποστηρικτή</value></data>
+  <data name="Activate" xml:space="preserve"><value>Ενεργοποίηση</value></data>
+  <data name="KeyInvalid" xml:space="preserve"><value>Αυτό δεν είναι έγκυρο κλειδί υποστηρικτή. Ελέγξτε ότι το αντιγράψατε ολόκληρο.</value></data>
+  <data name="RemoveKey" xml:space="preserve"><value>Αφαίρεση κλειδιού</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>Το PandaPad είναι ελεύθερο λογισμικό με την άδεια GNU General Public License v3.0 και παρέχεται χωρίς καμία εγγύηση. Μπορείτε να το μοιράζεστε και να το αλλάζετε σύμφωνα με αυτή την άδεια.</value></data>
+</root>

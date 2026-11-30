@@ -1,1 +1,87 @@
-# pandapad
+# 🐼 PandaPad
+
+**Turn your phone into a control panel for your PC.**
+
+PandaPad puts a grid of big buttons on your phone. Tap one, and your PC does the job: opens an app or a website, brings up the window you need, presses a shortcut, types a text you use all the time, or controls your music.
+
+No extra hardware to buy. Your phone is the controller.
+
+![PandaPad: set up the buttons on your PC, tap them on your phone](docs/screenshots/buttons.png)
+
+PandaPad has two parts that work together:
+
+- **PandaPad for Windows**, on your PC. Here you set up the buttons, and it carries them out when you tap them.
+- **PandaPad for your phone.** That's where the buttons show up.
+
+## What you need
+
+- A PC with **Windows 10 or 11** (64-bit)
+- An **Android** phone (iPhone: coming soon)
+- Both on the **same Wi-Fi**
+
+## Get it
+
+Both apps are free. Download them from the [latest release](https://github.com/CodesByPandas/pandapad/releases/latest):
+
+- **PC: `PandaPad.exe`.** There's nothing to install: it's a single file that runs on its own. The first time, Windows may show *"Windows protected your PC"*. That's because PandaPad is a small free app without a paid certificate. Click **More info → Run anyway**. From then on PandaPad starts with Windows and waits quietly in the tray (you can turn that off in Settings).
+- **Android phone: `PandaPad.apk`.** Open it on your phone. Android asks whether your browser (or file manager) may install apps: allow it, then install.
+- **Google Play and the App Store:** coming soon.
+
+## Set it up
+
+1. **Run PandaPad on your PC** and **open PandaPad on your phone.**
+2. On the PC, go to **Devices** and pick your phone. **Allow** it on the phone (only the first time).
+3. Go to **Buttons**, pick a key and choose **Add macro…**. It shows up on your phone right away. Start tapping.
+
+Turn the phone sideways for a wider grid, and use the arrows at the top to switch between layers.
+
+## What can a button do?
+
+- 🚀 **Open things:** apps, websites, files, folders
+- 🪟 **Switch to an app:** bring Outlook, Teams or your browser to the front with one tap
+- ⌨️ **Press shortcuts for you:** Ctrl+N for a new email, Win+Shift+S for a screenshot, any combination you like
+- ✍️ **Type text for you:** your email signature, your address, the reply you send ten times a day
+- 🎵 **Control media:** play/pause, skip songs, change the volume, mute
+- ⭐ **Coming with Pro:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users.
+
+Every button gets its own label, icon and color. You can export a phone's setup to a file and import it on another phone.
+
+## Screenshots
+
+**More layers.** Each phone gets up to 3 layers of 12 buttons. Switch between them with the arrows at the top of the phone.
+
+![Layer 2 with media keys and apps](docs/screenshots/buttons-layer-2.png)
+
+**Your phone, your colors.** Follow the light or dark mode of Windows, or pick any background color.
+
+![Mobile theme with a custom background color](docs/screenshots/mobile-theme.png)
+
+**Connecting is easy.** Pick your phone on the PC, allow it once on the phone, done.
+
+![The Devices page with a connected phone](docs/screenshots/devices.png)
+
+## Who is it for?
+
+- **Office and remote workers** who jump between email, chat, calendar and documents all day
+- **Anyone who types the same things** over and over
+- **People who can never remember shortcuts** (or just don't like them)
+- **Anyone** who wants their PC to do things with one tap
+
+## Why PandaPad?
+
+- **Free and open source.** No ads, no account, no subscription.
+- **Easy.** If you can arrange apps on your phone, you can set up PandaPad.
+- **Private.** Your phone talks directly to your PC on your home network, and nothing goes through the internet.
+- **Speaks your language:** English, Greek, Italian, Spanish and German.
+
+## Support PandaPad
+
+PandaPad is free and open source. If it saves you time, [buy me a beer on Ko-fi](https://ko-fi.com/codesbypandas) 🍺. As a thank-you you get a **supporter key** that unlocks the Pro features: paste it in **Settings → Support PandaPad** on your PC.
+
+## License
+
+PandaPad is free software under the [GNU General Public License v3.0](LICENSE). Want to build it yourself or help out? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+*Your phone. Your buttons. Your PC does the rest.*

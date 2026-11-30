@@ -1,0 +1,11 @@
+# dart run launcher_icons
+launcher_icons:
+  image_path: "assets/base_icon.png"
+
+  android:
+    generate: true
+    adaptive_icon_foreground: "assets/base_icon.png"
+
+  ios:
+    generate: true
+    remove_alpha: true
