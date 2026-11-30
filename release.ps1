@@ -10,8 +10,9 @@
        needs it to install the update.
     4. Cleans the previous release builds, then builds PandaPad.exe (the official build,
        Release-win-x64 profile) and the APK (flutter build apk --release) from scratch.
-    5. Copies both into release\<version>\ as PandaPad-<version>.exe and PandaPad-<version>.apk,
-       ready to attach to a GitHub release.
+    5. Copies both into release\<version>\ as PandaPad.exe and PandaPad.apk, ready to attach
+       to a GitHub release. The names carry no version (it's in the release's tag), so shortcuts
+       and pins keep working after an update.
 
 .EXAMPLE
     .\release.ps1
@@ -116,7 +117,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Stop-Release 'The Windows build failed (see above). The new version is already written; run the script again after fixing it.' }
 }
 finally { Pop-Location }
-Copy-Item (Join-Path $root 'PandaPad_windows\publish\win-x64\PandaPad.exe') (Join-Path $out "PandaPad-$Version.exe") -Force
+Copy-Item (Join-Path $root 'PandaPad_windows\publish\win-x64\PandaPad.exe') (Join-Path $out 'PandaPad.exe') -Force
 
 Write-Host ''
 Write-Host 'Building the phone app (APK)...' -ForegroundColor Cyan
@@ -130,7 +131,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Stop-Release 'The APK build failed (see above). The new version is already written; run the script again after fixing it.' }
 }
 finally { Pop-Location }
-Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-release.apk') (Join-Path $out "PandaPad-$Version.apk") -Force
+Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-release.apk') (Join-Path $out 'PandaPad.apk') -Force
 
 # ---- Done ----
 

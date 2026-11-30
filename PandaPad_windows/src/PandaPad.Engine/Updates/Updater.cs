@@ -6,7 +6,7 @@ namespace PandaPad.Engine.Updates;
 
 /// <summary>A newer release on GitHub, with the .exe to download.</summary>
 /// <param name="Version">The release's version, from its tag ("v1.0.2" → 1.0.2).</param>
-/// <param name="Download">The <c>PandaPad-&lt;version&gt;.exe</c> file of the release.</param>
+/// <param name="Download">The release's <c>PandaPad.exe</c>.</param>
 /// <param name="Size">The file's size in bytes, as GitHub lists it.</param>
 /// <param name="Sha256">The file's SHA-256 as GitHub lists it (lowercase hex), or null when GitHub gives none.</param>
 /// <param name="Page">The release's page, for "download it yourself" when installing isn't possible.</param>
@@ -14,7 +14,7 @@ public sealed record UpdateInfo(Version Version, Uri Download, long Size, string
 
 /// <summary>
 /// Updates PandaPad from its GitHub releases: finds a newer release, downloads its
-/// <c>PandaPad-&lt;version&gt;.exe</c> (checked against the size and SHA-256 GitHub lists), and
+/// <c>PandaPad.exe</c> (checked against the size and SHA-256 GitHub lists), and
 /// puts it in place of the running program. Windows doesn't let a running program's file be
 /// overwritten, but it can be renamed: the running file becomes "&lt;name&gt;.old" (deleted on the next
 /// start, see <see cref="CleanUp"/>) and the new file takes its name.
@@ -29,9 +29,12 @@ public sealed class Updater(HttpClient http, string repository = Updater.Reposit
 
     private readonly Uri _api = apiBase ?? new Uri("https://api.github.com/");
 
+    /// <summary>The program's file name in a release. The version is in the release's tag, not the name.</summary>
+    public const string ProgramFile = "PandaPad.exe";
+
     /// <summary>
     /// The latest release, if it's newer than <paramref name="current"/> and has a
-    /// <c>PandaPad-&lt;version&gt;.exe</c>; otherwise null. Throws <see cref="HttpRequestException"/>
+    /// <see cref="ProgramFile"/>; otherwise null. Throws <see cref="HttpRequestException"/>
     /// when GitHub can't be reached.
     /// </summary>
     public async Task<UpdateInfo?> CheckAsync(Version current, CancellationToken cancel = default)
@@ -52,10 +55,14 @@ public sealed class Updater(HttpClient http, string repository = Updater.Reposit
         if (!Uri.TryCreate(Text(release, "html_url"), UriKind.Absolute, out var page)) return null;
         if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
 
-        var fileName = $"PandaPad-{version.ToString(3)}.exe";
-        foreach (var asset in assets.EnumerateArray())
+        // "PandaPad.exe"; releases up to 1.0.3 named it "PandaPad-<version>.exe", which still counts.
+        var names = new[] { ProgramFile, $"PandaPad-{version.ToString(3)}.exe" };
+        var program = assets.EnumerateArray()
+            .Where(a => names.Contains(Text(a, "name"), StringComparer.OrdinalIgnoreCase))
+            .OrderBy(a => Array.FindIndex(names, n => n.Equals(Text(a, "name"), StringComparison.OrdinalIgnoreCase)))
+            .Take(1);
+        foreach (var asset in program)
         {
-            if (!string.Equals(Text(asset, "name"), fileName, StringComparison.OrdinalIgnoreCase)) continue;
             if (!Uri.TryCreate(Text(asset, "browser_download_url"), UriKind.Absolute, out var download) || !IsAllowedHost(download)) return null;
             var size = asset.TryGetProperty("size", out var s) && s.TryGetInt64(out var bytes) ? bytes : 0;
             // GitHub lists "sha256:<hex>" for release files.

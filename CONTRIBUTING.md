@@ -125,7 +125,7 @@ From the `PandaPad_mobile` folder:
 flutter build apk --release
 ```
 
-The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. For a release it's named `PandaPad-<version>.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
+The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. For a release it's named `PandaPad.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
 
 Android only installs an update over an older version when both are signed with the same key. Release builds must therefore always be signed with the same release key (kept outside the repository, never committed).
 
@@ -137,16 +137,16 @@ Both apps are released together, with the same version number. From the reposito
 .\release.ps1
 ```
 
-It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad-<version>.exe` and `PandaPad-<version>.apk` in `release\<version>\` (not committed). Then:
+It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad.exe` and `PandaPad.apk` in `release\<version>\` (not committed). Then:
 
 1. Commit the version change.
 2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach both files, **Publish release**.
 
-Always name the files `PandaPad-<version>.exe` and `PandaPad-<version>.apk` (`release.ps1` does this). The README's download link points to the latest release, where users pick them.
+Always name the files `PandaPad.exe` and `PandaPad.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
 
-**The PC app updates itself from these releases.** The official `PandaPad.exe` checks the latest release on GitHub about 30 seconds after it starts, and when asked in Settings → Updates. If the release's tag (`v1.0.2`) is newer and it has a `PandaPad-1.0.2.exe`, PandaPad asks the user, downloads it, checks the size and the SHA-256 GitHub lists for it, swaps it in and restarts. So:
+**The PC app updates itself from these releases.** The official `PandaPad.exe` checks the latest release on GitHub about 30 seconds after it starts, and when asked in Settings → Updates. If the release's tag (`v1.0.2`) is newer and it has a `PandaPad.exe`, PandaPad asks the user, downloads it, checks the size and the SHA-256 GitHub lists for it, swaps it in and restarts. So:
 
-- The tag must be `v` + the version (`v1.0.2`), and the `.exe` must be named exactly `PandaPad-<version>.exe`. Otherwise nobody is offered the update.
+- The tag must be `v` + the version (`v1.0.2`), and the `.exe` must be named exactly `PandaPad.exe` (older releases' `PandaPad-<version>.exe` is accepted too). Otherwise nobody is offered the update.
 - Drafts and pre-releases are skipped: publish as a pre-release to test without offering it to everyone.
 - Builds from source never update themselves. The code is in `PandaPad.Engine/Updates/Updater.cs` (GitHub, download, swap) and `src/PandaPad/Services/AppUpdates.cs` (when to check, the questions, restart).
 
