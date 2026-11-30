@@ -19,10 +19,18 @@
   </PropertyGroup>
 
   <!-- Set by the Release-win-x64 publish profile: the official download asks for a supporter
-       key for Pro. Any other build (from source, from Visual Studio) has Pro on. -->
-  <PropertyGroup Condition="'$(OfficialBuild)' == 'true'">
-    <DefineConstants>$(DefineConstants);OFFICIAL_BUILD</DefineConstants>
-  </PropertyGroup>
+       key for Pro and updates itself from GitHub. Any other build (from source, from Visual
+       Studio) has Pro on and doesn't update itself.
+       This is a target, not a PropertyGroup with a condition: the publish profile is read after
+       this file's PropertyGroups, so a condition here would never see OfficialBuild=true (the
+       1.0.x releases were built without OFFICIAL_BUILD because of that). A target runs after
+       everything is read. It runs before the compile cache is made, so switching between official
+       and normal builds always recompiles. -->
+  <Target Name="PandaPadOfficialBuild" BeforeTargets="_GenerateCompileDependencyCache;CoreCompile" Condition="'$(OfficialBuild)' == 'true'">
+    <PropertyGroup>
+      <DefineConstants>$(DefineConstants);OFFICIAL_BUILD</DefineConstants>
+    </PropertyGroup>
+  </Target>
 
   <ItemGroup>
     <!-- WPF and WinForms both define Application, MessageBox, etc. Keep WinForms out of
