@@ -4,10 +4,25 @@ import 'dart:ui' show Color;
 
 /// The key layout the PC sends (docs/protocol.md, "Key layout"). The phone only draws it.
 class PadLayout {
-  const PadLayout({required this.layers});
+  const PadLayout({required this.layers, this.columns = defaultColumns, this.rows = defaultRows});
 
-  /// Keys per layer: 3×4 upright, 4×3 sideways, row by row.
-  static const int slotsPerLayer = 12;
+  /// The standard grid, 3×4 upright, for a PC that doesn't send a size.
+  static const int defaultColumns = 3;
+  static const int defaultRows = 4;
+
+  /// The grid sizes the PC may choose (Pro): 2–5 columns, 2–8 rows, upright.
+  static const int minColumns = 2;
+  static const int maxColumns = 5;
+  static const int minRows = 2;
+  static const int maxRows = 8;
+
+  /// The key grid as the phone is held upright: [columns] across, [rows] down. Held sideways,
+  /// the phone swaps them (3×4 becomes 4×3).
+  final int columns;
+  final int rows;
+
+  /// Keys per layer, row by row.
+  int get slotCount => columns * rows;
 
   /// Never empty. The normal layers first, then the app layers (see [PadLayer.isApp]).
   final List<PadLayer> layers;
@@ -29,9 +44,17 @@ class PadLayout {
   static PadLayout? fromJson(Map<String, dynamic> json) {
     final layers = json['layers'];
     if (layers is! List) return null;
-    final parsed = [for (final layer in layers) if (layer is Map<String, dynamic>) PadLayer.fromJson(layer)];
-    return parsed.isEmpty ? null : PadLayout(layers: parsed);
+    // A size out of the limits is brought within them, so a malformed message can't break the grid.
+    final columns = _size(json['columns'], defaultColumns, minColumns, maxColumns);
+    final rows = _size(json['rows'], defaultRows, minRows, maxRows);
+    final parsed = [
+      for (final layer in layers)
+        if (layer is Map<String, dynamic>) PadLayer.fromJson(layer, columns * rows),
+    ];
+    return parsed.isEmpty ? null : PadLayout(layers: parsed, columns: columns, rows: rows);
   }
+
+  static int _size(Object? value, int fallback, int min, int max) => value is int ? value.clamp(min, max) : fallback;
 }
 
 class PadLayer {
@@ -43,16 +66,16 @@ class PadLayer {
   /// An app layer: shown by itself while its app is in front on the PC, not with the arrows.
   final bool isApp;
 
-  /// Exactly [PadLayout.slotsPerLayer] slots; null is an empty slot.
+  /// Exactly [PadLayout.slotCount] slots, row by row; null is an empty slot.
   final List<PadButton?> buttons;
 
-  factory PadLayer.fromJson(Map<String, dynamic> json) {
+  factory PadLayer.fromJson(Map<String, dynamic> json, int slotCount) {
     final raw = json['buttons'] is List ? json['buttons'] as List : const [];
     return PadLayer(
       name: json['name'] is String ? json['name'] as String : '',
       isApp: json['app'] == true,
-      // Pad or cut to 12, so a malformed message can't break the grid.
-      buttons: List.generate(PadLayout.slotsPerLayer, (i) {
+      // Pad or cut to the grid's size, so a malformed message can't break the grid.
+      buttons: List.generate(slotCount, (i) {
         final button = i < raw.length ? raw[i] : null;
         return button is Map<String, dynamic> ? PadButton.fromJson(button) : null;
       }),

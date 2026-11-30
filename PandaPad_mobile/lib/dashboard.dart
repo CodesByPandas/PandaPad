@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pandapad/connection/connection_service.dart';
 import 'package:pandapad/connection/connection_widgets.dart';
-import 'package:pandapad/core/app_constants.dart';
 import 'package:pandapad/core/app_numbers.dart';
 import 'package:pandapad/core/app_version.dart';
 import 'package:pandapad/core/locale_controller.dart';
@@ -82,8 +81,9 @@ class _DashboardState extends State<Dashboard> {
     final onAppLayer = appLayer != null && appLayer != _dismissedAppLayer;
     final layer = onAppLayer ? appLayer : normal[position];
     final isPortrait = MediaQuery.orientationOf(context) == Orientation.portrait;
-    final rows = isPortrait ? AppConstants.portraitRows : AppConstants.portraitColumns;
-    final columns = isPortrait ? AppConstants.portraitColumns : AppConstants.portraitRows;
+    // The PC sets the grid as the phone is held upright; sideways swaps it (3×4 becomes 4×3).
+    final rows = isPortrait ? layout.rows : layout.columns;
+    final columns = isPortrait ? layout.columns : layout.rows;
     final l10n = AppLocalizations.of(context);
 
     final current = layout.layers[layer];
@@ -247,19 +247,19 @@ class _ButtonGrid extends StatelessWidget {
   final ValueChanged<int> onEmptyTap;
   final ValueChanged<int> onKeyTap;
 
-  static const double _gap = 12;
-
   @override
   Widget build(BuildContext context) {
+    // Less space between keys when there are many of them (up to 5×8).
+    final gap = rows > 4 || columns > 4 ? 8.0 : 12.0;
     return Column(
       children: [
         for (var r = 0; r < rows; r++) ...[
-          if (r > 0) const SizedBox(height: _gap),
+          if (r > 0) SizedBox(height: gap),
           Expanded(
             child: Row(
               children: [
                 for (var c = 0; c < columns; c++) ...[
-                  if (c > 0) const SizedBox(width: _gap),
+                  if (c > 0) SizedBox(width: gap),
                   Expanded(
                     child: switch (buttons[r * columns + c]) {
                       null => _EmptyButton(onTap: () => onEmptyTap(r * columns + c)),
@@ -339,32 +339,42 @@ class _PadKey extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(6),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (button.image case final image?)
-                Image.memory(
-                  image,
-                  width: AppNumbers.keyImageSize,
-                  height: AppNumbers.keyImageSize,
-                  filterQuality: FilterQuality.medium,
-                  gaplessPlayback: true,
-                )
-              else if (icon != null)
-                Icon(icon, size: AppNumbers.buttonIconSize, color: foreground),
-              if ((button.image != null || icon != null) && button.label.isNotEmpty) const SizedBox(height: 4),
-              if (button.label.isNotEmpty)
-                Text(
-                  button.label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: foreground, fontWeight: FontWeight.w500),
-                ),
-            ],
+          // In a big grid keys are small: the icon and label shrink to fit instead of overflowing.
+          child: LayoutBuilder(
+            builder: (context, constraints) => Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(width: constraints.maxWidth, child: _content(foreground, icon)),
+              ),
+            ),
           ),
         ),
       ),
     );
   }
+
+  Widget _content(Color foreground, IconData? icon) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (button.image case final image?)
+        Image.memory(
+          image,
+          width: AppNumbers.keyImageSize,
+          height: AppNumbers.keyImageSize,
+          filterQuality: FilterQuality.medium,
+          gaplessPlayback: true,
+        )
+      else if (icon != null)
+        Icon(icon, size: AppNumbers.buttonIconSize, color: foreground),
+      if ((button.image != null || icon != null) && button.label.isNotEmpty) const SizedBox(height: 4),
+      if (button.label.isNotEmpty)
+        Text(
+          button.label,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: foreground, fontWeight: FontWeight.w500),
+        ),
+    ],
+  );
 }
