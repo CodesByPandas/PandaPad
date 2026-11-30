@@ -52,12 +52,8 @@
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="8">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
+                <StackPanel>
+                    <StackPanel>
                         <TextBlock FontSize="16" FontWeight="Medium">
                             <Run Text="{Binding [AboutMadeBy], Source={x:Static services:Loc.Instance}, Mode=OneWay}" />
                             <Run Text="Codes" /><Run Foreground="#4F8F32" Text="By" /><Run Text="Pandas" />
@@ -68,20 +64,28 @@
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Text="{Binding [AboutMotto], Source={x:Static services:Loc.Instance}}" />
                     </StackPanel>
-                    <!-- Buy us a beer, and our GitHub -->
-                    <StackPanel Grid.Column="1" Margin="16,0,0,0" Orientation="Horizontal">
+                    <!-- Buy us a beer (Ko-fi or PayPal), and our GitHub. Under the name, so the name
+                         never gets cut off; the buttons wrap in a narrow window. -->
+                    <WrapPanel Margin="0,12,0,0">
                     <ui:Button
-                        Margin="0,0,8,0"
+                        Margin="0,0,8,8"
                         Click="OnBuyBeer"
                         Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}" />
                     <ui:Button
+                        Margin="0,0,8,8"
+                        Click="OnPayPal"
+                        Content="{Binding [DonatePayPal], Source={x:Static services:Loc.Instance}}"
+                        Icon="{ui:SymbolIcon Payment24}"
+                        ToolTip="paypal.me/CodesBypandas" />
+                    <ui:Button
+                        Margin="0,0,8,8"
                         Appearance="Primary"
                         Click="OnGitHub"
                         Content="{Binding [AboutGitHub], Source={x:Static services:Loc.Instance}}"
                         Icon="{ui:SymbolIcon Open24}"
                         ToolTip="https://github.com/CodesByPandas" />
-                    </StackPanel>
-                </Grid>
+                    </WrapPanel>
+                </StackPanel>
             </Border>
 
             <!-- The GPL asks programs with a UI to show this notice. -->

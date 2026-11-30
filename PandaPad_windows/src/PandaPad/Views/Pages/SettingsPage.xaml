@@ -102,10 +102,19 @@
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding [SupportText], Source={x:Static services:Loc.Instance}}"
                         TextWrapping="Wrap" />
-                    <ui:Button
-                        Appearance="Primary"
-                        Click="OnBuyBeer"
-                        Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}" />
+                    <!-- Two ways to donate: Ko-fi and PayPal -->
+                    <WrapPanel>
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            Appearance="Primary"
+                            Click="OnBuyBeer"
+                            Content="{Binding [BuyBeer], Source={x:Static services:Loc.Instance}}" />
+                        <ui:Button
+                            Click="OnPayPal"
+                            Content="{Binding [DonatePayPal], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon Payment24}"
+                            ToolTip="paypal.me/CodesBypandas" />
+                    </WrapPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

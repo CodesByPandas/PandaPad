@@ -25,10 +25,10 @@ So:
 
 Every feature of PandaPad is free for everyone. Nothing is locked, and there's nothing to buy, in either app.
 
-If PandaPad saves you time, you can [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas):
+If PandaPad saves you time, you can buy us a beer on [Ko-fi](https://ko-fi.com/codesbypandas) or with [PayPal](https://paypal.me/CodesBypandas):
 
 - **A donation is a voluntary gift** to support PandaPad's development. It doesn't buy software, features, a subscription or support, and it doesn't unlock anything.
-- **Payments are handled by Ko-fi** under [Ko-fi's terms](https://more.ko-fi.com/terms). Refunds depend on Ko-fi's rules and the law where you live.
+- **Payments are handled by Ko-fi or PayPal,** under [Ko-fi's terms](https://more.ko-fi.com/terms) or PayPal's user agreement. Refunds depend on their rules and the law where you live.
 
 ## 4. Updates
 
@@ -36,7 +36,7 @@ The official PandaPad for Windows checks GitHub for new versions and **asks you*
 
 ## 5. Other services
 
-PandaPad links to, or uses, other services: GitHub (downloads, updates, source code), Ko-fi (donations), and the app stores. They have their own terms and privacy policies, and we're not responsible for them.
+PandaPad links to, or uses, other services: GitHub (downloads, updates, source code), Ko-fi and PayPal (donations), and the app stores. They have their own terms and privacy policies, and we're not responsible for them.
 
 ## 6. No warranty
 

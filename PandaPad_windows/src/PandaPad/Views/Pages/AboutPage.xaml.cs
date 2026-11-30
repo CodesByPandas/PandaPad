@@ -28,6 +28,8 @@ public partial class AboutPage : Page
 
     private void OnBuyBeer(object sender, RoutedEventArgs e) => Donate.OpenPage();
 
+    private void OnPayPal(object sender, RoutedEventArgs e) => Donate.OpenPayPal();
+
     private void OnGitHub(object sender, RoutedEventArgs e)
     {
         try

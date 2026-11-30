@@ -181,4 +181,5 @@
   <data name="UpdateInstallFailed" xml:space="preserve"><value>Το PandaPad δεν μπορεί να αντικαταστήσει τον εαυτό του στο {0} (ο φάκελος ίσως χρειάζεται δικαιώματα διαχειριστή). Δεν άλλαξε τίποτα. Κατεβάστε τη νέα έκδοση από τη σελίδα της έκδοσης.</value></data>
   <data name="UpdateOpenPage" xml:space="preserve"><value>Άνοιγμα της σελίδας έκδοσης</value></data>
   <data name="UpdateRestartYourself" xml:space="preserve"><value>Το PandaPad ενημερώθηκε. Κλείστε το από το εικονίδιο στην περιοχή ειδοποιήσεων και ανοίξτε το ξανά για να χρησιμοποιήσετε τη νέα έκδοση.</value></data>
+  <data name="DonatePayPal" xml:space="preserve"><value>Δωρεά μέσω PayPal</value></data>
 </root>

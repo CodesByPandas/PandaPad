@@ -181,4 +181,5 @@
   <data name="UpdateInstallFailed" xml:space="preserve"><value>PandaPad non può sostituirsi in {0} (la cartella potrebbe richiedere i diritti di amministratore). Non è cambiato nulla. Scarica la nuova versione dalla pagina della release.</value></data>
   <data name="UpdateOpenPage" xml:space="preserve"><value>Apri la pagina della release</value></data>
   <data name="UpdateRestartYourself" xml:space="preserve"><value>PandaPad è aggiornato. Chiudilo dall'icona nell'area di notifica e riavvialo per usare la nuova versione.</value></data>
+  <data name="DonatePayPal" xml:space="preserve"><value>Dona con PayPal</value></data>
 </root>

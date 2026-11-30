@@ -96,7 +96,7 @@ An iPhone app, PandaPad for macOS and Linux, buttons that flash to show they wor
 
 ## Support PandaPad
 
-PandaPad is free and open source, with every feature for everyone. If it saves you time, [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas) 🍺. It's a thank-you that helps keep PandaPad going; it doesn't unlock anything, because everything is already yours.
+PandaPad is free and open source, with every feature for everyone. If it saves you time, [buy us a beer on Ko-fi](https://ko-fi.com/codesbypandas) 🍺 or [donate with PayPal](https://paypal.me/CodesBypandas). It's a thank-you that helps keep PandaPad going; it doesn't unlock anything, because everything is already yours.
 
 ## License
 
