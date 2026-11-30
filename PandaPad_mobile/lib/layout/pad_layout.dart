@@ -9,10 +9,21 @@ class PadLayout {
   /// Keys per layer: 3×4 upright, 4×3 sideways, row by row.
   static const int slotsPerLayer = 12;
 
-  /// Never empty.
+  /// Never empty. The normal layers first, then the app layers (see [PadLayer.isApp]).
   final List<PadLayer> layers;
 
   int get layerCount => layers.length;
+
+  /// The indexes of the normal layers: the ones the arrows switch between. App layers only
+  /// show when the PC says their app is in front. Never empty.
+  List<int> get normalLayers {
+    final normal = [for (var i = 0; i < layers.length; i++) if (!layers[i].isApp) i];
+    // A layout of only app layers isn't something the PC sends; show them all rather than nothing.
+    return normal.isEmpty ? [for (var i = 0; i < layers.length; i++) i] : normal;
+  }
+
+  /// Whether [index] is an app layer of this layout.
+  bool isAppLayer(int index) => index >= 0 && index < layers.length && layers[index].isApp;
 
   /// Reads a `layout` message. Returns null if it has no usable layers.
   static PadLayout? fromJson(Map<String, dynamic> json) {
@@ -24,10 +35,13 @@ class PadLayout {
 }
 
 class PadLayer {
-  const PadLayer({required this.name, required this.buttons});
+  const PadLayer({required this.name, required this.buttons, this.isApp = false});
 
-  /// Empty means "Layer N".
+  /// Empty means "Layer N". For an app layer, the app's name.
   final String name;
+
+  /// An app layer: shown by itself while its app is in front on the PC, not with the arrows.
+  final bool isApp;
 
   /// Exactly [PadLayout.slotsPerLayer] slots; null is an empty slot.
   final List<PadButton?> buttons;
@@ -36,6 +50,7 @@ class PadLayer {
     final raw = json['buttons'] is List ? json['buttons'] as List : const [];
     return PadLayer(
       name: json['name'] is String ? json['name'] as String : '',
+      isApp: json['app'] == true,
       // Pad or cut to 12, so a malformed message can't break the grid.
       buttons: List.generate(PadLayout.slotsPerLayer, (i) {
         final button = i < raw.length ? raw[i] : null;

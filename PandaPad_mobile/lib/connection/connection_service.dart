@@ -59,6 +59,7 @@ class ConnectionService extends ChangeNotifier {
   PcInfo? _pc;
   PadLayout? _layout;
   PadTheme? _theme;
+  int? _appLayer;
 
   /// How the phone is held, as last reported by the UI. Sent to the PC so its editor matches.
   bool _landscape = false;
@@ -71,6 +72,10 @@ class ConnectionService extends ChangeNotifier {
   /// The key layout from the connected PC. Null until a PC sends one, so the phone
   /// shows no buttons of its own: layouts are only ever set up on the PC.
   PadLayout? get layout => _layout;
+
+  /// The app layer to show because its app is in front on the PC (an index into [layout]'s
+  /// layers), or null for the normal layers.
+  int? get appLayer => _appLayer;
 
   /// The look chosen on the connected PC. Null (the phone's own light/dark) until a PC sends one.
   PadTheme? get theme => _theme;
@@ -200,6 +205,14 @@ class ConnectionService extends ChangeNotifier {
         final layout = PadLayout.fromJson(message);
         if (layout == null) return;
         _layout = layout;
+        // The PC follows a new layout with an "appLayer" message; until then keep what still fits.
+        if (_appLayer != null && !layout.isAppLayer(_appLayer!)) _appLayer = null;
+        if (!_disposed) notifyListeners();
+      case 'appLayer':
+        final layer = message['layer'];
+        final next = layer is int && (_layout?.isAppLayer(layer) ?? false) ? layer : null;
+        if (next == _appLayer) return;
+        _appLayer = next;
         if (!_disposed) notifyListeners();
       case 'theme':
         final theme = PadTheme.fromJson(message);
@@ -221,6 +234,7 @@ class ConnectionService extends ChangeNotifier {
     // The layout and theme belong to the PC that sent them.
     _layout = null;
     _theme = null;
+    _appLayer = null;
     _setStatus(LinkStatus.waiting);
   }
 

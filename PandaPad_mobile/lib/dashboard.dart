@@ -22,7 +22,16 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
+  /// Which normal layer is shown: a position among the layout's normal layers.
   int _layer = 0;
+
+  /// The app layer the PC last asked for, and the one the user left with the arrows: an app
+  /// layer stays away until the PC asks for another one (another app came to the front).
+  int? _seenAppLayer;
+  int? _dismissedAppLayer;
+
+  /// On an app layer, either arrow goes back to the normal layer the user was on.
+  void _leaveAppLayer() => setState(() => _dismissedAppLayer = _seenAppLayer);
 
   void _previousLayer() {
     if (_layer > 0) setState(() => _layer--);
@@ -62,7 +71,16 @@ class _DashboardState extends State<Dashboard> {
 
   Widget _buildPad(BuildContext context, PadLayout layout) {
     // A new layout may have fewer layers than the one shown before.
-    final layer = _layer = _layer.clamp(0, layout.layerCount - 1);
+    final normal = layout.normalLayers;
+    final position = _layer = _layer.clamp(0, normal.length - 1);
+    // The PC says which app layer to show while its app is in front (docs/protocol.md).
+    final appLayer = widget.connection.appLayer;
+    if (appLayer != _seenAppLayer) {
+      _seenAppLayer = appLayer;
+      _dismissedAppLayer = null;
+    }
+    final onAppLayer = appLayer != null && appLayer != _dismissedAppLayer;
+    final layer = onAppLayer ? appLayer : normal[position];
     final isPortrait = MediaQuery.orientationOf(context) == Orientation.portrait;
     final rows = isPortrait ? AppConstants.portraitRows : AppConstants.portraitColumns;
     final columns = isPortrait ? AppConstants.portraitColumns : AppConstants.portraitRows;
@@ -98,8 +116,9 @@ class _DashboardState extends State<Dashboard> {
         titleSpacing: 0,
         // Compact arrows, and a title that can shrink with "…": the bar also holds the
         // connection indicator and settings, and must fit a 360 px wide phone held upright.
-        // With a single layer there is nothing to switch to, so no title or arrows.
-        title: layout.layerCount <= 1
+        // With a single layer there is nothing to switch to, so no title or arrows. An app
+        // layer shows its app's name, and the arrows lead back to the normal layers.
+        title: normal.length <= 1 && !onAppLayer
             ? null
             : Row(
                 mainAxisSize: MainAxisSize.min,
@@ -108,11 +127,11 @@ class _DashboardState extends State<Dashboard> {
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(Icons.chevron_left),
                     tooltip: l10n.previousLayer,
-                    onPressed: layer > 0 ? _previousLayer : null,
+                    onPressed: onAppLayer ? _leaveAppLayer : (position > 0 ? _previousLayer : null),
                   ),
                   Flexible(
                     child: Text(
-                      current.name.isNotEmpty ? current.name : l10n.layerTitle(layer + 1),
+                      current.name.isNotEmpty ? current.name : l10n.layerTitle(position + 1),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -121,7 +140,9 @@ class _DashboardState extends State<Dashboard> {
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(Icons.chevron_right),
                     tooltip: l10n.nextLayer,
-                    onPressed: layer < layout.layerCount - 1 ? () => _nextLayer(layout.layerCount) : null,
+                    onPressed: onAppLayer
+                        ? _leaveAppLayer
+                        : (position < normal.length - 1 ? () => _nextLayer(normal.length) : null),
                   ),
                 ],
               ),
