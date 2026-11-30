@@ -39,14 +39,22 @@ Turn the phone sideways for a wider grid (4×3 instead of 3×4), and use the arr
 
 ## What can a button do?
 
-- 🚀 **Open things:** apps, websites, files, folders
-- 🪟 **Switch to an app:** bring Outlook, Teams or your browser to the front with one tap
-- ⌨️ **Press shortcuts for you:** Ctrl+N for a new email, Win+Shift+S for a screenshot, any combination you like
-- ✍️ **Type text for you:** your email signature, your address, the reply you send ten times a day
-- 🎵 **Control media:** play/pause, skip songs, change the volume, mute
-- ⭐ **Coming with Pro:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users.
+Each button does one thing. On the PC, pick a key and choose **Add macro…** to pick what it does:
 
-Every button gets its own label, icon and color. You can export a phone's setup to a file and import it on another phone.
+| Macro | What it does | For example |
+| --- | --- | --- |
+| 🚀 **Open an app** | Starts any app from your Start menu, or a program you browse for | Outlook, Teams, Excel, Spotify |
+| 🌐 **Open a website** | Opens a web page in your browser | Your calendar, your company's intranet |
+| 🪟 **Switch to an app** | Brings an app that's already open to the front (and restores it if it's minimized) | Jump back to Outlook from anywhere |
+| ⌨️ **Press a shortcut** | Presses any key combination for you, including ones with the Windows key | Ctrl+N (new email), Win+Shift+S (screenshot), Win+L (lock the PC), Win+D (show the desktop) |
+| ✍️ **Type text** | Types a text into the app in front, in any language, even several lines | Your email signature, your address, a reply you send every day |
+| 🎵 **Media and sound** | Play / pause, next track, previous track, volume up, volume down, mute / unmute | Pause the music when the phone rings |
+| 📄 **Open a file** | Opens a file with its usual app | Your weekly report, a price list |
+| 📁 **Open a folder** | Opens a folder in File Explorer | Documents, Downloads, a project folder |
+
+Every button gets its own label, icon and color. Buttons that open or switch to an app show that app's own icon. You can export a phone's setup to a file and import it on another phone.
+
+⭐ **Coming with Pro:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users. See the [roadmap](ROADMAP.md).
 
 ## Screenshots
 
@@ -75,6 +83,10 @@ Every button gets its own label, icon and color. You can export a phone's setup 
 - **Easy.** If you can arrange apps on your phone, you can set up PandaPad.
 - **Private.** Your phone talks directly to your PC on your home network, and nothing goes through the internet.
 - **Speaks your language:** English, Greek, Italian, Spanish and German.
+
+## What's next
+
+An iPhone app, PandaPad for macOS and Linux, buttons that flash to show they worked, and more. See the [roadmap](ROADMAP.md).
 
 ## Support PandaPad
 
