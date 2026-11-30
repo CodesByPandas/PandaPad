@@ -12,6 +12,7 @@
     ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
+        <views:VisibleWhen x:Key="Hidden" Invert="True" />
     </Page.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="32,24" HorizontalAlignment="Stretch">
@@ -46,6 +47,42 @@
                     </StackPanel>
                 </ui:CardControl.Header>
             </ui:CardControl>
+
+            <!-- Updates: the official download updates itself from the GitHub releases (it asks
+                 first). A build from source is updated with git. -->
+            <Border
+                Margin="0,16,0,0"
+                Padding="16"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                DataContext="{x:Static local:App.Updates}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,10,0" FontSize="22" Symbol="ArrowSync24" />
+                        <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Medium" Text="{Binding [UpdatesTitle], Source={x:Static services:Loc.Instance}}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,8,0,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CurrentText}" />
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding CanUpdate, Converter={StaticResource Visible}}">
+                        <ui:Button
+                            Click="OnCheckUpdates"
+                            Content="{Binding [UpdateCheck], Source={x:Static services:Loc.Instance}}"
+                            Icon="{ui:SymbolIcon ArrowSync24}"
+                            IsEnabled="{Binding IsIdle}" />
+                        <TextBlock
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{Binding Status}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HasStatus, Converter={StaticResource Visible}}" />
+                    </StackPanel>
+                    <TextBlock
+                        Text="{Binding [UpdateSourceBuild], Source={x:Static services:Loc.Instance}}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding CanUpdate, Converter={StaticResource Hidden}}" />
+                </StackPanel>
+            </Border>
 
             <!-- Support PandaPad: a beer for the maker, a supporter key back that unlocks Pro.
                  Built from source, Pro is simply on. -->

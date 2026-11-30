@@ -175,4 +175,23 @@
   <data name="GridShrinkBody" xml:space="preserve"><value>La nueva cuadrícula es más pequeña: se quitarán de tus capas {0} teclas que quedan fuera. No se puede deshacer.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Quitar y aplicar</value></data>
   <data name="ProFeatureGrid" xml:space="preserve"><value>Elegir cuántas teclas muestra tu teléfono es parte de PandaPad Pro.</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Actualizaciones</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Buscar actualizaciones</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Comprobando…</value></data>
+  <data name="UpdateNone" xml:space="preserve"><value>PandaPad está actualizado.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>PandaPad {0} está disponible.</value></data>
+  <data name="UpdateOffline" xml:space="preserve"><value>No se pudo conectar con GitHub. Comprueba tu conexión a internet y vuelve a intentarlo.</value></data>
+  <data name="UpdateSourceBuild" xml:space="preserve"><value>Compilaste PandaPad desde el código fuente, así que no se actualiza solo. Descarga el código más reciente de GitHub y vuelve a compilarlo.</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>PandaPad {0} está disponible</value></data>
+  <data name="UpdateBody" xml:space="preserve"><value>Tienes la versión {0}. ¿Actualizar a la {1} ahora? PandaPad la descarga y luego se reinicia solo. Tus botones y ajustes se quedan como están.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Actualizar ahora</value></data>
+  <data name="UpdateWhatsNew" xml:space="preserve"><value>Novedades</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Más tarde</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Descargando PandaPad {0}…</value></data>
+  <data name="UpdateRestartNote" xml:space="preserve"><value>PandaPad se reinicia solo cuando termina la descarga.</value></data>
+  <data name="UpdateFailedTitle" xml:space="preserve"><value>No se pudo actualizar PandaPad</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>La descarga no terminó o no coincide con la versión. No se ha cambiado nada. Vuelve a intentarlo más tarde.</value></data>
+  <data name="UpdateInstallFailed" xml:space="preserve"><value>PandaPad no puede reemplazarse en {0} (la carpeta puede necesitar permisos de administrador). No se ha cambiado nada. Descarga la nueva versión desde la página de la versión.</value></data>
+  <data name="UpdateOpenPage" xml:space="preserve"><value>Abrir la página de la versión</value></data>
+  <data name="UpdateRestartYourself" xml:space="preserve"><value>PandaPad está actualizado. Ciérralo desde el icono de la bandeja y vuelve a abrirlo para usar la nueva versión.</value></data>
 </root>

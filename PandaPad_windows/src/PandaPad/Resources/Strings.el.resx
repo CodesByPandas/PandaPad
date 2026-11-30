@@ -175,4 +175,23 @@
   <data name="GridShrinkBody" xml:space="preserve"><value>Το νέο πλέγμα είναι μικρότερο: {0} πλήκτρα έξω από αυτό θα αφαιρεθούν από τα επίπεδά σας. Αυτό δεν αναιρείται.</value></data>
   <data name="GridShrinkConfirm" xml:space="preserve"><value>Αφαίρεση και εφαρμογή</value></data>
   <data name="ProFeatureGrid" xml:space="preserve"><value>Η επιλογή του πόσα πλήκτρα δείχνει το κινητό σας είναι μέρος του PandaPad Pro.</value></data>
+  <data name="UpdatesTitle" xml:space="preserve"><value>Ενημερώσεις</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Έλεγχος…</value></data>
+  <data name="UpdateNone" xml:space="preserve"><value>Το PandaPad είναι ενημερωμένο.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Το PandaPad {0} είναι διαθέσιμο.</value></data>
+  <data name="UpdateOffline" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση με το GitHub. Ελέγξτε τη σύνδεσή σας στο internet και δοκιμάστε ξανά.</value></data>
+  <data name="UpdateSourceBuild" xml:space="preserve"><value>Φτιάξατε το PandaPad από τον κώδικα, οπότε δεν ενημερώνεται μόνο του. Πάρτε τον πιο πρόσφατο κώδικα από το GitHub και φτιάξτε το ξανά.</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Το PandaPad {0} είναι διαθέσιμο</value></data>
+  <data name="UpdateBody" xml:space="preserve"><value>Έχετε την έκδοση {0}. Ενημέρωση στην {1} τώρα; Το PandaPad την κατεβάζει και μετά επανεκκινείται μόνο του. Τα κουμπιά και οι ρυθμίσεις σας μένουν ως έχουν.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Ενημέρωση τώρα</value></data>
+  <data name="UpdateWhatsNew" xml:space="preserve"><value>Τι νέο υπάρχει</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Αργότερα</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Λήψη του PandaPad {0}…</value></data>
+  <data name="UpdateRestartNote" xml:space="preserve"><value>Το PandaPad επανεκκινείται μόνο του όταν ολοκληρωθεί η λήψη.</value></data>
+  <data name="UpdateFailedTitle" xml:space="preserve"><value>Η ενημέρωση του PandaPad δεν ήταν δυνατή</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>Η λήψη δεν ολοκληρώθηκε ή δεν ταιριάζει με την έκδοση. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="UpdateInstallFailed" xml:space="preserve"><value>Το PandaPad δεν μπορεί να αντικαταστήσει τον εαυτό του στο {0} (ο φάκελος ίσως χρειάζεται δικαιώματα διαχειριστή). Δεν άλλαξε τίποτα. Κατεβάστε τη νέα έκδοση από τη σελίδα της έκδοσης.</value></data>
+  <data name="UpdateOpenPage" xml:space="preserve"><value>Άνοιγμα της σελίδας έκδοσης</value></data>
+  <data name="UpdateRestartYourself" xml:space="preserve"><value>Το PandaPad ενημερώθηκε. Κλείστε το από το εικονίδιο στην περιοχή ειδοποιήσεων και ανοίξτε το ξανά για να χρησιμοποιήσετε τη νέα έκδοση.</value></data>
 </root>

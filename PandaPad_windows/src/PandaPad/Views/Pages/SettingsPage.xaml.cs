@@ -25,6 +25,13 @@ public partial class SettingsPage : Page
         };
     }
 
+    // ---- Updates ----
+
+    private async void OnCheckUpdates(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is { } window) await App.Updates.CheckNowAsync(window);
+    }
+
     // ---- Support PandaPad ----
 
     private void ShowThanks() =>

@@ -28,6 +28,9 @@ public partial class App : Application
     /// <summary>Whether Pro is unlocked: always in builds from source, with a supporter key in the official release.</summary>
     public static ProLicense Pro { get; private set; } = null!;
 
+    /// <summary>Updates of the official PandaPad.exe from the GitHub releases.</summary>
+    public static AppUpdates Updates { get; } = new();
+
     /// <summary>Runs keys' macros in the background (one at a time per key).</summary>
     private static readonly MacroRunner Macros = new();
 
@@ -38,7 +41,9 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _singleInstance = new SingleInstance(() => Dispatcher.BeginInvoke(ShowMainWindow));
+        // Right after an update the old version is still closing: wait for it instead of giving way.
+        var waitForOld = e.Args.Contains(AppUpdates.UpdatedArg) ? TimeSpan.FromSeconds(30) : TimeSpan.Zero;
+        _singleInstance = new SingleInstance(() => Dispatcher.BeginInvoke(ShowMainWindow), waitForOld);
         if (!_singleInstance.IsFirst)
         {
             Shutdown();
@@ -52,6 +57,7 @@ public partial class App : Application
         // Start with Windows is on by default, so the phone can connect right after sign-in.
         Autostart.ApplyDefault(Settings);
         Loc.Instance.LanguageCode = Settings.Language;
+        Loc.Instance.LanguageChanged += Updates.RaiseTexts;
         BrandTheme.Apply();
 
         await _engine.StartAsync();
@@ -98,6 +104,8 @@ public partial class App : Application
         Connection.Start();
         _window = new MainWindow();
         if (!e.Args.Contains(Autostart.HiddenArg)) ShowMainWindow();
+        // The official download checks GitHub for a newer version (and asks before updating).
+        Updates.StartBackgroundCheck(() => _window is { IsVisible: true } window ? window : null);
     }
 
     /// <summary>
@@ -131,9 +139,11 @@ public partial class App : Application
         _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
         _window.Activate();
+        Updates.OnWindowShown(_window);
     }
 
-    private async void Quit()
+    /// <summary>Closes PandaPad (tray "Quit", or right after an update, to restart into the new version).</summary>
+    internal async void Quit()
     {
         IsQuitting = true;
         Layout.Flush();

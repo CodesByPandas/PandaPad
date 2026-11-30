@@ -144,6 +144,12 @@ It shows both apps' current versions, asks for the new one (for example `1.0.1`;
 
 Always name the files `PandaPad-<version>.exe` and `PandaPad-<version>.apk` (`release.ps1` does this). The README's download link points to the latest release, where users pick them.
 
+**The PC app updates itself from these releases.** The official `PandaPad.exe` checks the latest release on GitHub about 30 seconds after it starts, and when asked in Settings → Updates. If the release's tag (`v1.0.2`) is newer and it has a `PandaPad-1.0.2.exe`, PandaPad asks the user, downloads it, checks the size and the SHA-256 GitHub lists for it, swaps it in and restarts. So:
+
+- The tag must be `v` + the version (`v1.0.2`), and the `.exe` must be named exactly `PandaPad-<version>.exe`. Otherwise nobody is offered the update.
+- Drafts and pre-releases are skipped: publish as a pre-release to test without offering it to everyone.
+- Builds from source never update themselves. The code is in `PandaPad.Engine/Updates/Updater.cs` (GitHub, download, swap) and `src/PandaPad/Services/AppUpdates.cs` (when to check, the questions, restart).
+
 ## Pull requests
 
 - Keep changes small and focused, and describe what they're for.

@@ -15,10 +15,26 @@ public sealed class SingleInstance : IDisposable
 
     public bool IsFirst { get; }
 
-    public SingleInstance(Action onShowRequested)
+    /// <param name="waitForPrevious">
+    /// How long to wait for a running copy to close before giving way to it. Used right after an
+    /// update, when the old version is still closing while the new one starts.
+    /// </param>
+    public SingleInstance(Action onShowRequested, TimeSpan waitForPrevious = default)
     {
         _mutex = new Mutex(initiallyOwned: true, MutexName, out var createdNew);
         IsFirst = createdNew;
+        if (!IsFirst && waitForPrevious > TimeSpan.Zero)
+        {
+            try
+            {
+                IsFirst = _mutex.WaitOne(waitForPrevious);
+            }
+            catch (AbandonedMutexException)
+            {
+                // The old copy ended without letting go: the mutex is ours now.
+                IsFirst = true;
+            }
+        }
         _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
 
         if (IsFirst)
