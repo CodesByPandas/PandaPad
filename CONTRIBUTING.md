@@ -125,19 +125,24 @@ From the `PandaPad_mobile` folder:
 flutter build apk --release
 ```
 
-The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. Rename it to `PandaPad.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
+The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. For a release it's named `PandaPad-<version>.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
 
 Android only installs an update over an older version when both are signed with the same key. Release builds must therefore always be signed with the same release key (kept outside the repository, never committed).
 
 ## Making a GitHub release
 
-Both apps are released together, with the same version number:
+Both apps are released together, with the same version number. From the repository root:
 
-1. Set the version in both apps (`PandaPad.csproj` and `pubspec.yaml`), and commit.
-2. Build `PandaPad.exe` and `PandaPad.apk` as described above.
-3. On GitHub: **Releases → Draft a new release**, tag `v1.0.0`, attach both files, **Publish release**.
+```powershell
+.\release.ps1
+```
 
-Always attach the files with these exact names: the README's download link points to the latest release.
+It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch, and puts `PandaPad-<version>.exe` and `PandaPad-<version>.apk` in `release\<version>\` (not committed). Then:
+
+1. Commit the version change.
+2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach both files, **Publish release**.
+
+Always name the files `PandaPad-<version>.exe` and `PandaPad-<version>.apk` (`release.ps1` does this). The README's download link points to the latest release, where users pick them.
 
 ## Pull requests
 

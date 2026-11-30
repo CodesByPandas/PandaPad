@@ -31,6 +31,9 @@ $RECYCLE.BIN/
 .idea/
 .history/
 
+# Release files made by release.ps1 (they go on GitHub releases, not in the repo)
+/release/
+
 # ---------- Windows app (PandaPad_windows/) ----------
 
 # Visual Studio

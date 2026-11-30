@@ -25,8 +25,8 @@ PandaPad has two parts that work together:
 
 Both apps are free. Download them from the [latest release](https://github.com/CodesByPandas/pandapad/releases/latest):
 
-- **PC: `PandaPad.exe`.** There's nothing to install: it's a single file that runs on its own. The first time, Windows may show *"Windows protected your PC"*. That's because PandaPad is a small free app without a paid certificate. Click **More info → Run anyway**. From then on PandaPad starts with Windows and waits quietly in the tray (you can turn that off in Settings).
-- **Android phone: `PandaPad.apk`.** Open it on your phone. Android asks whether your browser (or file manager) may install apps: allow it, then install.
+- **PC: `PandaPad-<version>.exe`** (for example `PandaPad-1.0.1.exe`). There's nothing to install: it's a single file that runs on its own. The first time, Windows may show *"Windows protected your PC"*. That's because PandaPad is a small free app without a paid certificate. Click **More info → Run anyway**. From then on PandaPad starts with Windows and waits quietly in the tray (you can turn that off in Settings).
+- **Android phone: `PandaPad-<version>.apk`.** Open it on your phone. Android asks whether your browser (or file manager) may install apps: allow it, then install.
 - **Google Play and the App Store:** coming soon.
 
 ## Set it up
@@ -35,7 +35,7 @@ Both apps are free. Download them from the [latest release](https://github.com/C
 2. On the PC, go to **Devices** and pick your phone. **Allow** it on the phone (only the first time).
 3. Go to **Buttons**, pick a key and choose **Add macro…**. It shows up on your phone right away. Start tapping.
 
-Turn the phone sideways for a wider grid, and use the arrows at the top to switch between layers.
+Turn the phone sideways for a wider grid (4×3 instead of 3×4), and use the arrows at the top to switch between layers. The button editor on your PC turns with your phone in real time, so what you set up always looks exactly like what you see on the phone.
 
 ## What can a button do?
 
