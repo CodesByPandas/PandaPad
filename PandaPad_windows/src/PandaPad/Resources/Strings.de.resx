@@ -164,4 +164,15 @@
   <data name="EnterKey" xml:space="preserve"><value>Ich habe einen Schlüssel</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>{0} löschen?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>Die Tasten auf dieser Ebene werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="NavGridSize" xml:space="preserve"><value>Rastergröße</value></data>
+  <data name="GridSizeIntro" xml:space="preserve"><value>Wähle, wie viele Tasten dein Handy auf jeder Ebene zeigt.</value></data>
+  <data name="GridColumns" xml:space="preserve"><value>Spalten (quer)</value></data>
+  <data name="GridRows" xml:space="preserve"><value>Zeilen (hoch)</value></data>
+  <data name="GridUprightHint" xml:space="preserve"><value>Bei aufrecht gehaltenem Handy. Quer gehalten tauschen Spalten und Zeilen.</value></data>
+  <data name="GridKeyCount" xml:space="preserve"><value>{0} Tasten pro Ebene</value></data>
+  <data name="GridApply" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="GridShrinkTitle" xml:space="preserve"><value>{0} Tasten entfernen?</value></data>
+  <data name="GridShrinkBody" xml:space="preserve"><value>Das neue Raster ist kleiner: {0} Tasten außerhalb davon werden von deinen Ebenen entfernt. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="GridShrinkConfirm" xml:space="preserve"><value>Entfernen und übernehmen</value></data>
+  <data name="ProFeatureGrid" xml:space="preserve"><value>Festzulegen, wie viele Tasten dein Handy zeigt, gehört zu PandaPad Pro.</value></data>
 </root>

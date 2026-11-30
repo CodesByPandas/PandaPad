@@ -164,4 +164,15 @@
   <data name="EnterKey" xml:space="preserve"><value>Έχω κλειδί</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>Διαγραφή: {0};</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>Θα διαγραφούν και τα πλήκτρα αυτού του επιπέδου. Αυτό δεν αναιρείται.</value></data>
+  <data name="NavGridSize" xml:space="preserve"><value>Μέγεθος πλέγματος</value></data>
+  <data name="GridSizeIntro" xml:space="preserve"><value>Επιλέξτε πόσα πλήκτρα δείχνει το κινητό σας σε κάθε επίπεδο.</value></data>
+  <data name="GridColumns" xml:space="preserve"><value>Στήλες (οριζόντια)</value></data>
+  <data name="GridRows" xml:space="preserve"><value>Γραμμές (κάθετα)</value></data>
+  <data name="GridUprightHint" xml:space="preserve"><value>Με το κινητό σε όρθια θέση. Όταν το γυρίσετε πλάγια, οι στήλες και οι γραμμές αντιστρέφονται.</value></data>
+  <data name="GridKeyCount" xml:space="preserve"><value>{0} πλήκτρα ανά επίπεδο</value></data>
+  <data name="GridApply" xml:space="preserve"><value>Εφαρμογή</value></data>
+  <data name="GridShrinkTitle" xml:space="preserve"><value>Αφαίρεση {0} πλήκτρων;</value></data>
+  <data name="GridShrinkBody" xml:space="preserve"><value>Το νέο πλέγμα είναι μικρότερο: {0} πλήκτρα έξω από αυτό θα αφαιρεθούν από τα επίπεδά σας. Αυτό δεν αναιρείται.</value></data>
+  <data name="GridShrinkConfirm" xml:space="preserve"><value>Αφαίρεση και εφαρμογή</value></data>
+  <data name="ProFeatureGrid" xml:space="preserve"><value>Η επιλογή του πόσα πλήκτρα δείχνει το κινητό σας είναι μέρος του PandaPad Pro.</value></data>
 </root>

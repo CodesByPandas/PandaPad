@@ -4,15 +4,11 @@ using PandaPad.Engine.Macros;
 namespace PandaPad.Engine.Layout;
 
 /// <summary>
-/// The key layout: layers, each with a fixed number of key slots. The PC owns it and
-/// sends it to the phone (docs/protocol.md, "layout"). Its JSON shape is the same on
-/// disk and on the wire.
+/// The key layout: layers, each with one key slot per spot of the <see cref="Grid"/>. The PC
+/// owns it and sends it to the phone (docs/protocol.md, "layout").
 /// </summary>
 public sealed class PadLayout
 {
-    /// <summary>Keys per layer: the phone shows them as 3×4 upright or 4×3 sideways.</summary>
-    public const int SlotsPerLayer = 12;
-
     /// <summary>The most layers a layout can have.</summary>
     public const int MaxLayers = 3;
 
@@ -41,17 +37,29 @@ public sealed class PadLayout
     [JsonPropertyName("theme")]
     public PadTheme Theme { get; set; } = new();
 
-    public static PadLayout CreateDefault() => new PadLayout { Layers = [PadLayer.CreateEmpty("")] }.Normalize();
+    /// <summary>
+    /// How many keys a layer has (Pro): columns and rows as the phone is held upright. Layouts
+    /// from before this setting are 3×4.
+    /// </summary>
+    [JsonPropertyName("grid")]
+    public PadGrid Grid { get; set; } = new();
+
+    /// <summary>Key slots per layer: one per spot of the <see cref="Grid"/>, row by row.</summary>
+    [JsonIgnore]
+    public int SlotCount => Grid.Columns * Grid.Rows;
+
+    public static PadLayout CreateDefault() => new PadLayout().Normalize();
 
     /// <summary>
-    /// Repairs a layout read from disk: 1 to 3 layers, up to 10 app layers (one per app),
-    /// exactly 12 slots each, no names.
+    /// Repairs a layout read from disk: a grid within the limits, 1 to 3 layers, up to 10 app
+    /// layers (one per app), one slot per spot of the grid on each, no names.
     /// </summary>
     public PadLayout Normalize()
     {
         Layers ??= [];
         AppLayers ??= [];
-        if (Layers.Count == 0) Layers.Add(PadLayer.CreateEmpty(""));
+        Grid = (Grid ?? new PadGrid()).Clamped();
+        if (Layers.Count == 0) Layers.Add(PadLayer.CreateEmpty(SlotCount));
         Theme ??= new PadTheme();
         if (Theme.Mode != PadTheme.Custom || !PadTheme.IsHexColor(Theme.Background)) Theme.Mode = PadTheme.FollowDesktop;
         if (Layers.Count > MaxLayers) Layers.RemoveRange(MaxLayers, Layers.Count - MaxLayers);
@@ -81,32 +89,72 @@ public sealed class PadLayout
         return this;
     }
 
-    private static List<PadButton?> FixSlots(List<PadButton?>? slots)
+    private List<PadButton?> FixSlots(List<PadButton?>? slots)
     {
         slots ??= [];
-        if (slots.Count > SlotsPerLayer) slots.RemoveRange(SlotsPerLayer, slots.Count - SlotsPerLayer);
-        while (slots.Count < SlotsPerLayer) slots.Add(null);
+        if (slots.Count > SlotCount) slots.RemoveRange(SlotCount, slots.Count - SlotCount);
+        while (slots.Count < SlotCount) slots.Add(null);
         return slots;
     }
+
+    /// <summary>
+    /// How many keys a new grid would leave out: those in spots past its last column or row
+    /// (as the phone is held upright), on every layer and among the keys on every layer.
+    /// </summary>
+    public int KeysOutside(PadGrid grid) =>
+        Layers.Concat(AppLayers).Select(l => l.Buttons).Append(Pinned)
+            .Sum(slots => slots.Where((b, i) => b is not null && (i % Grid.Columns >= grid.Columns || i / Grid.Columns >= grid.Rows)).Count());
+
+    /// <summary>
+    /// Changes the grid. Every key keeps its spot (its row and column, as the phone is held
+    /// upright); keys in spots the new grid doesn't have are removed (see <see cref="KeysOutside"/>).
+    /// </summary>
+    public void Resize(PadGrid grid)
+    {
+        grid = grid.Clamped();
+        foreach (var layer in Layers.Concat(AppLayers)) layer.Buttons = Remap(layer.Buttons, Grid, grid);
+        Pinned = Remap(Pinned, Grid, grid);
+        Grid = grid;
+    }
+
+    /// <summary>The keys of <paramref name="from"/>'s slots in the spots of <paramref name="to"/>, by row and column.</summary>
+    private static List<PadButton?> Remap(IReadOnlyList<PadButton?> slots, PadGrid from, PadGrid to)
+    {
+        var result = new List<PadButton?>(to.Columns * to.Rows);
+        for (var row = 0; row < to.Rows; row++)
+            for (var column = 0; column < to.Columns; column++)
+            {
+                var index = row * from.Columns + column;
+                result.Add(row < from.Rows && column < from.Columns && index < slots.Count ? slots[index] : null);
+            }
+        return result;
+    }
+
+    /// <summary>The grid the phone gets: the chosen one with Pro, otherwise the standard 3×4.</summary>
+    public PadGrid ShownGrid(bool pro) => pro ? Grid : new PadGrid();
 
     /// <summary>Every key in the layout: on the layers, the app layers and the pinned ones.</summary>
     public IEnumerable<PadButton> AllButtons() =>
         Layers.Concat(AppLayers).SelectMany(l => l.Buttons).Concat(Pinned).OfType<PadButton>();
 
     /// <summary>
-    /// The layers as the phone gets them: the normal layers, then (with Pro) the app layers, with
-    /// the pinned keys (with Pro) put in their spots on every layer. Key presses from the phone
-    /// are indexes into this list.
+    /// The layers as the phone gets them, in the spots of <see cref="ShownGrid"/>: the normal
+    /// layers, then (with Pro) the app layers, with the pinned keys (with Pro) put in their spots
+    /// on every layer. Without Pro a bigger or smaller grid is shown as 3×4 (the keys stay saved).
+    /// Key presses from the phone are indexes into this list.
     /// </summary>
     public IReadOnlyList<ShownLayer> Shown(bool pro)
     {
-        var shown = Layers.Select(l => new ShownLayer(null, WithPinned(l.Buttons, pro))).ToList();
-        if (pro) shown.AddRange(AppLayers.Select(l => new ShownLayer(l.App, WithPinned(l.Buttons, pro))));
+        var shown = Layers.Select(l => new ShownLayer(null, ForPhone(l.Buttons, pro))).ToList();
+        if (pro) shown.AddRange(AppLayers.Select(l => new ShownLayer(l.App, ForPhone(l.Buttons, pro))));
         return shown;
     }
 
-    private IReadOnlyList<PadButton?> WithPinned(List<PadButton?> buttons, bool pro) =>
-        pro ? buttons.Select((b, i) => i < Pinned.Count && Pinned[i] is { } pinned ? pinned : b).ToList() : buttons;
+    private IReadOnlyList<PadButton?> ForPhone(List<PadButton?> buttons, bool pro)
+    {
+        if (!pro) return Grid == ShownGrid(false) ? buttons : Remap(buttons, Grid, ShownGrid(false));
+        return buttons.Select((b, i) => i < Pinned.Count && Pinned[i] is { } pinned ? pinned : b).ToList();
+    }
 
     /// <summary>
     /// Where the phone should be for the app in front (by process name): the index of that app's
@@ -118,6 +166,31 @@ public sealed class PadLayout
         var index = AppLayers.FindIndex(l => string.Equals(l.App?.Process, process, StringComparison.OrdinalIgnoreCase));
         return index < 0 ? null : Layers.Count + index;
     }
+}
+
+/// <summary>
+/// The size of the key grid, as the phone is held upright: <see cref="Columns"/> across the short
+/// side, <see cref="Rows"/> along the long side. Held sideways, the phone swaps them.
+/// </summary>
+public sealed record PadGrid
+{
+    public const int MinColumns = 2;
+    public const int MaxColumns = 5;
+    public const int MinRows = 2;
+    public const int MaxRows = 8;
+
+    [JsonPropertyName("columns")]
+    public int Columns { get; init; } = 3;
+
+    [JsonPropertyName("rows")]
+    public int Rows { get; init; } = 4;
+
+    /// <summary>The same grid, brought within the limits (2–5 columns, 2–8 rows).</summary>
+    public PadGrid Clamped() => new()
+    {
+        Columns = Math.Clamp(Columns, MinColumns, MaxColumns),
+        Rows = Math.Clamp(Rows, MinRows, MaxRows),
+    };
 }
 
 /// <summary>A layer as the phone shows it; <see cref="App"/> is set for an app layer.</summary>
@@ -141,7 +214,7 @@ public sealed class PadLayer
     [JsonPropertyName("name")]
     public string Name { get; set; } = "";
 
-    /// <summary>Exactly <see cref="PadLayout.SlotsPerLayer"/> slots, row by row; null = empty key.</summary>
+    /// <summary>Exactly <see cref="PadLayout.SlotCount"/> slots, row by row (upright); null = empty key.</summary>
     [JsonPropertyName("buttons")]
     public List<PadButton?> Buttons { get; set; } = [];
 
@@ -150,8 +223,9 @@ public sealed class PadLayer
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public LayerApp? App { get; set; }
 
-    public static PadLayer CreateEmpty(string name) =>
-        new() { Name = name, Buttons = [.. Enumerable.Repeat<PadButton?>(null, PadLayout.SlotsPerLayer)] };
+    /// <summary>A layer with <paramref name="slots"/> empty keys (<see cref="PadLayout.SlotCount"/>).</summary>
+    public static PadLayer CreateEmpty(int slots) =>
+        new() { Buttons = [.. Enumerable.Repeat<PadButton?>(null, slots)] };
 }
 
 public sealed class PadButton

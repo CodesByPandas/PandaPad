@@ -164,4 +164,15 @@
   <data name="EnterKey" xml:space="preserve"><value>Ho una chiave</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>Eliminare {0}?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>Verranno eliminati anche i tasti di questo livello. Non si può annullare.</value></data>
+  <data name="NavGridSize" xml:space="preserve"><value>Dimensione griglia</value></data>
+  <data name="GridSizeIntro" xml:space="preserve"><value>Scegli quanti tasti mostra il telefono su ogni livello.</value></data>
+  <data name="GridColumns" xml:space="preserve"><value>Colonne (in orizzontale)</value></data>
+  <data name="GridRows" xml:space="preserve"><value>Righe (in verticale)</value></data>
+  <data name="GridUprightHint" xml:space="preserve"><value>Con il telefono in verticale. Girandolo di lato, colonne e righe si scambiano.</value></data>
+  <data name="GridKeyCount" xml:space="preserve"><value>{0} tasti per livello</value></data>
+  <data name="GridApply" xml:space="preserve"><value>Applica</value></data>
+  <data name="GridShrinkTitle" xml:space="preserve"><value>Rimuovere {0} tasti?</value></data>
+  <data name="GridShrinkBody" xml:space="preserve"><value>La nuova griglia è più piccola: {0} tasti fuori da essa verranno rimossi dai tuoi livelli. Non si può annullare.</value></data>
+  <data name="GridShrinkConfirm" xml:space="preserve"><value>Rimuovi e applica</value></data>
+  <data name="ProFeatureGrid" xml:space="preserve"><value>Scegliere quanti tasti mostra il telefono fa parte di PandaPad Pro.</value></data>
 </root>

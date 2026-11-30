@@ -65,6 +65,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         LoadSlots();
         RaiseLayers();
         RaiseTheme();
+        RaiseGrid();
         return Layout;
     }
 
@@ -83,6 +84,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         LoadSlots();
         RaiseLayers();
         RaiseTheme();
+        RaiseGrid();
         _store.Save(phoneId, Layout);
         Saved?.Invoke(phoneId, Layout);
     }
@@ -139,7 +141,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
             return true;
         }
         if (!CanAddAppLayer) return false;
-        var layer = PadLayer.CreateEmpty("");
+        var layer = PadLayer.CreateEmpty(Layout.SlotCount);
         layer.App = new LayerApp { Process = process, Name = string.IsNullOrWhiteSpace(name) ? process : name.Trim() };
         Layout.AppLayers.Add(layer);
         _layerIndex = LayerCount - 1;
@@ -211,7 +213,10 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         Raise(nameof(PreviewForeground));
     }
 
-    /// <summary>Shows the grid the way the phone is held: sideways (4×3) or upright (3×4). Set when the phone turns.</summary>
+    /// <summary>
+    /// Shows the grid the way the phone is held: upright, or sideways with columns and rows
+    /// swapped (3×4 becomes 4×3). Set when the phone turns.
+    /// </summary>
     public bool IsLandscape
     {
         get => _isLandscape;
@@ -224,9 +229,40 @@ public sealed class LayoutEditor : INotifyPropertyChanged
         }
     }
 
-    public int Columns => IsLandscape ? 4 : 3;
+    /// <summary>Columns of the key grid as the phone is held right now.</summary>
+    public int Columns => IsLandscape ? Layout.Grid.Rows : Layout.Grid.Columns;
 
-    public int Rows => IsLandscape ? 3 : 4;
+    /// <summary>Rows of the key grid as the phone is held right now.</summary>
+    public int Rows => IsLandscape ? Layout.Grid.Columns : Layout.Grid.Rows;
+
+    // ---- Grid size (Pro) ----
+
+    /// <summary>The phone's grid, as it's held upright.</summary>
+    public PadGrid Grid => Layout.Grid;
+
+    /// <summary>How many keys <paramref name="grid"/> would remove (see <see cref="PadLayout.KeysOutside"/>).</summary>
+    public int KeysOutside(PadGrid grid) => Layout.KeysOutside(grid);
+
+    /// <summary>
+    /// Changes the phone's grid. Keys keep their row and column; keys outside the new grid are
+    /// removed, so ask first when <see cref="KeysOutside"/> isn't 0.
+    /// </summary>
+    public void ResizeGrid(PadGrid grid)
+    {
+        if (grid.Clamped() == Layout.Grid) return;
+        Layout.Resize(grid);
+        _selectedSlot = null;
+        LoadSlots();
+        RaiseGrid();
+        Changed();
+    }
+
+    private void RaiseGrid()
+    {
+        Raise(nameof(Grid));
+        Raise(nameof(Columns));
+        Raise(nameof(Rows));
+    }
 
     public KeySlot? SelectedSlot
     {
@@ -243,7 +279,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     {
         if (!CanAddLayer) return;
         var at = IsAppLayer ? Layout.Layers.Count : _layerIndex + 1;
-        Layout.Layers.Insert(at, PadLayer.CreateEmpty(""));
+        Layout.Layers.Insert(at, PadLayer.CreateEmpty(Layout.SlotCount));
         // The new entry goes into the list in its place, so the entry selected now stays in the
         // list as it is (renaming it in place would leave the dropdown blank).
         LayerNames.Insert(at, DisplayName(at));
@@ -322,7 +358,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     /// <summary>The first spot of <paramref name="layer"/> that is free and not taken by a key on every layer; -1 if none.</summary>
     private int FreeSpot(PadLayer layer)
     {
-        for (var i = 0; i < PadLayout.SlotsPerLayer; i++)
+        for (var i = 0; i < Layout.SlotCount; i++)
             if (layer.Buttons[i] is null && PinnedAt(i) is null) return i;
         return -1;
     }
@@ -411,7 +447,7 @@ public sealed class LayoutEditor : INotifyPropertyChanged
     public IEnumerable<(int Index, string Name)> OtherLayers() =>
         Enumerable.Range(0, LayerCount).Where(i => i != _layerIndex).Select(i => (i, DisplayName(i)));
 
-    private static bool IsSlot(int index) => index is >= 0 and < PadLayout.SlotsPerLayer;
+    private bool IsSlot(int index) => index >= 0 && index < Layout.SlotCount;
 
     /// <summary>A separate copy, so editing a pasted key never changes the original.</summary>
     private static PadButton Clone(PadButton button) =>
@@ -464,9 +500,10 @@ public sealed class LayoutEditor : INotifyPropertyChanged
 
     private void LoadSlots()
     {
-        var selected = _selectedSlot?.Index ?? 0;
         Slots.Clear();
-        for (var i = 0; i < PadLayout.SlotsPerLayer; i++) Slots.Add(new KeySlot(this, Layer, i));
+        for (var i = 0; i < Layout.SlotCount; i++) Slots.Add(new KeySlot(this, Layer, i));
+        // After a smaller grid, the key that was selected may be gone.
+        var selected = _selectedSlot is { Index: var index } && index < Slots.Count ? index : 0;
         Raise(nameof(IsAppLayer));
         Raise(nameof(AppLayerHint));
         SelectedSlot = Slots[selected];

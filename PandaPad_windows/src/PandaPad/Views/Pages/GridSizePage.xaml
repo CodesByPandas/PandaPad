@@ -1,0 +1,117 @@
+<Page
+    x:Class="PandaPad.Views.Pages.GridSizePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:PandaPad"
+    xmlns:services="clr-namespace:PandaPad.Services"
+    xmlns:views="clr-namespace:PandaPad.Views"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <Page.Resources>
+        <views:VisibleWhen x:Key="Visible" />
+        <views:VisibleWhen x:Key="Hidden" Invert="True" />
+        <!-- The gold of the Pro star, as on the "Macros and scripts" page. -->
+        <SolidColorBrush x:Key="ProGold" Color="#E3B23C" />
+    </Page.Resources>
+
+    <Grid>
+        <!-- The grid belongs to a phone, so it can only be set while one is connected. -->
+        <StackPanel
+            MaxWidth="440"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Hidden}}">
+            <ui:SymbolIcon HorizontalAlignment="Center" FontSize="64" Foreground="{DynamicResource AccentFillColorDefaultBrush}" Symbol="PhoneLaptop24" />
+            <TextBlock Margin="0,16,0,8" HorizontalAlignment="Center" FontSize="22" FontWeight="Medium" Text="{Binding [ButtonsNeedPhoneTitle], Source={x:Static services:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock Margin="0,0,0,20" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ButtonsNeedPhoneBody], Source={x:Static services:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap" />
+            <ui:Button HorizontalAlignment="Center" Appearance="Primary" Click="OnGoToDevices" Content="{Binding [GoToDevices], Source={x:Static services:Loc.Instance}}" Icon="{ui:SymbolIcon PhoneLaptop24}" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
+            <Grid Margin="32,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Title with the Pro mark: the whole page is part of PandaPad Pro. -->
+                <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,24">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavGridSize], Source={x:Static services:Loc.Instance}}" />
+                        <Border
+                            Margin="14,4,0,0"
+                            Padding="8,3,10,3"
+                            VerticalAlignment="Center"
+                            BorderBrush="{StaticResource ProGold}"
+                            BorderThickness="1.5"
+                            CornerRadius="12"
+                            ToolTip="{Binding [ProNote], Source={x:Static services:Loc.Instance}}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Margin="0,0,5,0" FontSize="16" Filled="True" Foreground="{StaticResource ProGold}" Symbol="Star24" />
+                                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="Bold" Foreground="{StaticResource ProGold}" Text="{Binding [ProBadge], Source={x:Static services:Loc.Instance}}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [GridSizeIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <!-- The choice -->
+                <StackPanel Grid.Row="1" Width="280" HorizontalAlignment="Left">
+                    <TextBlock Margin="0,0,0,6" FontWeight="Medium" Text="{Binding [GridColumns], Source={x:Static services:Loc.Instance}}" />
+                    <ComboBox x:Name="ColumnsBox" Margin="0,0,0,16" SelectionChanged="OnSizeChanged" />
+                    <TextBlock Margin="0,0,0,6" FontWeight="Medium" Text="{Binding [GridRows], Source={x:Static services:Loc.Instance}}" />
+                    <ComboBox x:Name="RowsBox" Margin="0,0,0,12" SelectionChanged="OnSizeChanged" />
+                    <TextBlock
+                        Margin="0,0,0,16"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding [GridUprightHint], Source={x:Static services:Loc.Instance}}"
+                        TextWrapping="Wrap" />
+                    <TextBlock x:Name="KeyCountText" Margin="0,0,0,16" FontSize="15" />
+                    <ui:Button
+                        x:Name="ApplyButton"
+                        Appearance="Primary"
+                        Click="OnApply"
+                        Content="{Binding [GridApply], Source={x:Static services:Loc.Instance}}"
+                        Icon="{ui:SymbolIcon Checkmark24}" />
+                </StackPanel>
+
+                <!-- The phone as it will look, upright, at a phone's proportions (about 9 : 19.5). -->
+                <!-- Its size is set from code: it turns with the phone (upright or sideways). The
+                     app turns too, so its top bar (the thicker edge) stays at the top. -->
+                <Border
+                    x:Name="Phone"
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Padding="10,28,10,18"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="2"
+                    CornerRadius="28">
+                    <!-- Its panel (columns and rows) is set from code as the choice changes. -->
+                    <ItemsControl x:Name="Preview">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Margin="3"
+                                    Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                    BorderBrush="{DynamicResource ControlStrokeColorSecondaryBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -54,10 +54,11 @@ Each button does one thing. On the PC, pick a key and choose **Add macro…** to
 
 Every button gets its own label, icon and color. Buttons that open or switch to an app show that app's own icon. You can export a phone's setup to a file and import it on another phone.
 
-## Buttons for the app you're using ⭐ Pro
+## More with Pro ⭐
 
 - **App layers.** Give an app its own layer of buttons, for example Excel or Outlook. While that app is in front on your PC, your phone switches to its buttons by itself. Switch to another app, and your phone goes back to your other layers.
 - **Buttons on every layer.** Turn on **Show on every layer** for a button you always want at hand, like mute or lock the PC. It stays in the same spot on all your layers, app layers too.
+- **Grid size.** Choose how many buttons your phone shows: from 2 to 5 across and 2 to 8 down (3×4 as standard). Fewer, bigger buttons, or up to 40 on one layer.
 
 ⭐ **Coming with Pro:** several actions in a row on one button, for example *"switch to Outlook → new email → type my signature"*, and scripts for power users. See the [roadmap](ROADMAP.md).
 

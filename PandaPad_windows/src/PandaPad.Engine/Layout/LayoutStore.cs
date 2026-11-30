@@ -117,6 +117,7 @@ public sealed partial class LayoutStore
     /// lists them (app layers marked "app", with the app's name as their title). Actions are
     /// left out: the phone only reports which key was pressed, and the PC decides what that does.
     /// The theme goes in its own message (it also changes when Windows switches light/dark).
+    /// "columns" and "rows" give the grid size.
     /// </summary>
     public static string ToMessage(PadLayout layout, bool pro)
     {
@@ -134,7 +135,9 @@ public sealed partial class LayoutStore
             if (shown.App is not null) layer["app"] = true;
             layers.Add(layer);
         }
-        return new JsonObject { ["type"] = "layout", ["layers"] = layers }.ToJsonString();
+        // The grid as the phone is held upright; held sideways, the phone swaps columns and rows.
+        var grid = layout.ShownGrid(pro);
+        return new JsonObject { ["type"] = "layout", ["columns"] = grid.Columns, ["rows"] = grid.Rows, ["layers"] = layers }.ToJsonString();
     }
 
     /// <summary>

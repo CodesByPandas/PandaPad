@@ -84,6 +84,36 @@
                         </Grid>
                     </ui:NavigationViewItem.Content>
                 </ui:NavigationViewItem>
+                <!--  Pro: how many keys the phone shows (columns and rows).  -->
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon ResizeTable24}" TargetPageType="{x:Type pages:GridSizePage}">
+                    <ui:NavigationViewItem.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="{Binding [NavGridSize], Source={x:Static services:Loc.Instance}}" />
+                            <Border
+                                Grid.Column="1"
+                                Width="20"
+                                Height="20"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Background="#26FFD700"
+                                BorderBrush="#FFD700"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                                <ui:SymbolIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Filled="True"
+                                    FontSize="11"
+                                    Foreground="#FFD700"
+                                    Symbol="Star24" />
+                            </Border>
+                        </Grid>
+                    </ui:NavigationViewItem.Content>
+                </ui:NavigationViewItem>
                 <ui:NavigationViewItem
                     Content="{Binding [NavMobileTheme], Source={x:Static services:Loc.Instance}}"
                     Icon="{ui:SymbolIcon PaintBrush24}"

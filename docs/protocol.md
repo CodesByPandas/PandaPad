@@ -56,6 +56,8 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 ```json
 {
   "type": "layout",
+  "columns": 3,
+  "rows": 4,
   "layers": [
     {
       "name": "Stream",
@@ -73,10 +75,11 @@ The PC owns the key layout; the phone only draws it. Right after `welcome`, and 
 
 | Field | Meaning |
 |---|---|
+| `columns`, `rows` | The size of the key grid as the phone is held **upright**: columns across the short side (2–5), rows along the long side (2–8). Held sideways, the phone swaps them. The standard is 3×4; other sizes are a Pro choice (Grid size page). Missing means 3×4; values out of the limits are brought within them. Phone apps older than this field always show 3×4. |
 | `layers` | One or more layers, in order: the normal layers first, then any app layers. The phone's arrows switch between the normal layers. |
 | `name` | Shown on the phone's top bar. Empty means "Layer N" (N counts the normal layers only). For an app layer, the app's name. |
 | `app` | Optional, `true` for an **app layer** (Pro): the phone doesn't show it with the arrows, only when the PC says its app is in front (see "App layer" below). |
-| `buttons` | Exactly 12 slots, row by row: 3×4 when the phone is upright, 4×3 sideways. `null` is an empty slot. |
+| `buttons` | Exactly `columns` × `rows` slots, row by row as the phone is held upright (3×4 = 12 for the standard grid). Held sideways, the same list fills the swapped grid row by row (4×3). `null` is an empty slot. |
 | `label` | Text on the key; may be empty. |
 | `icon` | An icon key from the shared list (`KeyCatalog.cs` on the PC, `key_icons.dart` on the phone). Unknown or empty means no icon. |
 | `color` | `#RRGGBB`, or `null` for the phone's default key color. The phone picks black or white text, whichever reads better. |
@@ -110,7 +113,7 @@ When a key with something on it is pressed, the phone sends which one, nothing m
 { "type": "tap", "layer": 0, "button": 4 }
 ```
 
-`layer` and `button` are indexes into the layout the PC sent, app layers included (`button` 0–11, row by row). The PC looks up that key's action in its own copy of the layout and runs it, e.g. opens the app. Indexes that don't exist in the PC's layout are ignored. Empty slots send nothing; the phone says to set them up on the computer instead.
+`layer` and `button` are indexes into the layout the PC sent, app layers included (`button` 0 to `columns` × `rows` − 1, row by row). The PC looks up that key's action in its own copy of the layout and runs it, e.g. opens the app. Indexes that don't exist in the PC's layout are ignored. Empty slots send nothing; the phone says to set them up on the computer instead.
 
 ## 5. Theme (PC → phone)
 
@@ -129,7 +132,7 @@ The PC sends the look already worked out, so the phone never needs to know the P
 
 ## 6. Orientation (phone → PC)
 
-The phone turns with its sensor: keys are 3×4 upright and 4×3 sideways (still row by row). So the PC's editor can show the grid the same way, the phone sends how it's held right after `welcome` and again whenever it turns:
+The phone turns with its sensor: keys are `columns` × `rows` upright and swapped sideways, e.g. 3×4 and 4×3 (still row by row). So the PC's editor can show the grid the same way, the phone sends how it's held right after `welcome` and again whenever it turns:
 
 ```json
 { "type": "orientation", "value": "landscape" }

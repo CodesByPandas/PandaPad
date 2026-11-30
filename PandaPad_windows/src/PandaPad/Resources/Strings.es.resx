@@ -164,4 +164,15 @@
   <data name="EnterKey" xml:space="preserve"><value>Tengo una clave</value></data>
   <data name="DeleteLayerTitle" xml:space="preserve"><value>¿Eliminar {0}?</value></data>
   <data name="DeleteLayerBody" xml:space="preserve"><value>También se eliminarán las teclas de esta capa. No se puede deshacer.</value></data>
+  <data name="NavGridSize" xml:space="preserve"><value>Tamaño de cuadrícula</value></data>
+  <data name="GridSizeIntro" xml:space="preserve"><value>Elige cuántas teclas muestra tu teléfono en cada capa.</value></data>
+  <data name="GridColumns" xml:space="preserve"><value>Columnas (a lo ancho)</value></data>
+  <data name="GridRows" xml:space="preserve"><value>Filas (a lo alto)</value></data>
+  <data name="GridUprightHint" xml:space="preserve"><value>Con el teléfono en vertical. Al girarlo de lado, columnas y filas se intercambian.</value></data>
+  <data name="GridKeyCount" xml:space="preserve"><value>{0} teclas por capa</value></data>
+  <data name="GridApply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="GridShrinkTitle" xml:space="preserve"><value>¿Quitar {0} teclas?</value></data>
+  <data name="GridShrinkBody" xml:space="preserve"><value>La nueva cuadrícula es más pequeña: se quitarán de tus capas {0} teclas que quedan fuera. No se puede deshacer.</value></data>
+  <data name="GridShrinkConfirm" xml:space="preserve"><value>Quitar y aplicar</value></data>
+  <data name="ProFeatureGrid" xml:space="preserve"><value>Elegir cuántas teclas muestra tu teléfono es parte de PandaPad Pro.</value></data>
 </root>

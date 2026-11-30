@@ -14,7 +14,7 @@ public static class LayoutTransfer
     private const string Format = "pandapad-layout";
     private const int Version = 1;
 
-    /// <summary>Files bigger than this aren't layouts (12 keys × 3 layers with icons is well under 2 MB).</summary>
+    /// <summary>Files bigger than this aren't layouts (40 keys × 13 layers with icons is well under 10 MB).</summary>
     private const long MaxFileBytes = 10 * 1024 * 1024;
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
@@ -34,7 +34,7 @@ public static class LayoutTransfer
     /// <summary>
     /// Reads an exported file. Also accepts a phone's own layout file from the layouts folder.
     /// Returns null if it isn't a PandaPad layout. The result is repaired like a saved layout
-    /// (1–3 layers, up to 10 app layers, 12 keys each) and keeps only actions this version knows how to run.
+    /// (a grid within the limits, 1–3 layers, up to 10 app layers) and keeps only actions this version knows how to run.
     /// </summary>
     public static PadLayout? Import(string path)
     {
