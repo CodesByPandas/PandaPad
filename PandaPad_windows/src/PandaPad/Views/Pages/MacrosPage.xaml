@@ -6,7 +6,8 @@
     xmlns:services="clr-namespace:PandaPad.Services"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <!-- The gold of the Pro star (the yellow from the key colors). -->
         <SolidColorBrush x:Key="ProGold" Color="#E3B23C" />

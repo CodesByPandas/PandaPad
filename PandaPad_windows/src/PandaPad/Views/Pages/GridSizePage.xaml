@@ -8,7 +8,8 @@
     xmlns:views="clr-namespace:PandaPad.Views"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
         <views:VisibleWhen x:Key="Hidden" Invert="True" />
@@ -29,7 +30,7 @@
             <ui:Button HorizontalAlignment="Center" Appearance="Primary" Click="OnGoToDevices" Content="{Binding [GoToDevices], Source={x:Static services:Loc.Instance}}" Icon="{ui:SymbolIcon PhoneLaptop24}" />
         </StackPanel>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
+        <Grid Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
             <Grid Margin="32,24">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -63,7 +64,9 @@
                 </StackPanel>
 
                 <!-- The choice -->
-                <StackPanel Grid.Row="1" Width="280" HorizontalAlignment="Left">
+                <!-- The choice; scrolls on its own when the window is low, the preview just shrinks. -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Width="280" HorizontalAlignment="Left">
                     <TextBlock Margin="0,0,0,6" FontWeight="Medium" Text="{Binding [GridColumns], Source={x:Static services:Loc.Instance}}" />
                     <ComboBox x:Name="ColumnsBox" Margin="0,0,0,16" SelectionChanged="OnSizeChanged" />
                     <TextBlock Margin="0,0,0,6" FontWeight="Medium" Text="{Binding [GridRows], Source={x:Static services:Loc.Instance}}" />
@@ -82,16 +85,20 @@
                         Content="{Binding [GridApply], Source={x:Static services:Loc.Instance}}"
                         Icon="{ui:SymbolIcon Checkmark24}" />
                 </StackPanel>
+                </ScrollViewer>
 
-                <!-- The phone as it will look, upright, at a phone's proportions (about 9 : 19.5). -->
-                <!-- Its size is set from code: it turns with the phone (upright or sideways). The
-                     app turns too, so its top bar (the thicker edge) stays at the top. -->
-                <Border
-                    x:Name="Phone"
+                <!-- The phone as it will look, upright, at a phone's proportions (about 9 : 19.5).
+                     Its size is set from code: it turns with the phone (upright or sideways). The
+                     app turns too, so its top bar (the thicker edge) stays at the top. It grows
+                     and shrinks with the window. -->
+                <Viewbox
                     Grid.Row="1"
                     Grid.Column="2"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
+                    Stretch="Uniform">
+                <Border
+                    x:Name="Phone"
                     Padding="10,28,10,18"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
@@ -111,7 +118,8 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </Border>
+                </Viewbox>
             </Grid>
-        </ScrollViewer>
+        </Grid>
     </Grid>
 </Page>

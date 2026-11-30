@@ -6,13 +6,14 @@
     xmlns:services="clr-namespace:PandaPad.Services"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="Visible" />
     </Page.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="32,24" MaxWidth="820" HorizontalAlignment="Stretch">
+        <StackPanel Margin="32,24" HorizontalAlignment="Stretch">
             <TextBlock
                 Margin="0,0,0,20"
                 FontSize="28"

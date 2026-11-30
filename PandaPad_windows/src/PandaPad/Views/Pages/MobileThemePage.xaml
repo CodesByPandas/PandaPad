@@ -8,7 +8,8 @@
     xmlns:views="clr-namespace:PandaPad.Views"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
         <views:VisibleWhen x:Key="Hidden" Invert="True" />
@@ -38,16 +39,16 @@
             <ui:Button HorizontalAlignment="Center" Appearance="Primary" Click="OnGoToDevices" Content="{Binding [GoToDevices], Source={x:Static services:Loc.Instance}}" Icon="{ui:SymbolIcon PhoneLaptop24}" />
         </StackPanel>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
+        <Grid Visibility="{Binding IsConnected, Source={x:Static local:App.Connection}, Converter={StaticResource Visible}}">
             <Grid Margin="32,24">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" MaxWidth="560" />
+                    <ColumnDefinition Width="*" MinWidth="280" MaxWidth="560" />
                     <ColumnDefinition Width="32" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,20">
@@ -55,7 +56,9 @@
                     <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [MobileThemeIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
                 </StackPanel>
 
-                <StackPanel Grid.Row="1">
+                <!-- The choice; scrolls on its own when the window is low, the preview just shrinks. -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
                     <!-- Follow this PC -->
                     <ui:CardControl Margin="0,0,0,8">
                         <ui:CardControl.Header>
@@ -129,10 +132,16 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
+                </ScrollViewer>
 
-                <!-- Preview: the phone with this background -->
-                <StackPanel Grid.Row="1" Grid.Column="2">
+                <!-- Preview: the phone with this background. It grows and shrinks with the window. -->
+                <Grid Grid.Row="1" Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
                     <TextBlock Margin="0,0,0,8" FontWeight="Medium" Text="{Binding [Preview], Source={x:Static services:Loc.Instance}}" />
+                    <Viewbox Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="Uniform">
                     <Border
                         Width="200"
                         Height="380"
@@ -173,8 +182,9 @@
                             </UniformGrid>
                         </DockPanel>
                     </Border>
-                </StackPanel>
+                    </Viewbox>
+                </Grid>
             </Grid>
-        </ScrollViewer>
+        </Grid>
     </Grid>
 </Page>

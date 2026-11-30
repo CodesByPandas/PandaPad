@@ -8,7 +8,8 @@
     xmlns:views="clr-namespace:PandaPad.Views"
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False">
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
     </Page.Resources>
