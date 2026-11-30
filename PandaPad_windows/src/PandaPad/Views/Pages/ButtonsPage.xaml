@@ -206,10 +206,28 @@
             <ColumnDefinition Width="320" />
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,16">
-            <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavButtons], Source={x:Static services:Loc.Instance}}" />
-            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ButtonsIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
-        </StackPanel>
+        <Grid Grid.ColumnSpan="3" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock FontSize="28" FontWeight="Medium" Text="{Binding [NavButtons], Source={x:Static services:Loc.Instance}}" />
+                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding [ButtonsIntro], Source={x:Static services:Loc.Instance}}" TextWrapping="Wrap" />
+            </StackPanel>
+            <!-- The whole setup to and from a file, e.g. to copy one phone's keys to another. -->
+            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Top" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Click="OnExport"
+                    Icon="{ui:SymbolIcon ArrowExportUp24}"
+                    ToolTip="{Binding [ExportLayout], Source={x:Static services:Loc.Instance}}" />
+                <ui:Button
+                    Click="OnImport"
+                    Icon="{ui:SymbolIcon ArrowImport24}"
+                    ToolTip="{Binding [ImportLayout], Source={x:Static services:Loc.Instance}}" />
+            </StackPanel>
+        </Grid>
 
         <!-- Layers (up to 3, named "Layer 1–3"), then the app layers. The grid turns with the phone. -->
         <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,16">
@@ -219,20 +237,30 @@
                 Margin="0,0,8,8"
                 ItemsSource="{Binding LayerNames}"
                 SelectedIndex="{Binding LayerIndex}" />
+            <!-- Icon only; the tooltip names it (and says why when it's greyed out). -->
             <ui:Button
                 Margin="0,0,8,8"
                 Click="OnAddLayer"
-                Content="{Binding [AddLayer], Source={x:Static services:Loc.Instance}}"
                 Icon="{ui:SymbolIcon Add24}"
                 IsEnabled="{Binding CanAddLayer}"
-                ToolTip="{Binding [LayerLimit], Source={x:Static services:Loc.Instance}}"
-                ToolTipService.ShowOnDisabled="True" />
+                ToolTipService.ShowOnDisabled="True">
+                <ui:Button.Style>
+                    <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                        <Setter Property="ToolTip" Value="{Binding [AddLayer], Source={x:Static services:Loc.Instance}}" />
+                        <Style.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="ToolTip" Value="{Binding [LayerLimit], Source={x:Static services:Loc.Instance}}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ui:Button.Style>
+            </ui:Button>
             <ui:Button
                 Margin="0,0,8,8"
                 Click="OnDeleteLayer"
-                Content="{Binding [DeleteLayer], Source={x:Static services:Loc.Instance}}"
                 Icon="{ui:SymbolIcon Delete24}"
-                IsEnabled="{Binding CanDeleteLayer}" />
+                IsEnabled="{Binding CanDeleteLayer}"
+                ToolTip="{Binding [DeleteLayer], Source={x:Static services:Loc.Instance}}" />
             <!-- Pro: a layer the phone shows by itself while its app is in front -->
             <ui:Button
                 Margin="0,0,8,8"
@@ -246,17 +274,6 @@
                     <ContentControl Focusable="False" Template="{StaticResource ProStar}" />
                 </StackPanel>
             </ui:Button>
-            <!-- The whole setup to and from a file, e.g. to copy one phone's keys to another. -->
-            <ui:Button
-                Margin="24,0,8,8"
-                Click="OnExport"
-                Content="{Binding [ExportLayout], Source={x:Static services:Loc.Instance}}"
-                Icon="{ui:SymbolIcon ArrowExportUp24}" />
-            <ui:Button
-                Margin="0,0,8,8"
-                Click="OnImport"
-                Content="{Binding [ImportLayout], Source={x:Static services:Loc.Instance}}"
-                Icon="{ui:SymbolIcon ArrowImport24}" />
         </WrapPanel>
         <TextBlock
             Margin="0,4,0,0"
