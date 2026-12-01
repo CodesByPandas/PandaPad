@@ -84,14 +84,22 @@ public static class LayoutTransfer
         layout.AllButtons().Select(b => b.Action).OfType<PadAction>()
             .Select(a => a.Type switch
             {
-                PadAction.OpenApp => string.IsNullOrWhiteSpace(a.Name) ? Path.GetFileName(a.Target) : a.Name,
+                PadAction.OpenApp => string.IsNullOrWhiteSpace(a.Name) ? NameOf(a.Target) : a.Name,
                 // A macro that opens a file: the file could be a program, so it's named too.
-                PadAction.RunMacro when a.Command?.Type == Macros.MacroCommand.OpenPath => Path.GetFileName(a.Command.Target.TrimEnd('\\')),
+                PadAction.RunMacro when a.Command?.Type == Macros.MacroCommand.OpenPath => NameOf(a.Command.Target),
                 _ => null,
             })
             .OfType<string>()
+            .Where(name => name.Length > 0)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
+
+    /// <summary>"report.xlsx" for a file, "Projects" for a folder, and the path itself for a drive ("C:\"), which has no name.</summary>
+    private static string NameOf(string path)
+    {
+        var name = Path.GetFileName(path.TrimEnd('\\', '/'));
+        return name.Length > 0 ? name : path.Trim();
+    }
 
     public static int KeyCount(PadLayout layout) => layout.AllButtons().Count();
 }
