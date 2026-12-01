@@ -137,6 +137,16 @@ One-time setup (the maintainer):
 
 From then on `flutter build apk --release` and `release.ps1` sign with it. For Google Play, upload with **Play App Signing** (the default): this key becomes your upload key and Google signs what it delivers. Note that Play-installed and GitHub-downloaded copies are then signed differently, so a user can't switch between the two without uninstalling first.
 
+### Store screenshots
+
+From the `PandaPad_mobile` folder:
+
+```powershell
+flutter test tool/store_screenshots_test.dart
+```
+
+It runs the real phone app off-screen with the demo layout (`docs/demo/PandaPad demo 5x8.pandapad`) and saves screenshots at the sizes the stores ask for, in `docs/store-screenshots/` (not committed): Google Play phone (1080×1920), App Store iPhone 6.9" (1320×2868) and iPad 13" (2064×2752), each upright and sideways, light, dark and with a custom background. To change what's shown, edit the demo layout (import it on the PC, change it, export it again) or the list of shots at the top of the tool.
+
 ## Making a GitHub release
 
 Both apps are released together, with the same version number. From the repository root:

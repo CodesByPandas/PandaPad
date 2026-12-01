@@ -1133,19 +1133,269 @@
               }
             }
           },
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          {
+            "label": "Italic",
+            "icon": "keyboard",
+            "color": "#1E1E1E",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+I",
+                "keys": [
+                  17,
+                  73
+                ]
+              }
+            }
+          },
+          {
+            "label": "Underline",
+            "icon": "keyboard",
+            "color": "#1E1E1E",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+U",
+                "keys": [
+                  17,
+                  85
+                ]
+              }
+            }
+          },
+          {
+            "label": "Table",
+            "icon": "scene",
+            "color": "#2F6FBF",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+T",
+                "keys": [
+                  17,
+                  84
+                ]
+              }
+            }
+          },
+          {
+            "label": "Chart",
+            "icon": "star",
+            "color": "#D0508C",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Alt+F1",
+                "keys": [
+                  18,
+                  112
+                ]
+              }
+            }
+          },
+          {
+            "label": "Insert row",
+            "icon": "next",
+            "color": "#4F8F32",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+Shift+=",
+                "keys": [
+                  17,
+                  16,
+                  187
+                ]
+              }
+            }
+          },
+          {
+            "label": "Delete row",
+            "icon": "previous",
+            "color": "#C8423B",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+-",
+                "keys": [
+                  17,
+                  189
+                ]
+              }
+            }
+          },
+          {
+            "label": "Currency",
+            "icon": "lightning",
+            "color": "#E3B23C",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+Shift+4",
+                "keys": [
+                  17,
+                  16,
+                  52
+                ]
+              }
+            }
+          },
+          {
+            "label": "Percent",
+            "icon": "lightning",
+            "color": "#E3B23C",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+Shift+5",
+                "keys": [
+                  17,
+                  16,
+                  53
+                ]
+              }
+            }
+          },
+          {
+            "label": "Find",
+            "icon": "web",
+            "color": "#7B4FB3",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+F",
+                "keys": [
+                  17,
+                  70
+                ]
+              }
+            }
+          },
+          {
+            "label": "Replace",
+            "icon": "code",
+            "color": "#7B4FB3",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+H",
+                "keys": [
+                  17,
+                  72
+                ]
+              }
+            }
+          },
+          {
+            "label": "Next sheet",
+            "icon": "next",
+            "color": "#6B6B6B",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+PageDown",
+                "keys": [
+                  17,
+                  34
+                ]
+              }
+            }
+          },
+          {
+            "label": "Prev sheet",
+            "icon": "previous",
+            "color": "#6B6B6B",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Ctrl+PageUp",
+                "keys": [
+                  17,
+                  33
+                ]
+              }
+            }
+          },
+          {
+            "label": "Comment",
+            "icon": "chat",
+            "color": "#E07B28",
+            "action": {
+              "type": "macro",
+              "target": "",
+              "name": "",
+              "command": {
+                "type": "shortcut",
+                "target": "",
+                "name": "",
+                "text": "Shift+F2",
+                "keys": [
+                  16,
+                  113
+                ]
+              }
+            }
+          },
           null,
           null,
           null,

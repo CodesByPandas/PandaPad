@@ -344,7 +344,10 @@ class _PadKey extends StatelessWidget {
             builder: (context, constraints) => Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: SizedBox(width: constraints.maxWidth, child: _content(foreground, icon)),
+                child: SizedBox(
+                  width: constraints.maxWidth,
+                  child: _content(foreground, icon, _labelStyle(context, foreground, constraints.maxWidth)),
+                ),
               ),
             ),
           ),
@@ -353,7 +356,30 @@ class _PadKey extends StatelessWidget {
     );
   }
 
-  Widget _content(Color foreground, IconData? icon) => Column(
+  /// The label's style. In a narrow key a long word ("PowerPoint") would otherwise be broken in
+  /// the middle; instead the font gets just small enough for the longest word to fit, so lines
+  /// only ever break between words.
+  TextStyle _labelStyle(BuildContext context, Color foreground, double width) {
+    final style = DefaultTextStyle.of(context).style.merge(TextStyle(color: foreground, fontWeight: FontWeight.w500));
+    final size = style.fontSize ?? 14;
+    var longest = 0.0;
+    for (final word in button.label.split(RegExp(r'\s+'))) {
+      if (word.isEmpty) continue;
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      if (painter.width > longest) longest = painter.width;
+      painter.dispose();
+    }
+    if (longest <= width || longest == 0) return style;
+    // A hair smaller than exact, so rounding can't push the word back over the edge.
+    return style.copyWith(fontSize: size * width / longest * 0.97);
+  }
+
+  Widget _content(Color foreground, IconData? icon, TextStyle labelStyle) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       if (button.image case final image?)
@@ -373,7 +399,7 @@ class _PadKey extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: TextStyle(color: foreground, fontWeight: FontWeight.w500),
+          style: labelStyle,
         ),
     ],
   );
