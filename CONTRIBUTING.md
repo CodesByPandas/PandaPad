@@ -145,7 +145,7 @@ From the `PandaPad_mobile` folder:
 flutter test tool/store_screenshots_test.dart
 ```
 
-It runs the real phone app off-screen with the demo layout (`docs/demo/PandaPad demo 5x8.pandapad`) and saves screenshots at the sizes the stores ask for, in `docs/store-screenshots/` (not committed): Google Play phone (1080×1920), App Store iPhone 6.9" (1320×2868) and iPad 13" (2064×2752), each upright and sideways, light, dark and with a custom background. To change what's shown, edit the demo layout (import it on the PC, change it, export it again) or the list of shots at the top of the tool.
+It runs the real phone app off-screen with the demo layout (`docs/demo/PandaPad demo 5x8.pandapad`) and saves screenshots at the sizes the stores ask for, in `docs/store-screenshots/` (not committed): Google Play phone (1080×1920), App Store iPhone 6.9" (1320×2868), iPhone 6.3" (1206×2622) and iPad 13" (2064×2752), each upright and sideways, light, dark and with a custom background. To change what's shown, edit the demo layout (import it on the PC, change it, export it again) or the list of shots at the top of the tool.
 
 ## Making a GitHub release
 

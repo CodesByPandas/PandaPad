@@ -45,6 +45,8 @@ const devices = [
   Device('google-play-phone', 1080, 1920, 2.625),
   // App Store iPhone 6.9" (the size App Store Connect requires).
   Device('app-store-iphone-6.9', 1320, 2868, 3),
+  // App Store iPhone 6.3" (App Store Connect also accepts 1179x2556 for 6.1").
+  Device('app-store-iphone-6.3', 1206, 2622, 3),
   // App Store iPad 13" (required because the app also runs on iPad).
   Device('app-store-ipad-13', 2064, 2752, 2),
 ];
