@@ -12,13 +12,16 @@
     3. Writes it into both. The phone's build number (after the +) goes up by one, as Android
        needs it to install the update.
     4. Cleans the previous release builds, then builds the official PC app twice (Intel/AMD
-       PCs: Release-win-x64 profile; Windows on ARM: Release-win-arm64 profile) and the APK
-       (flutter build apk --release) from scratch.
-    5. Copies them into release\<version>\ as PandaPad.exe (x64), PandaPad-arm64.exe and
-       PandaPad.apk, ready to attach to a GitHub release. The names carry no version (it's in the
-       release's tag), so shortcuts and pins keep working after an update.
-    6. Writes an .md5 file next to each ("<hash>  <name>"), for people who want to check their
-       download.
+       PCs: Release-win-x64 profile; Windows on ARM: Release-win-arm64 profile) and the phone
+       app twice: the APK (flutter build apk --release) for GitHub and the App Bundle
+       (flutter build appbundle --release) for Google Play, both signed with the release key.
+    5. Copies them into release\<version>\ as PandaPad.exe (x64), PandaPad-arm64.exe,
+       PandaPad-Signed-PlayStore.apk and PandaPad-Signed-PlayStore.aab. The first three are for
+       the GitHub release; the .aab is uploaded to Google Play (phones can't install it
+       directly). The names carry no version (it's in the release's tag), so shortcuts and pins
+       keep working after an update.
+    6. Writes an .md5 file next to each GitHub file ("<hash>  <name>"), for people who want to
+       check their download.
 
 .EXAMPLE
     .\release.ps1
@@ -160,24 +163,31 @@ try {
 finally { Pop-Location }
 
 Write-Host ''
-Write-Host 'Building the phone app (APK)...' -ForegroundColor Cyan
+Write-Host 'Building the phone app (APK and App Bundle)...' -ForegroundColor Cyan
 Push-Location (Join-Path $root 'PandaPad_mobile')
 try {
     # From scratch as well. The build fetches the packages again by itself.
     flutter clean
     if ($LASTEXITCODE -ne 0) { Stop-Release 'Cleaning the phone build failed (see above).' }
 
+    # The APK, for the GitHub release (people install it directly).
     flutter build apk --release
     if ($LASTEXITCODE -ne 0) { Stop-Release 'The APK build failed (see above). The new version is already written; run the script again after fixing it.' }
+
+    # The App Bundle, for Google Play (Play makes the APKs for each phone from it).
+    flutter build appbundle --release
+    if ($LASTEXITCODE -ne 0) { Stop-Release 'The App Bundle build failed (see above). The new version is already written; run the script again after fixing it.' }
 }
 finally { Pop-Location }
-Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-release.apk') (Join-Path $out 'PandaPad.apk') -Force
+Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\flutter-apk\app-release.apk') (Join-Path $out 'PandaPad-Signed-PlayStore.apk') -Force
+Copy-Item (Join-Path $root 'PandaPad_mobile\build\app\outputs\bundle\release\app-release.aab') (Join-Path $out 'PandaPad-Signed-PlayStore.aab') -Force
 
 # ---- Checksums ----
 
-# PandaPad.exe.md5 and PandaPad.apk.md5 next to the files, in the usual "<hash>  <name>" form,
-# so people can check their download (md5sum -c PandaPad.exe.md5, or Get-FileHash -Algorithm MD5).
-foreach ($name in @($windowsBuilds | ForEach-Object { $_.File }) + 'PandaPad.apk') {
+# PandaPad.exe.md5 and so on next to the GitHub files, in the usual "<hash>  <name>" form, so
+# people can check their download (md5sum -c PandaPad.exe.md5, or Get-FileHash -Algorithm MD5).
+# The .aab goes to Google Play, not to people, so it gets none.
+foreach ($name in @($windowsBuilds | ForEach-Object { $_.File }) + 'PandaPad-Signed-PlayStore.apk') {
     $file = Join-Path $out $name
     $md5 = (Get-FileHash -Path $file -Algorithm MD5).Hash.ToLowerInvariant()
     [IO.File]::WriteAllText("$file.md5", "$md5  $name`n", (New-Object Text.ASCIIEncoding))
@@ -187,7 +197,8 @@ foreach ($name in @($windowsBuilds | ForEach-Object { $_.File }) + 'PandaPad.apk
 
 Write-Host ''
 Write-Host "PandaPad $Version is ready:" -ForegroundColor Green
-Get-ChildItem $out | ForEach-Object { Write-Host ("  {0,-22} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
+Get-ChildItem $out | ForEach-Object { Write-Host ("  {0,-36} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
 Write-Host "  in $out"
 Write-Host ''
-Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach all the files above."
+Write-Host "Next: commit the version change, then make a GitHub release with tag v$Version and attach all the files above except PandaPad-Signed-PlayStore.aab."
+Write-Host "      Upload PandaPad-Signed-PlayStore.aab to Google Play (Play Console, a new release in the testing or production track)."

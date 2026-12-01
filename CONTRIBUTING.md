@@ -108,15 +108,16 @@ dart format --line-length 120 lib
 - Every text goes through `AppLocalizations`.
 - Sizes and spacing go in `AppNumbers`, colors come from the brand palette in `AppColors`.
 
-### Making a release APK
+### Making a release APK and App Bundle
 
 From the `PandaPad_mobile` folder:
 
 ```powershell
 flutter build apk --release
+flutter build appbundle --release
 ```
 
-The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. For a release it's named `PandaPad.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
+The APK (for the GitHub release, installed directly) lands in `build\app\outputs\flutter-apk\app-release.apk`; for a release it's named `PandaPad-Signed-PlayStore.apk`. The App Bundle (for Google Play, which makes the APKs for each phone from it) lands in `build\app\outputs\bundle\release\app-release.aab`; for a release it's named `PandaPad-Signed-PlayStore.aab`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
 
 #### Release signing
 
@@ -144,12 +145,13 @@ Both apps are released together, with the same version number. From the reposito
 .\release.ps1
 ```
 
-It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch (the PC app twice: x64 and ARM64), and puts `PandaPad.exe`, `PandaPad-arm64.exe` and `PandaPad.apk` in `release\<version>\` (not committed), each with an MD5 checksum file next to it (`PandaPad.exe.md5` and so on, in the usual `<hash>  <name>` form, so `md5sum -c PandaPad.exe.md5` checks a download). Then:
+It shows both apps' current versions, asks for the new one (for example `1.0.1`; or pass it: `.\release.ps1 1.0.1`), writes it into `PandaPad.csproj` and `pubspec.yaml` (raising the phone's build number by one), cleans the previous release builds and builds both apps from scratch (the PC app twice: x64 and ARM64), and puts `PandaPad.exe`, `PandaPad-arm64.exe`, `PandaPad-Signed-PlayStore.apk` and `PandaPad-Signed-PlayStore.aab` in `release\<version>\` (not committed). Each file for GitHub gets an MD5 checksum file next to it (`PandaPad.exe.md5` and so on, in the usual `<hash>  <name>` form, so `md5sum -c PandaPad.exe.md5` checks a download). Then:
 
 1. Commit the version change.
-2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach all six files (`PandaPad.exe`, `PandaPad-arm64.exe`, `PandaPad.apk` and their `.md5` files), **Publish release**.
+2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, attach the six GitHub files (`PandaPad.exe`, `PandaPad-arm64.exe`, `PandaPad-Signed-PlayStore.apk` and their `.md5` files), **Publish release**.
+3. On Google Play: upload `PandaPad-Signed-PlayStore.aab` in the Play Console, as a new release in the testing or production track. Not on GitHub: phones can't install an `.aab` directly.
 
-Always name the files `PandaPad.exe`, `PandaPad-arm64.exe` and `PandaPad.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
+Always name the files `PandaPad.exe`, `PandaPad-arm64.exe` and `PandaPad-Signed-PlayStore.apk`, without the version (`release.ps1` does this): the version is the release's tag. Because the PC app updates itself in place, a version in the file name would soon be wrong, and renaming the file would break shortcuts, taskbar pins and "Start with the computer". The README's download link points to the latest release, where users pick them.
 
 **The PC app updates itself from these releases.** The official `PandaPad.exe` checks the latest release on GitHub about 30 seconds after it starts, and when asked in Settings → Updates. If the release's tag (`v1.0.2`) is newer and it has a `PandaPad.exe`, PandaPad asks the user, downloads it, checks the size and the SHA-256 GitHub lists for it, swaps it in and restarts. So:
 
