@@ -6,6 +6,9 @@
 # ---------- Everywhere ----------
 
 # Secrets: never commit keys or certificates (Android release key…).
+# keys/ at the root holds the maintainer's keystore: everything in it stays out of git.
+/keys/
+/PandaPad_mobile/keys/pw.png
 *.pem
 *.pfx
 *.jks

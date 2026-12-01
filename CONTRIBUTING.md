@@ -118,7 +118,23 @@ flutter build apk --release
 
 The APK lands in `build\app\outputs\flutter-apk\app-release.apk`. For a release it's named `PandaPad.apk`. The version is `version:` in `pubspec.yaml` (`1.0.0+1`: the name, then the build number, which must go up with every release).
 
-Android only installs an update over an older version when both are signed with the same key. Release builds must therefore always be signed with the same release key (kept outside the repository, never committed).
+#### Release signing
+
+Android only installs an update over an older version when both are signed with the same key. So every official APK is signed with one release key, which the maintainer keeps outside the repository (never committed). Without it, release builds fall back to Flutter's debug key: fine for trying things out, never for a release (`release.ps1` refuses).
+
+One-time setup (the maintainer):
+
+1. Make the keystore in the repository's `keys/` folder, which `.gitignore` keeps out of git entirely. `keytool` asks for the passwords and your name; choose strong passwords and keep them in a password manager. From the repository root:
+
+   ```powershell
+   keytool -genkeypair -v -keystore keys\pandapad-release.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias pandapad
+   ```
+
+   (`keytool` comes with Android Studio: `C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe`.)
+2. Copy `PandaPad_mobile/android/key.properties.example` to `key.properties` in the same folder and fill in the passwords. Its `storeFile` already points to `keys/pandapad-release.jks` (as `../../../keys/…`, relative to `android/app/`).
+3. **Back up the keystore and the passwords** somewhere safe and separate (e.g. an encrypted USB stick). If they're lost, no future APK can update the installed app.
+
+From then on `flutter build apk --release` and `release.ps1` sign with it. For Google Play, upload with **Play App Signing** (the default): this key becomes your upload key and Google signs what it delivers. Note that Play-installed and GitHub-downloaded copies are then signed differently, so a user can't switch between the two without uninstalling first.
 
 ## Making a GitHub release
 

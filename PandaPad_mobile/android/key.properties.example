@@ -1,0 +1,15 @@
+# Release signing for the Android app.
+#
+# Copy this file to "key.properties" (same folder) and fill in your own values.
+# key.properties is in .gitignore: it must never be committed, and neither must the keystore.
+#
+# storeFile: where your keystore is. The repository's keys/ folder is ignored by git, so the
+# keystore can live there. A relative path is relative to android/app/, hence the ../../../
+# (or use a full path with forward slashes: C:/Users/you/keys/pandapad-release.jks).
+# Keep a backup elsewhere too: lose the keystore and you can never publish an update that
+# installs over the old app.
+
+storeFile=../../../keys/pandapad-release.jks
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyAlias=pandapad
+keyPassword=YOUR_KEY_PASSWORD

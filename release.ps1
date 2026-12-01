@@ -3,6 +3,9 @@
     Sets a new PandaPad version in both apps and builds the release files.
 
 .DESCRIPTION
+    Before anything: checks that the Android release key is set up (PandaPad_mobile\android\
+    key.properties and the keystore it names), and stops if not, so no APK is ever signed with
+    the debug key.
     1. Shows the current version of the Windows app (<Version> in PandaPad.csproj) and of the
        phone app (version: in pubspec.yaml).
     2. Asks for the new version, e.g. 1.0.1 (or takes it as a parameter).
@@ -50,6 +53,21 @@ function Stop-Release([string] $message) {
     Write-Host $message -ForegroundColor Red
     exit 1
 }
+
+# ---- Android release key ----
+
+# The APK must be signed with the release key, never the debug key: Android only installs an
+# update over an app signed with the same key. Checked before anything is changed.
+$keyProperties = Join-Path $root 'PandaPad_mobile\android\key.properties'
+if (-not (Test-Path $keyProperties)) {
+    Stop-Release "No Android release key set up: $keyProperties is missing. Copy key.properties.example next to it and fill it in (see CONTRIBUTING.md). Nothing was changed."
+}
+$storeLine = Get-Content $keyProperties | Where-Object { $_ -match '^\s*storeFile\s*=' } | Select-Object -First 1
+$storeFile = if ($storeLine) { ($storeLine -replace '^\s*storeFile\s*=\s*', '').Trim() } else { '' }
+if (-not $storeFile) { Stop-Release "key.properties has no storeFile line. Nothing was changed." }
+# Relative paths in key.properties are relative to android\app\, like Gradle reads them.
+$storePath = if ([IO.Path]::IsPathRooted($storeFile)) { $storeFile } else { Join-Path $root "PandaPad_mobile\android\app\$storeFile" }
+if (-not (Test-Path $storePath)) { Stop-Release "The keystore in key.properties wasn't found: $storePath. Nothing was changed." }
 
 # ---- Current versions ----
 
