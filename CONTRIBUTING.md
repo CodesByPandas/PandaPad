@@ -137,6 +137,17 @@ One-time setup (the maintainer):
 
 From then on `flutter build apk --release` and `release.ps1` sign with it. For Google Play, upload with **Play App Signing** (the default): this key becomes your upload key and Google signs what it delivers. Note that Play-installed and GitHub-downloaded copies are then signed differently, so a user can't switch between the two without uninstalling first.
 
+### Making a release for iPhone and iPad (on a Mac)
+
+iOS apps can only be built on a Mac with Xcode. After `release.ps1` has set the new version (on Windows), on the Mac, from the repository root:
+
+```bash
+./release-ios.sh
+```
+
+It runs `flutter clean` and `flutter build ios --release` in `PandaPad_mobile`, and shows the version it built. (The first time: `chmod +x release-ios.sh`, or run it as `bash release-ios.sh`.) Then upload to App Store Connect from Xcode (**Product → Archive**). Nothing Apple-related goes on the GitHub releases: iPhones only install apps from the App Store or TestFlight.
+ 
+
 ### Store screenshots
 
 From the `PandaPad_mobile` folder:
