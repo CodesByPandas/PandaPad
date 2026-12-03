@@ -13,7 +13,7 @@
     <Page.Resources>
         <views:VisibleWhen x:Key="Visible" />
     </Page.Resources>
-    <!-- Brand from pandapad_branding: the logo, the wordmark ("Panda" in the text color, "Pad"
+    <!-- Brand from brandings: the logo, the wordmark ("Panda" in the text color, "Pad"
          in Bamboo Green, Ubuntu Bold), the main tagline and the CodesByPandas motto. -->
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="32,24" MaxWidth="560" HorizontalAlignment="Left">

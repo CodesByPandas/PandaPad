@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// PandaPad brand palette. Source of truth: pandapad_branding/README.md.
+/// PandaPad brand palette. Source of truth: brandings/README.md.
 class AppColors {
   /// Primary: buttons, active and pressed states.
   static const Color bambooGreen = Color(0xFF4F8F32);

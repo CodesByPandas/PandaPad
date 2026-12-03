@@ -69,7 +69,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # Brand typeface, copied from pandapad_branding/src/fonts (Ubuntu Font Licence).
+  # Brand typeface, copied from brandings/fonts (Ubuntu Font Licence).
   fonts:
     - family: Ubuntu
       fonts:

@@ -7,7 +7,7 @@ namespace PandaPad.Services;
 
 /// <summary>
 /// Light or dark from Windows, with PandaPad's Bamboo Green as the accent
-/// (instead of the user's Windows accent color). Colors: pandapad_branding/README.md.
+/// (instead of the user's Windows accent color). Colors: brandings/README.md.
 /// </summary>
 public static class BrandTheme
 {

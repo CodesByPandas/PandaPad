@@ -60,7 +60,7 @@ public static class KeyCatalog
         new("settings", SymbolRegular.Settings24),
     ];
 
-    /// <summary>Brand colors first (pandapad_branding), then a few clear extras.</summary>
+    /// <summary>Brand colors first (brandings), then a few clear extras.</summary>
     public static IReadOnlyList<KeyColor> Colors { get; } =
     [
         new(""),
